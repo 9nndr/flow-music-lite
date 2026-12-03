@@ -84,6 +84,8 @@ internal fun AppearanceScreen(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val iconAppliedMessage = stringResource(R.string.app_icon_apply_toast)
+    var showUiScaleDialog by rememberSaveable { mutableStateOf(false) }
+    val uiScale by viewModel.uiScalePercent.collectAsStateWithLifecycle()
     var showIconDialog by rememberSaveable { mutableStateOf(false) }
     var showInterfaceDialog by rememberSaveable { mutableStateOf(false) }
     var showNewSettingsDialog by rememberSaveable { mutableStateOf(false) }
@@ -155,6 +157,13 @@ internal fun AppearanceScreen(
                 icon = Icons.Outlined.AppShortcut,
                 showChevron = false,
                 onClick = { showIconDialog = true },
+            )
+            nav(
+                AppearanceIndex.uiScale,
+                value = "$uiScale%",
+                icon = Icons.Outlined.TextFields,
+                showChevron = false,
+                onClick = { showUiScaleDialog = true },
             )
             nav(
                 AppearanceIndex.interfaceMode,
@@ -234,6 +243,16 @@ internal fun AppearanceScreen(
                 nav(DestinationIndex.entry(destination), onClick = { onNavigate(SettingsTarget(destination)) })
             }
         }
+    }
+
+    if (showUiScaleDialog) {
+        FlowChoiceDialog(
+            title = stringResource(R.string.settings_ui_scale_title),
+            options = listOf(60, 70, 80, 90, 100).map { FlowChoice(it, "$it%") },
+            selected = uiScale,
+            onSelect = viewModel::setUiScalePercent,
+            onDismiss = { showUiScaleDialog = false },
+        )
     }
 
     if (showIconDialog) {

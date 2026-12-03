@@ -27,6 +27,13 @@ internal object AppearanceIndex {
             section = R.string.settings_section_style,
             destination = page,
         )
+    val uiScale =
+        SettingEntry(
+            key = "appearance.ui_scale",
+            title = R.string.settings_ui_scale_title,
+            section = R.string.settings_section_style,
+            destination = page,
+        )
     val homeViewMode =
         SettingEntry(
             key = "appearance.home_view_mode",

@@ -150,6 +150,7 @@ class PlayerPreferences(
 
         // UI preferences
         val GRID_ITEM_SIZE = stringPreferencesKey("grid_item_size")
+        val UI_SCALE_PERCENT = intPreferencesKey("ui_scale_percent")
         val SLIDER_STYLE = stringPreferencesKey("slider_style")
         val MUSIC_PLAYER_BACKGROUND_STYLE = stringPreferencesKey("music_player_background_style")
         val HIDE_MUSIC_PLAYER_ARTWORK = booleanPreferencesKey("hide_music_player_artwork")
@@ -697,6 +698,16 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.GRID_ITEM_SIZE] ?: "BIG"
             }
+
+    val uiScalePercent: Flow<Int> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.UI_SCALE_PERCENT] ?: 80 }
+
+    suspend fun setUiScalePercent(percent: Int) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.UI_SCALE_PERCENT] = percent
+        }
+    }
 
     suspend fun setGridItemSize(size: String) {
         context.playerPreferencesDataStore.edit { preferences ->

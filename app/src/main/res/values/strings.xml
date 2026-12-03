@@ -1047,6 +1047,7 @@
     <string name="settings_export_success">Data exported successfully</string>
     <string name="settings_export_failed">Export failed: %1$s</string>
     <!-- Appearance Screen -->
+    <string name="settings_ui_scale_title">Screen size</string>
     <string name="appearance_title">Appearance</string>
     <string name="appearance_subtitle">Personalize your Music Lite experience</string>
     <string name="appearance_current_theme">CURRENT THEME</string>

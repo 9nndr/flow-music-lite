@@ -12,7 +12,6 @@ import io.github.aedev.flow.innertube.models.YTItem
  * listed artist can still be found and opened on purpose.
  */
 internal fun MusicSearchUiState.withoutAiMusic(ai: AiListMatcher): MusicSearchUiState {
-    if (!ai.isMusicActive) return this
     return copy(
         recommendedItems = recommendedItems.withoutAiMusic(ai),
         searchSummary =
@@ -34,7 +33,11 @@ internal fun MusicSearchUiState.withoutAiMusic(ai: AiListMatcher): MusicSearchUi
 }
 
 internal fun List<YTItem>.withoutAiMusic(ai: AiListMatcher): List<YTItem> {
-    val filtered = filterNot { item -> ai.hidesMusic(item.aiCreditedIds(), item::aiCreditedName) }
+    val filtered =
+        filterNot { item ->
+            (item is SongItem && (item.musicVideoType == "MUSIC_VIDEO_TYPE_OMV" || item.musicVideoType == "MUSIC_VIDEO_TYPE_UGC")) ||
+                (ai.isMusicActive && ai.hidesMusic(item.aiCreditedIds(), item::aiCreditedName))
+        }
     return if (filtered.size == size) this else filtered
 }
 

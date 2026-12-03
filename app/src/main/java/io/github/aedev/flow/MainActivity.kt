@@ -203,6 +203,7 @@ class MainActivity : ComponentActivity() {
         }
 
         val dataManager = LocalDataManager(applicationContext)
+        val uiScalePrefs = io.github.aedev.flow.data.local.PlayerPreferences(applicationContext)
 
         lifecycleScope.launch {
             io.github.aedev.flow.widget.core.FlowWidgets
@@ -221,9 +222,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+            val uiScalePercent by uiScalePrefs.uiScalePercent.collectAsState(initial = 80)
             CompositionLocalProvider(
                 androidx.compose.ui.platform.LocalDensity provides
-                    androidx.compose.ui.unit.Density(baseDensity.density * 0.8f, baseDensity.fontScale),
+                    androidx.compose.ui.unit.Density(baseDensity.density * (uiScalePercent / 100f), baseDensity.fontScale),
                 LocalHardwareKeyboard provides hardwareKeyboard,
                 LocalTextTranslator provides textTranslator,
             ) {

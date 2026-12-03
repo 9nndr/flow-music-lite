@@ -230,6 +230,7 @@
     <string name="settings_region_dialog_title">إختر البلد</string>
     <string name="settings_export_success">تم تصدير البيانات بنجاح</string>
     <string name="settings_export_failed">فشل التصدير: %1$s</string>
+    <string name="settings_ui_scale_title">حجم الشاشة</string>
     <string name="appearance_title">المظهر</string>
     <string name="appearance_subtitle">خصّص تجربتك مع Music Lite</string>
     <string name="appearance_current_theme">الموضوع الحالي</string>

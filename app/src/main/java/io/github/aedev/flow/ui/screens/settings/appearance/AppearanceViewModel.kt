@@ -48,6 +48,10 @@ class AppearanceViewModel
         val interfaceMode = uiModePreferences.mode.asState(AppUiMode.AUTOMATIC)
         val font = fontPreferences.selection.asState(AppFontSelection())
 
+        val uiScalePercent = preferences.uiScalePercent.asState(80)
+
+        fun setUiScalePercent(percent: Int) = write { preferences.setUiScalePercent(percent) }
+
         val homeViewMode = preferences.homeViewMode.asState(HomeViewMode.GRID)
         val homeColumns = preferences.homeFeedColumns.asState(HomeFeedColumns.AUTO)
         val gridItemSize =

@@ -50,7 +50,6 @@ import io.github.aedev.flow.ui.screens.settings.SettingsHost
 import io.github.aedev.flow.ui.screens.settings.rememberNewSettings
 import io.github.aedev.flow.ui.screens.settings.wellbeing.TIMES_UP_ROUTE
 import io.github.aedev.flow.ui.screens.settings.wellbeing.TimesUpScreen
-import io.github.aedev.flow.ui.screens.shorts.ShortsScreen
 import io.github.aedev.flow.ui.screens.subscriptions.SubscriptionsScreen
 import io.github.aedev.flow.ui.screens.update.UPDATE_ROUTE
 import io.github.aedev.flow.ui.screens.update.UpdateScreen
@@ -443,18 +442,9 @@ fun NavGraphBuilder.flowAppGraph(
         )
     }
 
-    page("notes") {
-        io.github.aedev.flow.ui.screens.notes.NotesScreen(
-            onBackClick = { navController.popBackStack() },
-            onPlay = { video, startPositionMs -> playerViewModel.playVideo(video, startPositionMs = startPositionMs) },
-        )
-    }
-
     downloadsRoutes(navController, mediaNavigator, playerViewModel, onMusicStarted)
 
     localMediaRoutes(navController, playerViewModel, onMusicStarted)
-
-    postRoutes(navController, mediaNavigator)
 
     musicRoutes(navController, mediaNavigator, currentRoute, playerViewModel, defaultStartRoute, onMusicStarted)
 
