@@ -98,7 +98,6 @@ fun visibleFlowTabs(
         buildSet {
             add(FlowTab.Music)
             add(FlowTab.Library)
-            add(FlowTab.Search)
             add(FlowTab.Downloads)
             if (visibility.localMedia) add(FlowTab.LocalMedia)
         }

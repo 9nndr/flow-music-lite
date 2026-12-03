@@ -107,13 +107,17 @@ class OnboardingViewModel
         }
 
         fun next() {
-            val next = OnboardingStep.entries.getOrNull(_state.value.step.index + 1)
+            var nextIndex = _state.value.step.index + 1
+            while (OnboardingStep.entries.getOrNull(nextIndex).let { it == OnboardingStep.CHANNELS || it == OnboardingStep.ALERTS }) nextIndex++
+            val next = OnboardingStep.entries.getOrNull(nextIndex)
             if (next == null) complete() else goTo(next)
         }
 
         /** Steps back; false on the first step, so the system can handle back itself. */
         fun back(): Boolean {
-            val previous = OnboardingStep.entries.getOrNull(_state.value.step.index - 1) ?: return false
+            var prevIndex = _state.value.step.index - 1
+            while (OnboardingStep.entries.getOrNull(prevIndex).let { it == OnboardingStep.CHANNELS || it == OnboardingStep.ALERTS }) prevIndex--
+            val previous = OnboardingStep.entries.getOrNull(prevIndex) ?: return false
             goTo(previous)
             return true
         }

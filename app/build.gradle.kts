@@ -109,7 +109,7 @@ android {
     androidResources {
         generateLocaleConfig = true
         // Libraries bring their own strings in about 90 languages; the app ships only the ones it is translated into.
-        localeFilters += listOf("en", "ar")
+        localeFilters += listOf("ar")
     }
 
     signingConfigs {

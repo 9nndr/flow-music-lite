@@ -24,6 +24,22 @@ import io.github.aedev.flow.ui.screens.settings.index.SettingsIndex
 
 private const val BREADCRUMB_SEPARATOR = " › "
 
+private val HiddenDestinations =
+    setOf(
+        SettingsDestination.TASTE,
+        SettingsDestination.TOPICS,
+        SettingsDestination.LANGUAGE_REGION,
+        SettingsDestination.HISTORY,
+        SettingsDestination.WELLBEING,
+    )
+
+private val HiddenKeyPrefixes =
+    listOf(
+        "home.support", "home.deep", "home.persona",
+        "about.website", "about.github", "about.reddit", "about.creator",
+        "about.license", "about.newpipe", "about.notices", "about.changelog",
+    )
+
 /** Every option this build and device can show, with its strings resolved for the current locale. */
 @Composable
 internal fun rememberSearchableSettings(): List<SearchableSetting> {
@@ -34,6 +50,11 @@ internal fun rememberSearchableSettings(): List<SearchableSetting> {
         SettingsIndex.all
             .filter { it.availability.isAvailable(githubFeatures = BuildConfig.UPDATER_ENABLED, sdk = Build.VERSION.SDK_INT, tv = onTv) }
             .filter { DestinationIndex.isReachable(it, onTv) }
+            .filter { entry ->
+                entry.destination !in HiddenDestinations &&
+                    entry.destination.path.none { it in HiddenDestinations } &&
+                    HiddenKeyPrefixes.none { entry.key.startsWith(it) }
+            }
             .map { it.resolve(resources) }
     }
 }

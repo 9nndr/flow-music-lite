@@ -61,8 +61,6 @@ internal fun SettingsListScope.playbackSections(
             }
         }
         switch(PlaybackIndex.startPaused, viewModel.startPaused, viewModel::setStartPaused)
-        switch(PlaybackIndex.openFullscreen, viewModel.openFullscreen, viewModel::setOpenFullscreen)
-        switch(PlaybackIndex.tiltFullscreen, viewModel.tiltFullscreen, viewModel::setTiltFullscreen)
         switch(PlaybackIndex.autoplay, viewModel.autoplay, viewModel::setAutoplay, enabled = !state.loopAll)
         switch(PlaybackIndex.queueAutoplay, viewModel.queueAutoplay, viewModel::setQueueAutoplay, enabled = !state.loopAll)
         choice(PlaybackIndex.autoplayCountdown, onClick = { openDialog(PlaybackDialog.AUTOPLAY_COUNTDOWN) }) {
@@ -72,7 +70,6 @@ internal fun SettingsListScope.playbackSections(
         switch(PlaybackIndex.loopAll, viewModel.loopAll, viewModel::setLoopAll)
         switch(PlaybackIndex.skipSilence, viewModel.skipSilence, viewModel::setSkipSilence)
         switch(PlaybackIndex.playDuringCalls, viewModel.playDuringCalls, viewModel::setPlayDuringCalls)
-        switch(PlaybackIndex.pauseVideoWhenMuted, viewModel.pauseVideoWhenMuted, viewModel::setPauseVideoWhenMuted)
     }
     group(key = "playback.sound", header = R.string.eq_settings_section) {
         nav(
@@ -86,7 +83,6 @@ internal fun SettingsListScope.playbackSections(
     group(key = "playback.speed", header = R.string.settings_section_speed) {
         switch(PlaybackIndex.rememberSpeed, viewModel.rememberSpeed, viewModel::setRememberSpeed)
         switch(PlaybackIndex.musicNormalSpeed, viewModel.musicNormalSpeed, viewModel::setMusicNormalSpeed)
-        switch(PlaybackIndex.speedPerChannel, viewModel.speedPerChannel, viewModel::setSpeedPerChannel)
         switch(PlaybackIndex.customSpeeds, viewModel.customSpeeds, viewModel::setCustomSpeeds)
         if (state.customSpeeds) {
             row(PlaybackIndex.speedPresets.key) { shape -> SpeedPresetEditor(viewModel = viewModel, shape = shape) }
@@ -97,105 +93,6 @@ internal fun SettingsListScope.playbackSections(
             longPressSpeedLabel(speed)
         }
     }
-    group(key = "playback.gestures", header = R.string.player_appearance_gestures_header) {
-        choice(PlaybackGesturesIndex.doubleTapSeek, onClick = { openDialog(PlaybackDialog.DOUBLE_TAP_SEEK) }) {
-            val seconds by viewModel.doubleTapSeek.collectAsStateWithLifecycle()
-            if (seconds <= 0) {
-                stringResource(R.string.player_settings_double_tap_seek_off)
-            } else {
-                pluralStringResource(R.plurals.player_settings_double_tap_seek_subtitle, seconds, seconds)
-            }
-        }
-        if (state.doubleTapSeek) {
-            choice(PlaybackGesturesIndex.seekZoneWidth, onClick = { openDialog(PlaybackDialog.SEEK_ZONE_WIDTH) }) {
-                val zone by viewModel.seekZone.collectAsStateWithLifecycle()
-                stringResource(zone.labelRes())
-            }
-            entryRow(PlaybackGesturesIndex.seekIndicator) { shape ->
-                val selected by viewModel.seekIndicatorStyle.collectAsStateWithLifecycle()
-                SettingsToggleGroupRow(
-                    title = stringResource(PlaybackGesturesIndex.seekIndicator.title),
-                    summary = stringResource(R.string.player_settings_seek_indicator_summary),
-                    options =
-                        listOf(
-                            FlowToggleOption(SeekIndicatorStyle.DOME, stringResource(R.string.player_settings_seek_indicator_dome)),
-                            FlowToggleOption(SeekIndicatorStyle.PILL, stringResource(R.string.player_settings_seek_indicator_pill)),
-                        ),
-                    selected = selected,
-                    onSelected = viewModel::setSeekIndicatorStyle,
-                    shape = shape,
-                    titleBadge = PlaybackGesturesIndex.seekIndicator.isNew(),
-                )
-            }
-        }
-        switch(
-            PlaybackGesturesIndex.brightnessGesture,
-            viewModel.brightnessGesture,
-            viewModel::setBrightnessGesture,
-            enabled = state.speedSwipeSide != SpeedSwipeSide.LEFT,
-        )
-        switch(PlaybackGesturesIndex.rememberBrightness, viewModel.rememberBrightness, viewModel::setRememberBrightness)
-        switch(
-            PlaybackGesturesIndex.volumeGesture,
-            viewModel.volumeGesture,
-            viewModel::setVolumeGesture,
-            enabled = state.speedSwipeSide != SpeedSwipeSide.RIGHT,
-        )
-        switch(PlaybackGesturesIndex.volumeBoost, viewModel.volumeBoost, viewModel::setVolumeBoost)
-        choice(PlaybackGesturesIndex.speedSwipe, onClick = { openDialog(PlaybackDialog.SPEED_SWIPE_SIDE) }) {
-            speedSwipeSideLabel(state.speedSwipeSide)
-        }
-        switch(
-            PlaybackGesturesIndex.holdSpeedSlide,
-            viewModel.holdSpeedSlide,
-            viewModel::setHoldSpeedSlide,
-            enabled = state.holdSpeedOn,
-        )
-        switch(PlaybackGesturesIndex.twoFingerSpeedSwipe, viewModel.twoFingerSpeedSwipe, viewModel::setTwoFingerSpeedSwipe)
-        val holdSlides = state.holdSpeedOn && state.holdSpeedSlide
-        if (state.speedSwipeSide != SpeedSwipeSide.OFF || state.twoFingerSpeedSwipe || state.musicSpeedSwipe || holdSlides) {
-            choice(PlaybackGesturesIndex.speedSwipeStep, onClick = { openDialog(PlaybackDialog.SPEED_SWIPE_STEP) }) {
-                val step by viewModel.speedSwipeStep.collectAsStateWithLifecycle()
-                speedSwipeStepLabel(step)
-            }
-        }
-        switch(PlaybackGesturesIndex.seekGesture, viewModel.seekGesture, viewModel::setSeekGesture)
-        switch(PlaybackGesturesIndex.moreVideosGesture, viewModel.moreVideosGesture, viewModel::setMoreVideosGesture)
-        switch(PlaybackGesturesIndex.chapterSkipGesture, viewModel.chapterSkipGesture, viewModel::setChapterSkipGesture)
-        switch(PlaybackGesturesIndex.controlsWhileLoading, viewModel.controlsWhileLoading, viewModel::setControlsWhileLoading)
-    }
-    group(key = "playback.buttons", header = R.string.settings_section_player_buttons) {
-        switch(PlaybackIndex.castButton, viewModel.castButton, viewModel::setCastButton)
-        switch(PlaybackIndex.captionsButton, viewModel.captionsButton, viewModel::setCaptionsButton)
-        switch(PlaybackIndex.pipButton, viewModel.pipButton, viewModel::setPipButton)
-        switch(PlaybackIndex.autoplayButton, viewModel.autoplayButton, viewModel::setAutoplayButton)
-        switch(PlaybackIndex.sleepTimerButton, viewModel.sleepTimerButton, viewModel::setSleepTimerButton)
-        switch(PlaybackIndex.lockButton, viewModel.lockButton, viewModel::setLockButton)
-        switch(PlaybackIndex.speedIndicator, viewModel.speedIndicator, viewModel::setSpeedIndicator)
-        switch(PlaybackIndex.commentsButton, viewModel.commentsButton, viewModel::setCommentsButton)
-        switch(PlaybackIndex.sponsorBlockButton, viewModel.sponsorBlockButton, viewModel::setSponsorBlockButton)
-        switch(PlaybackIndex.nextPrevButtons, viewModel.nextPrevButtons, viewModel::setNextPrevButtons)
-    }
-    group(key = "playback.pip", header = R.string.settings_section_pip) {
-        switch(PlaybackIndex.autoPip, viewModel.autoPip, viewModel::setAutoPip)
-        switch(PlaybackIndex.continueWatchingMiniPlayer, viewModel.continueWatchingMiniPlayer, viewModel::setContinueWatchingMiniPlayer)
-        switch(PlaybackIndex.minimizeToAudioBar, viewModel.minimizeToAudioBar, viewModel::setMinimizeToAudioBar)
-        switch(PlaybackIndex.restoreMusicMiniPlayer, viewModel.restoreMusicMiniPlayer, viewModel::setRestoreMusicMiniPlayer)
-        switch(PlaybackIndex.openMusicPlayerOnPlay, viewModel.openMusicPlayerOnPlay, viewModel::setOpenMusicPlayerOnPlay)
-    }
-    group(key = "playback.languages", header = R.string.settings_section_language_captions) {
-        choice(PlaybackIndex.audioLanguage, onClick = { openDialog(PlaybackDialog.AUDIO_LANGUAGE) }) {
-            val code by viewModel.audioLanguage.collectAsStateWithLifecycle()
-            audioLanguageLabel(code)
-        }
-        choice(PlaybackIndex.subtitleLanguage, onClick = { openDialog(PlaybackDialog.SUBTITLE_LANGUAGE) }) {
-            val code by viewModel.subtitleLanguage.collectAsStateWithLifecycle()
-            subtitleLanguageLabel(code)
-        }
-        switch(PlaybackIndex.autoCaptions, viewModel.autoCaptions, viewModel::setAutoCaptions)
-    }
-    watchPageSection(viewModel, state, openDialog)
-    shortsPlayerSection(viewModel, state, openDialog)
     group(key = "playback.music", header = R.string.settings_section_music) {
         switch(PlaybackIndex.endlessRadio, viewModel.endlessRadio, viewModel::setEndlessRadio)
         switch(PlaybackIndex.pauseMusicWhenMuted, viewModel.pauseMusicWhenMuted, viewModel::setPauseMusicWhenMuted)

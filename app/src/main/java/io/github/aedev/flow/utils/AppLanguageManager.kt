@@ -28,6 +28,8 @@ object AppLanguageManager {
 
     private val supportedLanguageTags = BuildConfig.APP_LANGUAGE_TAGS.split(',')
 
+    private const val FORCE_ARABIC = true
+
     private val applied = MutableStateFlow<String?>(null)
 
     /**
@@ -76,6 +78,7 @@ object AppLanguageManager {
      * saved here; a choice saved before the system kept one is handed over to it once.
      */
     fun resolveLanguageTag(context: Context): String {
+        if (FORCE_ARABIC) return "ar".also { applied.value = it }
         val stored = loadSelectedLanguageTag(context)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return stored.also { applied.value = normalizeLanguageTag(it) }
         val prefs = context.getSharedPreferences(PREFS_FILE, Context.MODE_PRIVATE)

@@ -43,7 +43,10 @@ internal fun InterestsStep(
     onRevealed: () -> Unit,
     contentPadding: PaddingValues,
 ) {
-    val categories = NeuroTopicCatalog.TOPIC_CATEGORIES
+    val categories =
+        NeuroTopicCatalog.TOPIC_CATEGORIES
+            .filter { it.name == "Music" }
+            .map { it.copy(topics = it.topics.filter { t -> t in MUSIC_GENRES }) }
     var visibleSections by remember { mutableIntStateOf(if (revealed) categories.size else 0) }
     LaunchedEffect(Unit) {
         if (revealed) return@LaunchedEffect
@@ -99,3 +102,9 @@ private fun InterestCategorySection(
         }
     }
 }
+
+private val MUSIC_GENRES =
+    setOf(
+        "Music", "Pop Music", "Hip Hop", "R&B", "Rock", "Metal", "Jazz", "Classical", "Electronic",
+        "EDM", "Lo-Fi", "K-Pop", "J-Pop", "Country", "Indie Music", "Concerts", "DJ",
+    )

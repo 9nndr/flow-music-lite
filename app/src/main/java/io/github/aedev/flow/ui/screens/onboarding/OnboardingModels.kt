@@ -15,9 +15,9 @@ enum class OnboardingStep(
 ) {
     WELCOME(null),
     INTERESTS(R.string.onboarding_step_interests),
-    CHANNELS(R.string.onboarding_step_channels),
+    CHANNELS(null),
     ARTISTS(R.string.onboarding_step_artists),
-    ALERTS(R.string.onboarding_step_alerts),
+    ALERTS(null),
     IMPORT(R.string.onboarding_step_import),
     READY(null),
     ;
