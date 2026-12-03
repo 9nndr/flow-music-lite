@@ -151,6 +151,9 @@ class PlayerPreferences(
         // UI preferences
         val GRID_ITEM_SIZE = stringPreferencesKey("grid_item_size")
         val UI_SCALE_PERCENT = intPreferencesKey("ui_scale_percent")
+        val SLEEP_AFTER_SONGS = intPreferencesKey("misc_sleep_after_songs")
+        val SHAKE_LEVEL = intPreferencesKey("misc_shake_level")
+        val FACE_DOWN_PAUSE = booleanPreferencesKey("misc_face_down_pause")
         val SHAKE_TO_SKIP = booleanPreferencesKey("misc_shake_to_skip")
         val KEEP_SCREEN_ON = booleanPreferencesKey("misc_keep_screen_on")
         val SLIDER_STYLE = stringPreferencesKey("slider_style")
@@ -700,6 +703,27 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.GRID_ITEM_SIZE] ?: "BIG"
             }
+
+    val sleepAfterSongs: Flow<Int> =
+        context.playerPreferencesDataStore.data.map { it[Keys.SLEEP_AFTER_SONGS] ?: 0 }
+
+    suspend fun setSleepAfterSongs(count: Int) {
+        context.playerPreferencesDataStore.edit { it[Keys.SLEEP_AFTER_SONGS] = count }
+    }
+
+    val shakeLevel: Flow<Int> =
+        context.playerPreferencesDataStore.data.map { it[Keys.SHAKE_LEVEL] ?: 1 }
+
+    suspend fun setShakeLevel(level: Int) {
+        context.playerPreferencesDataStore.edit { it[Keys.SHAKE_LEVEL] = level }
+    }
+
+    val faceDownPause: Flow<Boolean> =
+        context.playerPreferencesDataStore.data.map { it[Keys.FACE_DOWN_PAUSE] ?: false }
+
+    suspend fun setFaceDownPause(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { it[Keys.FACE_DOWN_PAUSE] = enabled }
+    }
 
     val shakeToSkip: Flow<Boolean> =
         context.playerPreferencesDataStore.data.map { it[Keys.SHAKE_TO_SKIP] ?: false }

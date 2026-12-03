@@ -233,6 +233,12 @@
     <string name="settings_ui_scale_title">حجم الشاشة</string>
     <string name="settings_misc_title">منوعات</string>
     <string name="settings_misc_summary">خيارات الموسيقى والتشغيل</string>
+    <string name="misc_off">إيقاف</string>
+    <string name="misc_sleep_songs_title">إيقاف بعد عدد أغاني</string>
+    <string name="misc_sleep_songs_summary">التشغيل يقف بعد ما يخلص العدد ده من الأغاني</string>
+    <string name="misc_shake_level_title">حساسية الرج</string>
+    <string name="misc_face_down_title">إيقاف مؤقت لما الشاشة لتحت</string>
+    <string name="misc_face_down_summary">التشغيل يقف لما تحط الموبايل وشاشته لتحت</string>
     <string name="misc_shake_title">رج الموبايل للأغنية التالية</string>
     <string name="misc_shake_summary">هز الموبايل عشان تتخطى للأغنية اللي بعدها</string>
     <string name="misc_screen_on_title">إبقاء الشاشة شغالة</string>

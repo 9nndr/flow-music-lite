@@ -103,6 +103,16 @@ class PlaybackSettingsViewModel
         val continueWatchingMiniPlayer = preferences.miniPlayerContinueWatchingEnabled.asState(true)
         val minimizeToAudioBar = preferences.minimizeToAudioBar.asState(false)
         val restoreMusicMiniPlayer = preferences.showRestoredMusicMiniPlayer.asState(true)
+        val sleepAfterSongs = preferences.sleepAfterSongs.asState(0)
+        val shakeLevel = preferences.shakeLevel.asState(1)
+        val faceDownPause = preferences.faceDownPause.asState(false)
+
+        fun setSleepAfterSongs(value: Int) = write { preferences.setSleepAfterSongs(value) }
+
+        fun setShakeLevel(value: Int) = write { preferences.setShakeLevel(value) }
+
+        fun setFaceDownPause(value: Boolean) = write { preferences.setFaceDownPause(value) }
+
         val shakeToSkip = preferences.shakeToSkip.asState(false)
         val keepScreenOn = preferences.keepScreenOn.asState(false)
 

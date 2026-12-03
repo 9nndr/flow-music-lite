@@ -214,6 +214,9 @@ class Media3MusicService : MediaLibraryService() {
             .setUsage(C.USAGE_MEDIA)
             .build()
     private var handlesAudioFocus = true
+    private var shakeThreshold = 2.7
+    private var sleepAfterSongsLimit = 0
+    private var songsSinceStart = 0
     private var applyingSavedShuffle = false
     private lateinit var connectivityObserver: NetworkConnectivityObserver
 
@@ -398,6 +401,63 @@ class Media3MusicService : MediaLibraryService() {
         }
 
         lifecycleScope.launch {
+            prefs.shakeLevel.distinctUntilChanged().collectLatest { level ->
+                shakeThreshold = when (level) { 0 -> 2.2; 2 -> 3.3; else -> 2.7 }
+            }
+        }
+
+        lifecycleScope.launch {
+            prefs.sleepAfterSongs.distinctUntilChanged().collectLatest { count ->
+                sleepAfterSongsLimit = count
+                songsSinceStart = 0
+            }
+        }
+
+        player.addListener(
+            object : androidx.media3.common.Player.Listener {
+                override fun onMediaItemTransition(
+                    mediaItem: androidx.media3.common.MediaItem?,
+                    reason: Int,
+                ) {
+                    if (sleepAfterSongsLimit > 0 && reason == androidx.media3.common.Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+                        songsSinceStart++
+                        if (songsSinceStart >= sleepAfterSongsLimit) {
+                            songsSinceStart = 0
+                            player.pause()
+                        }
+                    }
+                }
+            },
+        )
+
+        lifecycleScope.launch {
+            prefs.faceDownPause.distinctUntilChanged().collectLatest { enabled ->
+                if (!enabled) return@collectLatest
+                val sm = getSystemService(android.content.Context.SENSOR_SERVICE) as android.hardware.SensorManager
+                val sensor = sm.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER) ?: return@collectLatest
+                var lastPause = 0L
+                val listener =
+                    object : android.hardware.SensorEventListener {
+                        override fun onSensorChanged(event: android.hardware.SensorEvent) {
+                            val now = android.os.SystemClock.elapsedRealtime()
+                            if (event.values[2] < -8.5f && now - lastPause > 3000L) {
+                                lastPause = now
+                                if (player.isPlaying) player.pause()
+                            }
+                        }
+
+                        override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) = Unit
+                    }
+                sm.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_NORMAL)
+                try {
+                    kotlinx.coroutines.awaitCancellation()
+                } finally {
+                    sm.unregisterListener(listener)
+                }
+            }
+        }
+
+        lifecycleScope.launch {
             prefs.shakeToSkip.distinctUntilChanged().collectLatest { enabled ->
                 if (!enabled) return@collectLatest
                 val sm = getSystemService(android.content.Context.SENSOR_SERVICE) as android.hardware.SensorManager
@@ -411,7 +471,7 @@ class Media3MusicService : MediaLibraryService() {
                             val z = event.values[2]
                             val g = Math.sqrt((x * x + y * y + z * z).toDouble()) / 9.81
                             val now = android.os.SystemClock.elapsedRealtime()
-                            if (g > 2.7 && now - lastShake > 1500L) {
+                            if (g > shakeThreshold && now - lastShake > 1500L) {
                                 lastShake = now
                                 if (player.isPlaying) player.seekToNextMediaItem()
                             }

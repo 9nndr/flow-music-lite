@@ -1050,6 +1050,12 @@
     <string name="settings_ui_scale_title">Screen size</string>
     <string name="settings_misc_title">Misc</string>
     <string name="settings_misc_summary">Music toggles</string>
+    <string name="misc_off">Off</string>
+    <string name="misc_sleep_songs_title">Stop after songs</string>
+    <string name="misc_sleep_songs_summary">Pause after this many songs finish</string>
+    <string name="misc_shake_level_title">Shake sensitivity</string>
+    <string name="misc_face_down_title">Pause when face down</string>
+    <string name="misc_face_down_summary">Playback pauses when the phone is put screen down</string>
     <string name="misc_shake_title">Shake to skip</string>
     <string name="misc_shake_summary">Shake the phone to play the next song</string>
     <string name="misc_screen_on_title">Keep screen on</string>
