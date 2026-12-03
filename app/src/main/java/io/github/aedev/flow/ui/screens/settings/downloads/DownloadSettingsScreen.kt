@@ -170,9 +170,6 @@ internal fun DownloadSettingsScreen(
         highlight = highlight,
     ) {
         group(key = "downloads.storage", header = R.string.storage_header) {
-            nav(DownloadsIndex.videoLocation, value = videoPath, icon = Icons.Outlined.VideoFile, showChevron = false, onClick = {
-                locationTarget = DownloadTarget.VIDEO
-            })
             nav(DownloadsIndex.musicLocation, value = musicPath, icon = Icons.Outlined.AudioFile, showChevron = false, onClick = {
                 locationTarget = DownloadTarget.MUSIC
             })
@@ -180,10 +177,6 @@ internal fun DownloadSettingsScreen(
         }
         downloadCacheSection(cacheViewModel, onEditLimit = { cacheLimit = it })
         group(key = "downloads.defaults", header = R.string.settings_section_download_defaults) {
-            choice(DownloadsIndex.quickQuality, onClick = { picker = DownloadPicker.QUALITY }) {
-                stringResource(videoQualityLabel(quickQuality))
-            }
-            choice(DownloadsIndex.codec, onClick = { picker = DownloadPicker.CODEC }) { codecLabel(codec) }
             choice(DownloadsIndex.musicQuality, onClick = { picker = DownloadPicker.MUSIC_QUALITY }) {
                 stringResource(musicQualityLabel(musicQuality))
             }
@@ -198,20 +191,9 @@ internal fun DownloadSettingsScreen(
             choice(DownloadsIndex.autoDownloadOpened, onClick = { picker = DownloadPicker.AUTO_DOWNLOAD }) {
                 stringResource(autoDownloadLabel(autoDownloadOpened))
             }
-            nav(
-                DestinationIndex.entry(SettingsDestination.CHANNEL_AUTO_DOWNLOAD),
-                valueText = { channelAutoDownloadValue(channelAutoDownloadCount) },
-                onClick = { onNavigate(SettingsTarget(SettingsDestination.CHANNEL_AUTO_DOWNLOAD)) },
-            )
             switch(DownloadsIndex.wifiOnly, viewModel.wifiOnly, viewModel::setWifiOnly)
-            switch(DownloadsIndex.subtitleFile, viewModel.subtitleFile, viewModel::setSubtitleFile)
         }
         group(key = "downloads.library", header = R.string.local_section_library) {
-            nav(
-                DestinationIndex.entry(SettingsDestination.LOCAL_MEDIA),
-                icon = Icons.Outlined.PermMedia,
-                onClick = { onNavigate(SettingsTarget(SettingsDestination.LOCAL_MEDIA)) },
-            )
             switch(DownloadsIndex.storageCard, viewModel.storageCard, viewModel::setStorageCard)
             switch(DownloadsIndex.confirmDelete, viewModel.confirmDelete, viewModel::setConfirmDelete)
             info(DownloadsIndex.retag, value = retagValue)
@@ -256,14 +238,6 @@ internal fun DownloadSettingsScreen(
                     onClick = { context.openAllFilesAccess() },
                 )
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    nav(
-                        DownloadsIndex.videoAccess,
-                        value = if (access.video) grantedLabel else videoDeniedLabel,
-                        icon = Icons.Outlined.PermMedia,
-                        enabled = !access.video,
-                        showChevron = false,
-                        onClick = { mediaPermission.launch(Manifest.permission.READ_MEDIA_VIDEO) },
-                    )
                     nav(
                         DownloadsIndex.audioAccess,
                         value = if (access.audio) grantedLabel else audioDeniedLabel,

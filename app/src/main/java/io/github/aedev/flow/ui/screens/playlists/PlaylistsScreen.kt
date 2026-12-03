@@ -80,7 +80,7 @@ fun PlaylistsScreen(
     val compact by viewModel.compactLayout.collectAsStateWithLifecycle()
     val rememberedShowMusic by viewModel.showMusic.collectAsStateWithLifecycle()
     val contentKind: MediaKind? =
-        fixedKind ?: rememberedShowMusic?.let { showMusic -> if (showMusic) MediaKind.Music else MediaKind.Videos }
+        fixedKind ?: MediaKind.Music
     var ownershipFilter by rememberSaveable { mutableStateOf(PlaylistOwnershipFilter.All) }
     var reordering by rememberSaveable { mutableStateOf(false) }
     var creationTarget by remember { mutableStateOf<PlaylistCreationTarget?>(null) }

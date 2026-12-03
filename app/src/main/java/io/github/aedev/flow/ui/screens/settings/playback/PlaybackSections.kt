@@ -88,10 +88,6 @@ internal fun SettingsListScope.playbackSections(
             row(PlaybackIndex.speedPresets.key) { shape -> SpeedPresetEditor(viewModel = viewModel, shape = shape) }
         }
         switch(PlaybackIndex.speedSlider, viewModel.speedSlider, viewModel::setSpeedSlider)
-        choice(PlaybackIndex.longPressSpeed, onClick = { openDialog(PlaybackDialog.LONG_PRESS_SPEED) }) {
-            val speed by viewModel.longPressSpeed.collectAsStateWithLifecycle()
-            longPressSpeedLabel(speed)
-        }
     }
     group(key = "playback.music", header = R.string.settings_section_music) {
         switch(PlaybackIndex.endlessRadio, viewModel.endlessRadio, viewModel::setEndlessRadio)

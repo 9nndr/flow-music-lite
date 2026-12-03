@@ -66,7 +66,7 @@ internal fun PlaylistLibraryFilterRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(
-            items = if (showKinds) MediaKind.entries else emptyList(),
+            items = if (showKinds) listOf(MediaKind.Music) else emptyList(),
             key = { it.name },
         ) { kind ->
             FlowFilterChip(

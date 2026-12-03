@@ -32,13 +32,15 @@ private val HiddenDestinations =
         SettingsDestination.HISTORY,
         SettingsDestination.WELLBEING,
         SettingsDestination.PROFILES,
+        SettingsDestination.LOCAL_MEDIA,
+        SettingsDestination.CHANNEL_AUTO_DOWNLOAD,
         SettingsDestination.ABOUT,
         SettingsDestination.DIAGNOSTICS,
     )
 
 private val HiddenKeyPrefixes =
     listOf(
-        "home.support", "navigation_bar.home", "navigation_bar.shorts", "navigation_bar.music", "navigation_bar.search", "navigation_bar.explore", "navigation_bar.downloads", "navigation_bar.local_media", "content.home", "content.subs", "content.shorts", "content.watch", "content.notes", "content.channel", "quality.shorts", "quality.video", "quality.thumb", "integrations.sponsor", "integrations.dearrow", "integrations.dislikes", "notifications.newVideos", "notifications.shorts", "home.deep", "home.persona",
+        "home.support", "appearance.video_card_style", "appearance.card_", "player_appearance.video", "player_appearance.shorts", "downloads.video", "downloads.quick", "downloads.codec", "downloads.subtitle", "downloads.channel", "downloads.local", "playback.long_press", "playback.related_videos", "playback.watch_actions", "playback.comments", "playback.comment", "playback.captions", "playback.subtitle", "playback.auto_captions", "playback.pip", "playback.auto_pip", "playback.cast", "playback.open_fullscreen", "playback.tilt_fullscreen", "playback.pause_video", "playback.speed_per_channel", "playback.continue_watching", "playback.music_video_switch", "date_time.override.watch", "navigation_bar.home", "navigation_bar.shorts", "navigation_bar.music", "navigation_bar.search", "navigation_bar.explore", "navigation_bar.downloads", "navigation_bar.local_media", "content.home", "content.subs", "content.shorts", "content.watch", "content.notes", "content.channel", "quality.shorts", "quality.video", "quality.thumb", "integrations.sponsor", "integrations.dearrow", "integrations.dislikes", "notifications.newVideos", "notifications.shorts", "home.deep", "home.persona",
         "about.website", "about.github", "about.reddit", "about.creator",
         "about.license", "about.newpipe", "about.notices", "about.changelog",
     )

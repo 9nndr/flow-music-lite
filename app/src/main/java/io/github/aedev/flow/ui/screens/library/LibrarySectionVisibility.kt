@@ -13,7 +13,7 @@ internal fun visibleContentSections(
         .filter { it !in hidden && it !in VideoOnlySections }
 
 /** Notes goes with the notes switch in Content settings as well as its own. */
-private val VideoOnlySections = setOf(LibrarySection.SAVED_SHORTS, LibrarySection.WATCH_LATER, LibrarySection.LIKED_VIDEOS, LibrarySection.VIDEO_PLAYLISTS)
+private val VideoOnlySections = setOf(LibrarySection.SAVED_SHORTS, LibrarySection.WATCH_LATER, LibrarySection.LIKED_VIDEOS, LibrarySection.VIDEO_PLAYLISTS, LibrarySection.LOCAL_MEDIA)
 
 internal fun visibleSettingsSections(
     hidden: Set<LibrarySection>,
