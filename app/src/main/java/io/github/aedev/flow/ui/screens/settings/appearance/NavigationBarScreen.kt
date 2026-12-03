@@ -111,23 +111,6 @@ internal fun NavigationBarScreen(
             }
         }
         group(key = "navigation_bar.tabs", header = R.string.settings_section_tabs) {
-            switch(NavigationBarIndex.home, visibility.home, viewModel::setHomeTab, icon = Icons.Outlined.Home)
-            switch(
-                NavigationBarIndex.shorts,
-                checked = visibility.shorts && shortsContent,
-                onCheckedChange = viewModel::setShortsTab,
-                enabled = shortsContent,
-                summary = if (shortsContent) null else shortsHiddenSummary,
-                icon = Icons.Outlined.Slideshow,
-            )
-            switch(NavigationBarIndex.music, visibility.music, viewModel::setMusicTab, icon = Icons.Outlined.MusicNote)
-            switch(NavigationBarIndex.search, visibility.search, viewModel::setSearchTab, icon = Icons.Outlined.Search)
-            if (visibility.search) {
-                switch(NavigationBarIndex.hideTopSearch, hideTopSearch, viewModel::setHideTopSearchWithTab, icon = Icons.Outlined.SearchOff)
-            }
-            switch(NavigationBarIndex.explore, visibility.categories, viewModel::setExploreTab, icon = Icons.Outlined.Explore)
-            switch(NavigationBarIndex.downloads, visibility.downloads, viewModel::setDownloadsTab, icon = Icons.Outlined.Download)
-            switch(NavigationBarIndex.localMedia, visibility.localMedia, viewModel::setLocalMediaTab, icon = Icons.Outlined.PermMedia)
             switch(NavigationBarIndex.hideOnScroll, hideOnScroll, viewModel::setHideNavOnScroll, icon = Icons.Outlined.UnfoldLess)
             switch(NavigationBarIndex.showOnSearch, searchShowsBar, viewModel::setSearchShowsNavBar, icon = Icons.Outlined.CallToAction)
             switch(
