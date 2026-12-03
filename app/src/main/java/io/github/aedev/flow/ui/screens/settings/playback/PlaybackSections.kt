@@ -137,7 +137,6 @@ internal fun SettingsListScope.playbackSections(
         switch(PlaybackIndex.resumeFromHeadphones, viewModel.resumeFromHeadphones, viewModel::setResumeFromHeadphones)
         switch(PlaybackIndex.musicSpeedSwipe, viewModel.musicSpeedSwipe, viewModel::setMusicSpeedSwipe)
         switch(PlaybackIndex.musicVolumeSwipe, viewModel.musicVolumeSwipe, viewModel::setMusicVolumeSwipe)
-        switch(PlaybackIndex.musicVideoSwitch, viewModel.musicVideoSwitch, viewModel::setMusicVideoSwitch)
         entryRow(PlaybackIndex.lockScreenPlayer) { shape ->
             LockScreenPlayerSwitch(viewModel.lockScreenPlayer, viewModel::setLockScreenPlayer, shape)
         }

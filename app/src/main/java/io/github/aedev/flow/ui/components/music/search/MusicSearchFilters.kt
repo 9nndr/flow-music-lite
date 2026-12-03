@@ -29,6 +29,7 @@ internal fun musicSearchFilters(offeredParams: List<String>): List<SearchFilter>
         .mapNotNull { param -> DefaultMusicSearchFilters.firstOrNull { it.value.take(KIND_LENGTH) == param.take(KIND_LENGTH) } }
         .distinct()
         .ifEmpty { DefaultMusicSearchFilters }
+        .filter { it != SearchFilter.FILTER_VIDEO }
 
 private const val KIND_LENGTH = 11
 
