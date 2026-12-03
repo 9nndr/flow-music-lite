@@ -13,7 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private const val SHARE_DIR = "lyrics"
-private const val SHARE_FILE = "flow_lyrics.png"
+private const val SHARE_FILE = "musiclite_lyrics.png"
 private const val PNG_MIME = "image/png"
 
 /** Sends the card through the system share sheet. False when the image could not be written. */

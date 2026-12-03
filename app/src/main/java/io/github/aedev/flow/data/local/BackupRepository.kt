@@ -1690,7 +1690,7 @@ class BackupRepository(
                 val backupData = buildBackupData()
                 val brainBytes = exportBrainBytes()
 
-                writeToFolder(folderUri, "flow_master_backup.zip", "application/zip") { out ->
+                writeToFolder(folderUri, "musiclite_master_backup.zip", "application/zip") { out ->
                     writeMasterZip(out, backupData, brainBytes, musicBrain, recap, favouriteArtists)
                 }
             } catch (e: Exception) {

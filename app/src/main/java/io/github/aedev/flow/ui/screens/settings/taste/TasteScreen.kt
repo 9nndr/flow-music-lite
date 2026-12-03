@@ -107,10 +107,10 @@ internal fun TasteScreen(
                 onOpenFavouriteArtists = { onNavigate(SettingsTarget(SettingsDestination.FAVOURITE_ARTISTS)) },
                 onOpenDiscoverChannels = { onNavigate(SettingsTarget(SettingsDestination.DISCOVER_CHANNELS)) },
                 onOpenRecap = onOpenRecap,
-                onExportVideo = { exportVideo.launch("flow_video_profile_${LocalDate.now()}.json") }.takeIf { canPickFile },
+                onExportVideo = { exportVideo.launch("musiclite_video_profile_${LocalDate.now()}.json") }.takeIf { canPickFile },
                 onImportVideo = { importVideo.launch(arrayOf(JSON)) }.takeIf { canPickFile },
                 onResetVideo = { confirmReset = ResetKind.VIDEO },
-                onExportMusic = { exportMusic.launch("flow_music_profile_${LocalDate.now()}.json") }.takeIf { canPickFile },
+                onExportMusic = { exportMusic.launch("musiclite_music_profile_${LocalDate.now()}.json") }.takeIf { canPickFile },
                 onImportMusic = { importMusic.launch(arrayOf(JSON)) }.takeIf { canPickFile },
                 onResetMusic = { confirmReset = ResetKind.MUSIC },
             )
