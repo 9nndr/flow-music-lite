@@ -95,6 +95,7 @@ internal object DestinationIndex {
             SettingsDestination.CHANNEL_AUTO_DOWNLOAD -> R.string.channel_auto_download_summary
             SettingsDestination.NOTIFICATIONS -> R.string.settings_item_notifications_subtitle
             SettingsDestination.NETWORK -> R.string.settings_network_summary
+            SettingsDestination.MISC -> R.string.settings_misc_summary
             SettingsDestination.WELLBEING -> R.string.settings_wellbeing_summary
             SettingsDestination.SECURITY -> R.string.settings_security_summary
             SettingsDestination.WIDGETS -> R.string.settings_widgets_summary

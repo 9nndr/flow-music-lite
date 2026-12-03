@@ -77,6 +77,7 @@ internal fun SettingsListScope.homeContent(
         page(SettingsDestination.DOWNLOADS)
     }
     group(key = "home.system", header = R.string.settings_group_system) {
+        page(SettingsDestination.MISC)
         page(SettingsDestination.NOTIFICATIONS)
         page(SettingsDestination.NETWORK)
         page(SettingsDestination.SECURITY)

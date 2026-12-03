@@ -49,6 +49,7 @@ internal fun destinationIcon(destination: SettingsDestination): ImageVector =
         SettingsDestination.DOWNLOADS -> Icons.Outlined.Download
         SettingsDestination.NOTIFICATIONS -> Icons.Outlined.NotificationsNone
         SettingsDestination.NETWORK -> Icons.Outlined.Public
+        SettingsDestination.MISC -> Icons.Outlined.Settings
         SettingsDestination.WELLBEING -> Icons.Outlined.SelfImprovement
         SettingsDestination.SECURITY -> Icons.Outlined.Lock
         SettingsDestination.WIDGETS -> Icons.Outlined.Widgets

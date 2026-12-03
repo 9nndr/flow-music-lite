@@ -222,6 +222,15 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+            val keepScreenOnPref by uiScalePrefs.keepScreenOn.collectAsState(initial = false)
+            androidx.compose.runtime.DisposableEffect(keepScreenOnPref) {
+                if (keepScreenOnPref) {
+                    window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+                onDispose { window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
+            }
             val uiScalePercent by uiScalePrefs.uiScalePercent.collectAsState(initial = 80)
             CompositionLocalProvider(
                 androidx.compose.ui.platform.LocalDensity provides

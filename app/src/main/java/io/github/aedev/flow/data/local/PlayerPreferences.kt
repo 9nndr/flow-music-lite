@@ -151,6 +151,8 @@ class PlayerPreferences(
         // UI preferences
         val GRID_ITEM_SIZE = stringPreferencesKey("grid_item_size")
         val UI_SCALE_PERCENT = intPreferencesKey("ui_scale_percent")
+        val SHAKE_TO_SKIP = booleanPreferencesKey("misc_shake_to_skip")
+        val KEEP_SCREEN_ON = booleanPreferencesKey("misc_keep_screen_on")
         val SLIDER_STYLE = stringPreferencesKey("slider_style")
         val MUSIC_PLAYER_BACKGROUND_STYLE = stringPreferencesKey("music_player_background_style")
         val HIDE_MUSIC_PLAYER_ARTWORK = booleanPreferencesKey("hide_music_player_artwork")
@@ -698,6 +700,20 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.GRID_ITEM_SIZE] ?: "BIG"
             }
+
+    val shakeToSkip: Flow<Boolean> =
+        context.playerPreferencesDataStore.data.map { it[Keys.SHAKE_TO_SKIP] ?: false }
+
+    suspend fun setShakeToSkip(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { it[Keys.SHAKE_TO_SKIP] = enabled }
+    }
+
+    val keepScreenOn: Flow<Boolean> =
+        context.playerPreferencesDataStore.data.map { it[Keys.KEEP_SCREEN_ON] ?: false }
+
+    suspend fun setKeepScreenOn(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { it[Keys.KEEP_SCREEN_ON] = enabled }
+    }
 
     val uiScalePercent: Flow<Int> =
         context.playerPreferencesDataStore.data

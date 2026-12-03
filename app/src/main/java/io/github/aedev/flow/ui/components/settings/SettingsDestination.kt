@@ -49,6 +49,7 @@ enum class SettingsDestination(
     CHANNEL_AUTO_DOWNLOAD("channel_auto_download", R.string.channel_auto_download_title, DOWNLOADS),
     NOTIFICATIONS("notifications", R.string.settings_header_notifications),
     NETWORK("network", R.string.settings_network_title),
+    MISC("misc", R.string.settings_misc_title),
     WELLBEING("wellbeing", R.string.settings_wellbeing_title),
     SECURITY("security", R.string.settings_security_title),
     ABOUT("about", R.string.settings_item_about_flow),

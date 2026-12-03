@@ -231,6 +231,14 @@
     <string name="settings_export_success">تم تصدير البيانات بنجاح</string>
     <string name="settings_export_failed">فشل التصدير: %1$s</string>
     <string name="settings_ui_scale_title">حجم الشاشة</string>
+    <string name="settings_misc_title">منوعات</string>
+    <string name="settings_misc_summary">خيارات الموسيقى والتشغيل</string>
+    <string name="misc_shake_title">رج الموبايل للأغنية التالية</string>
+    <string name="misc_shake_summary">هز الموبايل عشان تتخطى للأغنية اللي بعدها</string>
+    <string name="misc_screen_on_title">إبقاء الشاشة شغالة</string>
+    <string name="misc_screen_on_summary">الشاشة تفضل شغالة طول ما التطبيق مفتوح</string>
+    <string name="misc_keep_playing_title">الاستمرار في التشغيل فوق أي تطبيق آخر</string>
+    <string name="misc_keep_playing_summary">الأغاني لا تتوقف لما أي تطبيق تاني يشغّل صوت</string>
     <string name="appearance_title">المظهر</string>
     <string name="appearance_subtitle">خصّص تجربتك مع Music Lite</string>
     <string name="appearance_current_theme">الموضوع الحالي</string>

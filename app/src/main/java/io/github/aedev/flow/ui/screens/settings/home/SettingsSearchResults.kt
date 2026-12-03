@@ -31,6 +31,7 @@ private val HiddenDestinations =
         SettingsDestination.LANGUAGE_REGION,
         SettingsDestination.HISTORY,
         SettingsDestination.WELLBEING,
+        SettingsDestination.MISC,
         SettingsDestination.PROFILES,
         SettingsDestination.LOCAL_MEDIA,
         SettingsDestination.CHANNEL_AUTO_DOWNLOAD,

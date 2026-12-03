@@ -396,6 +396,37 @@ class Media3MusicService : MediaLibraryService() {
                 .distinctUntilChanged()
                 .collectLatest(::applyPlayDuringCallsPreference)
         }
+
+        lifecycleScope.launch {
+            prefs.shakeToSkip.distinctUntilChanged().collectLatest { enabled ->
+                if (!enabled) return@collectLatest
+                val sm = getSystemService(android.content.Context.SENSOR_SERVICE) as android.hardware.SensorManager
+                val sensor = sm.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER) ?: return@collectLatest
+                var lastShake = 0L
+                val listener =
+                    object : android.hardware.SensorEventListener {
+                        override fun onSensorChanged(event: android.hardware.SensorEvent) {
+                            val x = event.values[0]
+                            val y = event.values[1]
+                            val z = event.values[2]
+                            val g = Math.sqrt((x * x + y * y + z * z).toDouble()) / 9.81
+                            val now = android.os.SystemClock.elapsedRealtime()
+                            if (g > 2.7 && now - lastShake > 1500L) {
+                                lastShake = now
+                                if (player.isPlaying) player.seekToNextMediaItem()
+                            }
+                        }
+
+                        override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) = Unit
+                    }
+                sm.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_UI)
+                try {
+                    kotlinx.coroutines.awaitCancellation()
+                } finally {
+                    sm.unregisterListener(listener)
+                }
+            }
+        }
     }
 
     private var downloadGainLookupFor: String? = null

@@ -197,6 +197,10 @@ internal fun SettingsDetail(
             NetworkSettingsScreen(onBack = onBack, highlight = target.highlight)
         }
 
+        SettingsDestination.MISC -> {
+            io.github.aedev.flow.ui.screens.settings.misc.MiscScreen(onBack = onBack, highlight = target.highlight)
+        }
+
         SettingsDestination.WELLBEING -> {
             WellbeingScreen(onBack = onBack, highlight = target.highlight)
         }

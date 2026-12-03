@@ -103,6 +103,13 @@ class PlaybackSettingsViewModel
         val continueWatchingMiniPlayer = preferences.miniPlayerContinueWatchingEnabled.asState(true)
         val minimizeToAudioBar = preferences.minimizeToAudioBar.asState(false)
         val restoreMusicMiniPlayer = preferences.showRestoredMusicMiniPlayer.asState(true)
+        val shakeToSkip = preferences.shakeToSkip.asState(false)
+        val keepScreenOn = preferences.keepScreenOn.asState(false)
+
+        fun setShakeToSkip(value: Boolean) = write { preferences.setShakeToSkip(value) }
+
+        fun setKeepScreenOn(value: Boolean) = write { preferences.setKeepScreenOn(value) }
+
         val openMusicPlayerOnPlay = preferences.openMusicPlayerOnPlay.asState(false)
 
         val audioLanguage = preferences.preferredAudioLanguage.asState(ORIGINAL_AUDIO)

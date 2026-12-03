@@ -1048,6 +1048,14 @@
     <string name="settings_export_failed">Export failed: %1$s</string>
     <!-- Appearance Screen -->
     <string name="settings_ui_scale_title">Screen size</string>
+    <string name="settings_misc_title">Misc</string>
+    <string name="settings_misc_summary">Music toggles</string>
+    <string name="misc_shake_title">Shake to skip</string>
+    <string name="misc_shake_summary">Shake the phone to play the next song</string>
+    <string name="misc_screen_on_title">Keep screen on</string>
+    <string name="misc_screen_on_summary">The screen stays on while the app is open</string>
+    <string name="misc_keep_playing_title">Keep playing over other apps</string>
+    <string name="misc_keep_playing_summary">Songs do not stop when another app plays sound</string>
     <string name="appearance_title">Appearance</string>
     <string name="appearance_subtitle">Personalize your Music Lite experience</string>
     <string name="appearance_current_theme">CURRENT THEME</string>
