@@ -225,7 +225,7 @@ fun LazyListScope.musicHomeFeed(
             }
 
             HomeSectionType.MUSIC_VIDEOS_FOR_YOU -> {
-                val videos = uiState.musicVideosForYou.ifEmpty { uiState.musicVideos }
+                val videos = uiState.musicVideosForYou.ifEmpty { uiState.musicVideos }.take(0)
                 mediaShelf(
                     id = "music_videos_for_you",
                     titleRes = R.string.section_music_videos_for_you,
@@ -241,7 +241,7 @@ fun LazyListScope.musicHomeFeed(
                 mediaShelf(
                     id = "music_videos",
                     titleRes = R.string.section_music_videos,
-                    tracks = if (uiState.musicVideosForYou.isEmpty()) uiState.musicVideos else emptyList(),
+                    tracks = emptyList(),
                     downloaded = downloaded,
                     onTrackClick = onVideoClick,
                     onPlayAll = { uiState.musicVideos.firstOrNull()?.let(onVideoClick) },

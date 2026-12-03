@@ -215,7 +215,7 @@ internal fun MusicSearchBody(
                 contentPadding = PaddingValues(bottom = flowBottomContentPadding()),
             ) {
                 if (uiState.activeFilter == null && summaries != null) {
-                    summaries.forEachIndexed { index, summary ->
+                    summaries.filter { it.kind != SearchSummaryKind.VIDEOS }.forEachIndexed { index, summary ->
                         item(key = "summary_header_$index") {
                             MusicSectionHeader(title = searchSummaryTitle(summary))
                         }

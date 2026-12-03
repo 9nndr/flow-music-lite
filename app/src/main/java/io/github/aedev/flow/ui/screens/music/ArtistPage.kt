@@ -290,7 +290,7 @@ internal fun ArtistPage(
                     }
                 }
 
-                if (artistDetails.videos.isNotEmpty()) {
+                if (false && artistDetails.videos.isNotEmpty()) {
                     item(key = "videos") {
                         MusicShelf(
                             title = stringResource(R.string.tab_videos),

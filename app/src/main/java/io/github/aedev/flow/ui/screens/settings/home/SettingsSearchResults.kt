@@ -38,7 +38,7 @@ private val HiddenDestinations =
 
 private val HiddenKeyPrefixes =
     listOf(
-        "home.support", "content.home", "content.subs", "content.shorts", "content.watch", "content.notes", "content.channel", "quality.shorts", "quality.video", "quality.thumb", "integrations.sponsor", "integrations.dearrow", "integrations.dislikes", "notifications.newVideos", "notifications.shorts", "home.deep", "home.persona",
+        "home.support", "navigation_bar.home", "navigation_bar.shorts", "navigation_bar.music", "navigation_bar.search", "navigation_bar.explore", "navigation_bar.downloads", "navigation_bar.local_media", "content.home", "content.subs", "content.shorts", "content.watch", "content.notes", "content.channel", "quality.shorts", "quality.video", "quality.thumb", "integrations.sponsor", "integrations.dearrow", "integrations.dislikes", "notifications.newVideos", "notifications.shorts", "home.deep", "home.persona",
         "about.website", "about.github", "about.reddit", "about.creator",
         "about.license", "about.newpipe", "about.notices", "about.changelog",
     )
