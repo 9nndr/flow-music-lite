@@ -91,34 +91,8 @@ internal fun NotificationSettingsScreen(
                     )
                 }
             }
-            nav(
-                NotificationsIndex.interval,
-                value = intervalSummary,
-                enabled = enabled && newVideosOn,
-                showChevron = false,
-                icon = Icons.Outlined.Schedule,
-                onClick = { showIntervalDialog = true },
-            )
         }
         group(key = "notifications.types", header = R.string.settings_section_notification_types) {
-            switch(
-                NotificationsIndex.newVideos,
-                viewModel.newVideos,
-                viewModel::setNewVideos,
-                enabled = enabled,
-                icon = Icons.Outlined.Subscriptions,
-            )
-            choice(NotificationsIndex.inbox, onClick = { showInboxDialog = true }, icon = Icons.Outlined.Inbox) {
-                val source by viewModel.inboxSource.collectAsStateWithLifecycle()
-                inboxSourceLabel(source)
-            }
-            switch(
-                NotificationsIndex.shorts,
-                viewModel.shorts,
-                viewModel::setShorts,
-                enabled = enabled && newVideosOn,
-                icon = Icons.Outlined.Slideshow,
-            )
             switch(
                 NotificationsIndex.downloads,
                 viewModel.downloads,

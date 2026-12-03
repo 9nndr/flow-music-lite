@@ -76,40 +76,12 @@ internal fun IntegrationsScreen(
         highlight = highlight,
         snackbarHostState = snackbarHostState,
     ) {
-        sponsorBlockSection(
-            viewModel = viewModel,
-            enabled = sponsorBlock,
-            submitButton = submitButton,
-            userId = userId,
-            segments = segments,
-            skipButtonStyle = skipButtonStyle,
-            onPickSkipButtonStyle = { dialog = IntegrationsDialog.SKIP_BUTTON_STYLE },
-            onEditUserId = { dialog = IntegrationsDialog.USER_ID },
-            onPickColour = { colourCategory = it },
-        )
         group(key = "integrations.scrobbling.group", header = R.string.scrobbling_title) {
             nav(
                 DestinationIndex.entry(SettingsDestination.SCROBBLING),
                 icon = Icons.Outlined.GraphicEq,
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.SCROBBLING)) },
             )
-        }
-        group(key = "integrations.dearrow.group", header = R.string.player_settings_dearrow) {
-            switch(IntegrationsIndex.deArrow, viewModel.deArrow, viewModel::setDeArrow, icon = Icons.Outlined.AutoFixHigh)
-            // With thumbnails only, a frame is the only fallback left, so the row reads on; the stored value is kept.
-            switch(
-                IntegrationsIndex.deArrowRandomFrame,
-                checked = deArrowRandomFrame || deArrowThumbnailsOnly,
-                onCheckedChange = viewModel::setDeArrowRandomFrame,
-                enabled = deArrow && !deArrowThumbnailsOnly,
-            )
-            switch(
-                IntegrationsIndex.deArrowThumbnailsOnly,
-                viewModel.deArrowThumbnailsOnly,
-                viewModel::setDeArrowThumbnailsOnly,
-                enabled = deArrow,
-            )
-            switch(IntegrationsIndex.deArrowBadge, viewModel.deArrowBadge, viewModel::setDeArrowBadge, enabled = deArrow)
         }
         aiListSection(
             viewModel = viewModel,
@@ -125,9 +97,6 @@ internal fun IntegrationsScreen(
             onEditReportName = { dialog = IntegrationsDialog.AI_REPORT_NAME },
             onOpenHidden = { dialog = IntegrationsDialog.AI_HIDDEN },
         )
-        group(key = "integrations.dislikes.group", header = R.string.player_settings_rytd_title) {
-            switch(IntegrationsIndex.dislikes, viewModel.dislikes, viewModel::setDislikes, icon = Icons.Outlined.ThumbDownOffAlt)
-        }
         if (BuildConfig.UPDATER_ENABLED) {
             discordSection(
                 state = discordState,

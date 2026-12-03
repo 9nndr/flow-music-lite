@@ -31,11 +31,14 @@ private val HiddenDestinations =
         SettingsDestination.LANGUAGE_REGION,
         SettingsDestination.HISTORY,
         SettingsDestination.WELLBEING,
+        SettingsDestination.PROFILES,
+        SettingsDestination.ABOUT,
+        SettingsDestination.DIAGNOSTICS,
     )
 
 private val HiddenKeyPrefixes =
     listOf(
-        "home.support", "home.deep", "home.persona",
+        "home.support", "content.home", "content.subs", "content.shorts", "content.watch", "content.notes", "content.channel", "quality.shorts", "quality.video", "quality.thumb", "integrations.sponsor", "integrations.dearrow", "integrations.dislikes", "notifications.newVideos", "notifications.shorts", "home.deep", "home.persona",
         "about.website", "about.github", "about.reddit", "about.creator",
         "about.license", "about.newpipe", "about.notices", "about.changelog",
     )

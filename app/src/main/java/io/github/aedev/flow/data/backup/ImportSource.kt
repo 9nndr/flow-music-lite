@@ -26,11 +26,9 @@ enum class ImportSource(
         R.drawable.ic_youtube,
         listOf(
             ImportKind.TAKEOUT,
-            ImportKind.YOUTUBE_SUBSCRIPTIONS,
             ImportKind.YOUTUBE_HISTORY,
             ImportKind.YOUTUBE_LIKES,
             ImportKind.YOUTUBE_PLAYLIST,
-            ImportKind.WATCH_LATER,
             ImportKind.YOUTUBE_MUSIC_PLAYLIST,
         ),
     ),

@@ -60,20 +60,6 @@ internal fun ContentSettingsScreen(
         onBack = onBack,
         highlight = highlight,
     ) {
-        group(key = "content.home", header = R.string.settings_section_home) {
-            switch(ContentIndex.homeFeed, viewModel.homeFeed, viewModel::setHomeFeed)
-            switch(ContentIndex.refreshOnReselect, viewModel.refreshOnReselect, viewModel::setRefreshOnReselect)
-            choice(ContentIndex.feedAutoplay, onClick = { showFeedAutoplayDialog = true }) {
-                val mode by viewModel.feedAutoplay.collectAsStateWithLifecycle()
-                feedAutoplayLabel(mode)
-            }
-            switch(ContentIndex.homeChips, viewModel.homeChips, viewModel::setHomeChips)
-            switch(ContentIndex.homeNewVideosButton, viewModel.homeNewVideosButton, viewModel::setHomeNewVideosButton)
-            switch(ContentIndex.continueWatching, viewModel.continueWatching, viewModel::setContinueWatching)
-            switch(ContentIndex.homeShortsShelf, viewModel.homeShortsShelf, viewModel::setHomeShortsShelf, enabled = shortsContent)
-            switch(ContentIndex.homeSubscriptions, viewModel.homeSubscriptions, viewModel::setHomeSubscriptions)
-            switch(ContentIndex.hideWatchedHome, viewModel.hideWatchedHome, viewModel::setHideWatchedHome)
-        }
         group(key = "content.music", header = R.string.screen_title_music) {
             nav(
                 DestinationIndex.entry(SettingsDestination.MUSIC_HOME),
@@ -85,76 +71,6 @@ internal fun ContentSettingsScreen(
                 DestinationIndex.entry(SettingsDestination.LIBRARY),
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.LIBRARY)) },
             )
-        }
-        group(key = "content.subscriptions", header = R.string.settings_section_subscriptions) {
-            switch(ContentIndex.subsVideos, viewModel.subsVideos, viewModel::setSubsVideos)
-            switch(ContentIndex.subsShorts, viewModel.subsShorts, viewModel::setSubsShorts, enabled = shortsContent)
-            switch(ContentIndex.subsShortsShelf, viewModel.subsShortsShelf, viewModel::setSubsShortsShelf, enabled = shortsContent)
-            switch(ContentIndex.subsLive, viewModel.subsLive, viewModel::setSubsLive)
-            switch(ContentIndex.subsUpcoming, viewModel.subsUpcoming, viewModel::setSubsUpcoming)
-            switch(ContentIndex.subsCollaborations, viewModel.subsCollaborations, viewModel::setSubsCollaborations)
-            switch(ContentIndex.subsPostsChip, viewModel.subsPostsChip, viewModel::setSubsPostsChip)
-            row(ContentIndex.subsAllChip.key) { shape ->
-                FlowSwitchRow(
-                    title = stringResource(ContentIndex.subsAllChip.title),
-                    supportingText = stringResource(R.string.content_settings_subs_all_chip_subtitle),
-                    checked = subsAllChip || !subsHasGroupChip,
-                    onCheckedChange = viewModel::setSubsAllChip,
-                    enabled = subsHasGroupChip,
-                    shape = shape,
-                )
-            }
-            switch(ContentIndex.subsUngrouped, viewModel.subsUngrouped, viewModel::setSubsUngrouped)
-            switch(ContentIndex.hideWatchedSubs, viewModel.hideWatchedSubs, viewModel::setHideWatchedSubs)
-            switch(ContentIndex.hideUnplayableSubs, viewModel.hideUnplayableSubs, viewModel::setHideUnplayableSubs)
-            switch(ContentIndex.subsRefreshOnStartup, viewModel.subsRefreshOnStartup, viewModel::setSubsRefreshOnStartup)
-            switch(ContentIndex.subsCheckedCount, viewModel.subsCheckedCount, viewModel::setSubsCheckedCount)
-            switch(ContentIndex.subsSearchGlobal, viewModel.subsSearchGlobal, viewModel::setSubsSearchGlobal)
-        }
-        group(key = "content.channels", header = R.string.settings_section_channels) {
-            switch(ContentIndex.channelVideosTab, viewModel.channelVideosTab, viewModel::setChannelVideosTab)
-        }
-        group(key = "content.shorts", header = R.string.content_settings_header_shorts) {
-            switch(ContentIndex.shortsContent, viewModel.shortsContent, viewModel::setShortsContent)
-            row(ContentIndex.channelShortsTab.key) { shape ->
-                FlowSwitchRow(
-                    title = stringResource(ContentIndex.channelShortsTab.title),
-                    supportingText = stringResource(R.string.content_settings_channel_shorts_tab_subtitle),
-                    checked = channelShortsTab || shortsContent,
-                    onCheckedChange = viewModel::setChannelShortsTab,
-                    enabled = !shortsContent,
-                    shape = shape,
-                )
-            }
-            row(ContentIndex.searchShorts.key) { shape ->
-                FlowSwitchRow(
-                    title = stringResource(ContentIndex.searchShorts.title),
-                    supportingText = stringResource(R.string.content_settings_search_shorts_subtitle),
-                    checked = searchShorts || shortsContent,
-                    onCheckedChange = viewModel::setSearchShorts,
-                    enabled = !shortsContent,
-                    shape = shape,
-                )
-            }
-            switch(ContentIndex.hideWatchedShorts, viewModel.hideWatchedShorts, viewModel::setHideWatchedShorts, enabled = shortsContent)
-        }
-        group(key = "content.watch_later", header = R.string.watch_later) {
-            switch(ContentIndex.removeWatchedWatchLater, viewModel.removeWatchedWatchLater, viewModel::setRemoveWatchedWatchLater)
-        }
-        group(key = "content.watched", header = R.string.settings_section_watched) {
-            switch(ContentIndex.hideWatchedSuggestions, viewModel.hideWatchedSuggestions, viewModel::setHideWatchedSuggestions)
-            if (hideWatchedHome || hideWatchedSubs || hideWatchedShorts || hideWatchedSuggestions || removeWatchedWatchLater) {
-                choice(ContentIndex.watchedThreshold, onClick = { showThresholdDialog = true }) {
-                    val threshold by viewModel.watchedThreshold.collectAsStateWithLifecycle()
-                    watchedThresholdLabel(threshold)
-                }
-            }
-            switch(ContentIndex.countImportedAsWatched, viewModel.countImportedAsWatched, viewModel::setCountImportedAsWatched)
-        }
-        group(key = "content.notes", header = R.string.content_settings_notes_title) {
-            switch(ContentIndex.notes, viewModel.notes, viewModel::setNotes)
-            switch(ContentIndex.channelNotes, viewModel.channelNotes, viewModel::setChannelNotes, enabled = notes)
-            switch(ContentIndex.videoNotes, viewModel.videoNotes, viewModel::setVideoNotes, enabled = notes)
         }
         group(key = "content.sharing", header = R.string.settings_section_sharing) {
             switch(ContentIndex.shareWithoutText, viewModel.shareWithoutText, viewModel::setShareWithoutText)
