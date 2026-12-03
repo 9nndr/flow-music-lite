@@ -57,7 +57,7 @@ private val LegendSpacing = 6.dp
 private val LegendRowSpacing = 12.dp
 
 /** Each cache in the meter, in the order the bar and the rows show them. */
-private val MeteredTypes = listOf(MediaCacheType.VIDEOS, MediaCacheType.SONGS, MediaCacheType.ARTWORK, MediaCacheType.OTHER)
+private val MeteredTypes = listOf(MediaCacheType.SONGS, MediaCacheType.ARTWORK, MediaCacheType.OTHER)
 
 /**
  * The Cache group of Downloads: one meter split by type, then a row per cache with its size, its
@@ -71,10 +71,6 @@ internal fun SettingsListScope.downloadCacheSection(
         row(DownloadsIndex.cacheUsage.key) { shape ->
             val usage by viewModel.usage.collectAsStateWithLifecycle()
             CacheUsageRow(usage, shape)
-        }
-        row(DownloadsIndex.videoCache.key) { shape ->
-            val limit by viewModel.videoLimitMb.collectAsStateWithLifecycle()
-            CacheRow(MediaCacheType.VIDEOS, limit, viewModel, shape, onClick = { onEditLimit(MediaCacheType.VIDEOS) })
         }
         row(DownloadsIndex.songCache.key) { shape ->
             val limit by viewModel.songLimitMb.collectAsStateWithLifecycle()

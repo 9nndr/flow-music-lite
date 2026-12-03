@@ -97,7 +97,7 @@ class VideoDownloadManager
         companion object {
             private const val TAG = "VideoDownloadManager"
             const val VIDEO_DIR = "Flow"
-            const val AUDIO_DIR = "Flow"
+            const val AUDIO_DIR = "MusicLite"
             private const val STAGING_DIR = "staging"
             private const val INTERNAL_DIR = "downloads"
 
@@ -212,6 +212,7 @@ class VideoDownloadManager
             buildList {
                 if (fileType == DownloadFileType.AUDIO) {
                     publicDirectory(Environment.DIRECTORY_MUSIC, AUDIO_DIR)?.let(::add)
+                    publicDirectory(Environment.DIRECTORY_MUSIC, VIDEO_DIR)?.let(::add)
                     publicDirectory(Environment.DIRECTORY_DOWNLOADS, AUDIO_DIR)?.let(::add)
                     context.getExternalFilesDir(Environment.DIRECTORY_MUSIC)?.let { add(File(it, AUDIO_DIR)) }
                 } else {

@@ -359,7 +359,7 @@ fun FlowApp(
                 videoInBackground = playerUiState.isBackgroundPlaybackMode,
                 onShortsPlayer = isShortsPlayerRoute,
                 hasMusic = currentMusicTrack != null,
-                musicSuppressed = suppressMusicMiniAfterVideo,
+                musicSuppressed = suppressMusicMiniAfterVideo || currentEntry?.destination?.route?.startsWith("settings") == true,
                 remoteSession = remote.session,
             )
         val isMusicSheetShown = activeMiniPlayer == ActiveMiniPlayer.Music
