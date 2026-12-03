@@ -220,7 +220,13 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { dataManager.themeSettings(appFontPreferences).collect { storedTheme.value = it } }
 
         setContent {
-            CompositionLocalProvider(LocalHardwareKeyboard provides hardwareKeyboard, LocalTextTranslator provides textTranslator) {
+            val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+            CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides
+                    androidx.compose.ui.unit.Density(baseDensity.density * 0.8f, baseDensity.fontScale),
+                LocalHardwareKeyboard provides hardwareKeyboard,
+                LocalTextTranslator provides textTranslator,
+            ) {
                 FlowRoot(
                     storedTheme = storedTheme,
                     links = links,
