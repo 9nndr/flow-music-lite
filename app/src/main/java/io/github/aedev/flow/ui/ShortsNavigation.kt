@@ -18,7 +18,12 @@ fun NavController.openShorts(
     source: ShortsQueueSource,
     builder: NavOptionsBuilder.() -> Unit = {},
 ) {
-    navigate("shorts?$SHORTS_ROUTE_ARG=${Uri.encode(source.encode())}", builder)
+    // Music-only fork: the Shorts destination is gone, so a reel opens in the video player.
+    try {
+        navigate("shorts?$SHORTS_ROUTE_ARG=${Uri.encode(source.encode())}", builder)
+    } catch (e: IllegalArgumentException) {
+        source.openAtVideoId?.let { id -> (this as? NavHostController)?.navigateToPlayer(id) }
+    }
 }
 
 /**

@@ -67,10 +67,16 @@ internal fun NavController.navigateToTab(
     tab: FlowTab,
     startRoute: String,
 ) {
-    navigate(tab.route) {
-        popUpTo(startRoute) { saveState = true }
-        launchSingleTop = true
-        restoreState = true
+    // Music-only fork: a root the fork removed (home, shorts, subscriptions) opens the start tab
+    // instead of crashing on its missing destination.
+    try {
+        navigate(tab.route) {
+            popUpTo(startRoute) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    } catch (e: IllegalArgumentException) {
+        navigate(startRoute) { launchSingleTop = true }
     }
 }
 
@@ -144,7 +150,7 @@ internal fun NavController.closeSearch() {
 internal fun exitTab(
     tabs: List<FlowTab>,
     leaving: FlowTab,
-): FlowTab = tabs.firstOrNull { it != leaving } ?: FlowTab.Home
+): FlowTab = tabs.firstOrNull { it != leaving } ?: FlowTab.Music
 
 /**
  * The pages inside a tab that keep the bar when the user asks for it: content people browse. Settings,

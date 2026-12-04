@@ -67,11 +67,11 @@ fun NavGraphBuilder.flowAppGraph(
     playerUiStateResult: State<VideoPlayerUiState>,
     playerVisibleState: MutableState<Boolean>,
     disableShortsPlayer: Boolean = false,
-    defaultStartRoute: String = "home",
+    defaultStartRoute: String = "music",
     onMusicStarted: () -> Unit = {},
     openDownloads: () -> Unit = {},
     openLocalMedia: () -> Unit = {},
-    searchExitTab: () -> FlowTab = { FlowTab.Home },
+    searchExitTab: () -> FlowTab = { FlowTab.Music },
     searchIsTab: () -> Boolean = { false },
     showTopBarSearch: () -> Boolean = { true },
 ) {

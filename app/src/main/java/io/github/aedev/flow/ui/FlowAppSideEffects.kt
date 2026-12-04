@@ -97,7 +97,7 @@ internal fun FlowStartTabEffects(
         if (needsOnboarding == false && !isHomeNavigationEnabled && currentRoute.value == "home") {
             currentRoute.value = defaultTab.route
             navController.navigate(defaultTab.route) {
-                popUpTo("home") { inclusive = true }
+                popUpTo(defaultTab.route) { inclusive = true }
                 launchSingleTop = true
                 restoreState = true
             }

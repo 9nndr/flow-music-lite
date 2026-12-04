@@ -43,8 +43,8 @@ internal fun NavGraphBuilder.downloadsRoutes(
                     }
                 },
                 onHomeClick = {
-                    navController.navigate("home") {
-                        popUpTo("home") { inclusive = true }
+                    navController.navigate("music") {
+                        popUpTo("music") { inclusive = true }
                     }
                 },
             )

@@ -30,8 +30,8 @@ class NavigationDestinationsTest {
     fun aVideoOpenedFromShortsPlaysOverTheFirstOtherTab() {
         assertEquals(FlowTab.Music, exitTab(listOf(FlowTab.Shorts, FlowTab.Music, FlowTab.Library), FlowTab.Shorts))
         assertEquals(FlowTab.Home, exitTab(listOf(FlowTab.Home, FlowTab.Shorts), FlowTab.Shorts))
-        assertEquals(FlowTab.Home, exitTab(listOf(FlowTab.Shorts), FlowTab.Shorts))
-        assertEquals(FlowTab.Home, exitTab(emptyList(), FlowTab.Shorts))
+        assertEquals(FlowTab.Music, exitTab(listOf(FlowTab.Shorts), FlowTab.Shorts))
+        assertEquals(FlowTab.Music, exitTab(emptyList(), FlowTab.Shorts))
     }
 
     @Test
