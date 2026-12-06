@@ -425,6 +425,16 @@ class Media3MusicService : MediaLibraryService() {
                             "state=${player.playbackState} suppression=${player.playbackSuppressionReason}",
                     )
                     sessionPlayerRef?.refreshState()
+                    updateNotification()
+                    // A second republish a moment after playback starts, for system cards that read the first one too early.
+                    if (player.isPlaying) {
+                        lifecycleScope.launch {
+                            kotlinx.coroutines.delay(700)
+                            sessionPlayerRef?.refreshState()
+                            updateNotification()
+                            Log.d(TAG, "MusicSync delayed isPlaying=${player.isPlaying} playWhenReady=${player.playWhenReady}")
+                        }
+                    }
                 }
 
                 override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) = sync("playWhenReady/$reason")
