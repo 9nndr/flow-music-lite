@@ -1162,6 +1162,9 @@
     <string name="player_appearance_preview_dummy_artist">Sample artist</string>
     <string name="player_appearance_preview_note">The preview follows the seek bar and its buttons. Background, artwork, lyrics and volume gestures show in the player itself.</string>
     <string name="player_appearance_preview_dummy_note">Nothing is playing, so the preview uses sample data. Background, artwork, lyrics and volume gestures show in the player itself.</string>
+    <string name="player_appearance_preview_bar_note">This is the same mini player the music screen shows. Tap it to open the real player, and every change on this page applies to it at once.</string>
+    <string name="player_appearance_preview_bar_sample_note">Nothing is playing, so the bar uses sample data. Play a song to try it.</string>
+    <string name="player_appearance_preview_full_note">This is the real full player, and it follows every setting on this page.</string>
     <string name="player_appearance_header">Customize Player Controls</string>
     <string name="player_appearance_style_title">Music Progress Bar Style</string>
     <string name="player_appearance_style_subtitle">Select the visual style of the seek bar</string>

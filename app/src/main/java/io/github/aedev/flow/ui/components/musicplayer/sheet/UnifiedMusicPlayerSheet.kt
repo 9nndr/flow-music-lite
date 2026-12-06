@@ -51,6 +51,7 @@ import io.github.aedev.flow.ui.components.musicplayer.common.rememberMusicPlayer
 import io.github.aedev.flow.ui.components.musicplayer.full.FullMusicPlayerContent
 import io.github.aedev.flow.ui.components.musicplayer.mini.MiniBarActionSheets
 import io.github.aedev.flow.ui.components.musicplayer.mini.MiniBarSurface
+import io.github.aedev.flow.ui.components.musicplayer.mini.MusicMiniBar
 import io.github.aedev.flow.ui.components.musicplayer.mini.MiniPlayerContent
 import io.github.aedev.flow.ui.components.musicplayer.mini.rememberMiniBarActions
 import io.github.aedev.flow.ui.components.musicplayer.mini.rememberMiniPlayerLook
@@ -428,16 +429,16 @@ internal fun UnifiedMusicPlayerSheet(
                                 }
                             }.zIndex(miniZIndex),
                 ) {
-                    MiniBarSurface(miniLook.background, displayTrack.listThumbnailUrl, controlScheme, appScheme) {
-                        MiniPlayerContent(
-                            track = displayTrack,
-                            animationsEnabled = miniAnimationsEnabled,
-                            showPrevious = !isCompactWidth,
-                            lyrics = if (lyricsInMiniPlayer) rememberMiniPlayerLyrics(displayTrack.videoId) else null,
-                            look = miniLook,
-                            actions = miniActions,
-                        )
-                    }
+                    MusicMiniBar(
+                        track = displayTrack,
+                        look = miniLook,
+                        controlScheme = controlScheme,
+                        appScheme = appScheme,
+                        animationsEnabled = miniAnimationsEnabled,
+                        showPrevious = !isCompactWidth,
+                        lyrics = if (lyricsInMiniPlayer) rememberMiniPlayerLyrics(displayTrack.videoId) else null,
+                        actions = miniActions,
+                    )
                 }
 
                 if (shouldRenderFullPlayer) {

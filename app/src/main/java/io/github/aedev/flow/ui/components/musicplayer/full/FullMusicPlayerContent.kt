@@ -71,6 +71,9 @@ internal fun FullMusicPlayerContent(
     onLyricsShownChange: (Boolean) -> Unit = {},
     panelRequest: PlayerPanel? = null,
     onPanelRequestHandled: () -> Unit = {},
+    // A host that only draws the player, such as the appearance preview: no related-content fetch,
+    // no lyrics warm-up and no precise-progress hold, since the player itself is not being opened.
+    previewMode: Boolean = false,
     viewModel: MusicPlayerViewModel = sharedMusicPlayerViewModel(),
     videoSwitch: MusicVideoSwitchViewModel = hiltViewModel(),
 ) {
@@ -129,6 +132,7 @@ internal fun FullMusicPlayerContent(
     FullPlayerSheets(sheets, uiState.currentTrack, isPlayerSheetExpanded)
 
     LaunchedEffect(track.videoId) {
+        if (previewMode) return@LaunchedEffect
         // A song swapped for its video keeps the song's related list rather than fetching another.
         viewModel.fetchRelatedContent(videoSwitch.listenId(track.videoId))
         // [track] comes from the manager a frame late, so a different song here only means a newer one was chosen.
@@ -140,7 +144,7 @@ internal fun FullMusicPlayerContent(
         onDispose { viewModel.setPlayerOpen(false) }
     }
 
-    if (isPlayerSheetExpanded) {
+    if (isPlayerSheetExpanded && !previewMode) {
         DisposableEffect(Unit) {
             EnhancedMusicPlayerManager.acquirePreciseProgress()
             onDispose { EnhancedMusicPlayerManager.releasePreciseProgress() }

@@ -265,6 +265,9 @@
     <string name="player_appearance_preview_dummy_artist">فنان تجريبي</string>
     <string name="player_appearance_preview_note">المعاينة تتبع شريط التمرير والأزرار فقط. الخلفية والغلاف والكلمات وإيماءات الصوت تُعرض في المشغل نفسه.</string>
     <string name="player_appearance_preview_dummy_note">لا توجد أغنية تعمل الآن، المعاينة ببيانات تجريبية. الخلفية والغلاف والكلمات وإيماءات الصوت تُعرض في المشغل نفسه.</string>
+    <string name="player_appearance_preview_bar_note">ده نفس شريط المشغل المصغّر اللي تحت. اضغط عليه يفتح المشغل الحقيقي، وأي تغيير في الصفحة دي بيتطبق عليه على طول.</string>
+    <string name="player_appearance_preview_bar_sample_note">مفيش أغنية شغالة دلوقتي، فالشريط ببيانات تجريبية. شغّل أغنية عشان تجرب عليه.</string>
+    <string name="player_appearance_preview_full_note">ده المشغل الكامل الحقيقي، بيتغير مع كل إعداد في الصفحة دي.</string>
     <string name="player_appearance_header">خصص عناصر تحكم المشغل</string>
     <string name="player_appearance_style_title">نمط شريط تقدم الموسيقى</string>
     <string name="player_appearance_style_subtitle">حدد النمط لشريط التقديم</string>
