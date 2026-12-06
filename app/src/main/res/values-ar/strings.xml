@@ -259,6 +259,12 @@
     <string name="icon_name_monochrome">أُحادي اللون</string>
     <string name="icon_name_ghost">شبحي</string>
     <string name="player_appearance_title">مظهر المشغل</string>
+    <string name="player_appearance_preview_live">معاينة مباشرة</string>
+    <string name="player_appearance_preview_fullscreen">ملء الشاشة</string>
+    <string name="player_appearance_preview_dummy_title">أغنية تجريبية</string>
+    <string name="player_appearance_preview_dummy_artist">فنان تجريبي</string>
+    <string name="player_appearance_preview_note">المعاينة تتبع شريط التمرير والأزرار فقط. الخلفية والغلاف والكلمات وإيماءات الصوت تُعرض في المشغل نفسه.</string>
+    <string name="player_appearance_preview_dummy_note">لا توجد أغنية تعمل الآن، المعاينة ببيانات تجريبية. الخلفية والغلاف والكلمات وإيماءات الصوت تُعرض في المشغل نفسه.</string>
     <string name="player_appearance_header">خصص عناصر تحكم المشغل</string>
     <string name="player_appearance_style_title">نمط شريط تقدم الموسيقى</string>
     <string name="player_appearance_style_subtitle">حدد النمط لشريط التقديم</string>

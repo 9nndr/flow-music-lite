@@ -161,6 +161,16 @@ internal fun PlayerAppearanceScreen(
         title = stringResource(R.string.player_appearance_title),
         onBack = onBack,
         highlight = highlight,
+        header = {
+            PlayerAppearanceLivePreview(
+                sliderStyle = sliderStyle,
+                portraitPadding = portraitPadding.dp,
+                fullscreenPadding = fullscreenPadding.dp,
+                idleProgressBar = idleProgressBar,
+                scrubPreview = scrubPreview,
+                frameStep = frameStep,
+            )
+        },
     ) {
         group(key = "player_appearance.seek_bar", header = R.string.settings_section_seek_bar) {
             nav(PlayerAppearanceIndex.sliderStyle, value = sliderLabel, onClick = { sheet = PreviewSheet.SLIDER })

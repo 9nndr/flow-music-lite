@@ -75,10 +75,13 @@ private val SeekbarTrackHeight = 4.dp
 private val BackgroundPreviewHeight = 72.dp
 private val GesturePreviewHeight = 184.dp
 
-/** The real player slider in [style], parked at 40 %. A wave moves for a moment, then holds still. */
+/** The real player slider in [style], parked at [progress] (40 % by default). A wave moves for a moment, then holds still. */
 @Composable
-internal fun SliderStylePreview(style: SliderStyle) {
-    val position = PREVIEW_DURATION * PREVIEW_PROGRESS
+internal fun SliderStylePreview(
+    style: SliderStyle,
+    progress: Float = PREVIEW_PROGRESS,
+) {
+    val position = PREVIEW_DURATION * progress.coerceIn(0f, 1f)
     val range = 0f..PREVIEW_DURATION
     var waveMoving by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
