@@ -359,7 +359,9 @@ fun FlowApp(
                 videoInBackground = playerUiState.isBackgroundPlaybackMode,
                 onShortsPlayer = isShortsPlayerRoute,
                 hasMusic = currentMusicTrack != null,
-                musicSuppressed = suppressMusicMiniAfterVideo || currentEntry?.destination?.route?.startsWith("settings") == true,
+                // Settings pages keep the mini player now: it is the real bar, in its usual place, and the
+                // page's own bottom padding clears it.
+                musicSuppressed = suppressMusicMiniAfterVideo,
                 remoteSession = remote.session,
             )
         val isMusicSheetShown = activeMiniPlayer == ActiveMiniPlayer.Music

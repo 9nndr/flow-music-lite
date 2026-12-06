@@ -67,20 +67,6 @@ internal fun FlowMusicSheetEffects(
         }
     }
 
-    // The appearance preview's bar asks for the same player the mini bar opens.
-    var handledPreviewOpen by remember { mutableIntStateOf(0) }
-    val previewOpenRequest = MusicSheetOpenRequest.requests
-    LaunchedEffect(previewOpenRequest, currentMusicTrack?.videoId) {
-        if (previewOpenRequest > handledPreviewOpen && currentMusicTrack != null) {
-            handledPreviewOpen = previewOpenRequest
-            suppressMusicMiniAfterVideo(false)
-            if (playerVisible()) {
-                collapseVideoPlayer()
-            }
-            musicPlayerSheetState.expand()
-        }
-    }
-
     LaunchedEffect(openMusicPlayerRequest, currentMusicTrack?.videoId) {
         if (openMusicPlayerRequest > handledMusicPlayerRequest && currentMusicTrack != null) {
             handledMusicPlayerRequest = openMusicPlayerRequest

@@ -161,9 +161,6 @@ internal fun PlayerAppearanceScreen(
         title = stringResource(R.string.player_appearance_title),
         onBack = onBack,
         highlight = highlight,
-        header = {
-            PlayerAppearanceMiniBarPreview()
-        },
     ) {
         group(key = "player_appearance.seek_bar", header = R.string.settings_section_seek_bar) {
             nav(PlayerAppearanceIndex.sliderStyle, value = sliderLabel, onClick = { sheet = PreviewSheet.SLIDER })
@@ -202,9 +199,6 @@ internal fun PlayerAppearanceScreen(
             toggleGroup(PlayerAppearanceIndex.idleProgressBar, idleProgressOptions, idleProgressBar, viewModel::setIdleProgressBar)
             toggleGroup(PlayerAppearanceIndex.scrubPreview, scrubOptions, scrubPreview, viewModel::setScrubPreview)
             switch(PlayerAppearanceIndex.frameStep, frameStep, viewModel::setFrameStepButtons)
-        }
-        item(key = "player_appearance.full_player_preview") {
-            PlayerAppearanceFullPlayerPreview()
         }
         group(key = "player_appearance.music", header = R.string.settings_section_music_player) {
             nav(PlayerAppearanceIndex.musicBackground, value = backgroundLabel, onClick = { sheet = PreviewSheet.BACKGROUND })

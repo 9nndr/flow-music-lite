@@ -17,9 +17,6 @@ private const val ANCHOR_DISMISSED = 0
 private const val ANCHOR_COLLAPSED = 1
 private const val ANCHOR_EXPANDED = 2
 
-/** A collapsed sheet state for a host that only shows the bar and has no sheet of its own, such as the appearance preview. */
-internal fun previewMusicBarSheetState(): MusicPlayerSheetState = MusicPlayerSheetState(ANCHOR_COLLAPSED, {})
-
 /**
  * Logical state for the unified music player sheet. Position ([translationY], px from container
  * top) and morph progress ([expansionFraction], 0..1) are separate animatables driven together by
