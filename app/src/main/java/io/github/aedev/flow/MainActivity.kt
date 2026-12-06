@@ -382,6 +382,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         FlowCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
         videoLifecycleLog("onResume")
+        io.github.aedev.flow.ui.performance.RefreshRateRange.apply(this)
         // GlobalPlayerState outlives this Activity, so an instance destroyed straight out of PiP
         // without an onPictureInPictureModeChanged(false) would leave the flag latched true for
         // the rest of the process. Re-reading the real value here is the only reset path.

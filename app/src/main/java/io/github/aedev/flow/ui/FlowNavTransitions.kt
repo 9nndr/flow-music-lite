@@ -141,5 +141,5 @@ internal class FlowNavTransitions(
     private fun <T> predictiveBackSpec() = tween<T>(PREDICTIVE_BACK_DURATION_MS, easing = LinearEasing)
 }
 
-private const val PREDICTIVE_BACK_DURATION_MS = 180
+private const val PREDICTIVE_BACK_DURATION_MS = 90
 private const val UNDERNEATH_SHARE = 4

@@ -1688,10 +1688,34 @@ class Media3MusicService : MediaLibraryService() {
         }
         val keepsPlaying =
             ::player.isInitialized &&
-                player.keepsPlayingOnTaskRemoved(lifecyclePlaybackPreferences.settings.keepPlayingAfterSwipe, isPlaybackOngoing())
+                player.keepsPlayingOnTaskRemoved(
+                    lifecyclePlaybackPreferences.settings.keepPlayingAfterSwipe,
+                    playbackRequested(),
+                )
         taskRemovalLog("onTaskRemoved root=$root keepsPlaying=$keepsPlaying ${taskRemovalSnapshot()}")
-        if (keepsPlaying) return
+        if (keepsPlaying) {
+            // A task removal takes away the activity that owned the visible controls; republishing
+            // the notification keeps the service's foreground state and its media button session
+            // valid for the panel, the headset and the lock screen after the swipe.
+            runCatching { updateNotification() }
+            return
+        }
         pauseAllPlayersAndStopSelf()
+    }
+
+    /**
+     * Whether playback is wanted, not only whether it is running right now. Media3's
+     * [isPlaybackOngoing] reads the player's `isPlaying`, which is false for the whole buffer or
+     * stall between two songs, so swiping in that window used to stop the service and the music
+     * with it. A requested track that is still loading counts as ongoing.
+     */
+    private fun playbackRequested(): Boolean {
+        if (isPlaybackOngoing()) return true
+        if (!::player.isInitialized) return false
+        return player.playWhenReady &&
+            player.mediaItemCount > 0 &&
+            player.playbackState != Player.STATE_IDLE &&
+            player.playbackState != Player.STATE_ENDED
     }
 
     private fun taskRemovalLog(message: String) {
@@ -1702,7 +1726,8 @@ class Media3MusicService : MediaLibraryService() {
     private fun taskRemovalSnapshot(): String {
         if (!::player.isInitialized) return "player=none"
         return "state=${player.playbackState} pwr=${player.playWhenReady} items=${player.mediaItemCount} " +
-            "ongoing=${runCatching { isPlaybackOngoing() }.getOrDefault(false)}"
+            "ongoing=${runCatching { isPlaybackOngoing() }.getOrDefault(false)} " +
+            "requested=${runCatching { playbackRequested() }.getOrDefault(false)}"
     }
 
     override fun onDestroy() {

@@ -16,11 +16,11 @@ import androidx.compose.ui.unit.IntOffset
  * the page beside it.
  */
 object NavigationMotion {
-    /** A page sliding in or out: critically damped, settling in about 250 ms. */
+    /** A page sliding in or out: critically damped, over in about 110 ms. */
     val PageSlide: FiniteAnimationSpec<IntOffset> =
         spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = PAGE_SLIDE_STIFFNESS, visibilityThreshold = IntOffset(1, 1))
 
-    /** The same slide on a low-RAM phone or with battery saver on: over in about 150 ms, so fewer frames are drawn. */
+    /** The same slide on a low-RAM phone or with battery saver on: over in about 70 ms, so fewer frames are drawn. */
     val PageSlideBrisk: FiniteAnimationSpec<IntOffset> =
         spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = PAGE_SLIDE_BRISK_STIFFNESS, visibilityThreshold = IntOffset(1, 1))
 
@@ -36,7 +36,7 @@ object NavigationMotion {
         tween(TAB_FADE_TOTAL_MS - TAB_FADE_OUT_MS, delayMillis = TAB_FADE_OUT_MS, easing = LinearOutSlowInEasing)
 }
 
-private const val PAGE_SLIDE_STIFFNESS = 1400f
-private const val PAGE_SLIDE_BRISK_STIFFNESS = 3000f
-private const val TAB_FADE_TOTAL_MS = 300
-private const val TAB_FADE_OUT_MS = 90
+private const val PAGE_SLIDE_STIFFNESS = 4200f
+private const val PAGE_SLIDE_BRISK_STIFFNESS = 6800f
+private const val TAB_FADE_TOTAL_MS = 150
+private const val TAB_FADE_OUT_MS = 45

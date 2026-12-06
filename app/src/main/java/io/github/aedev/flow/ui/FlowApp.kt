@@ -497,7 +497,10 @@ fun FlowApp(
                                     LinkedSyncAlerts(snackbarHostState)
                                     SwitchRefusals(profileSwitchViewModel)
                                     PlayOnHost(onManageDevices = { mediaNavigator.openSettings(SettingsTarget(SettingsDestination.SYNC)) })
-                                    FlowSharedTransitions(enabled = !lowRamDevice) {
+                                    // Artwork flights between screens are the heaviest thing the UI
+                                    // draws on every navigation; they stay off so a page change is
+                                    // just the page change.
+                                    FlowSharedTransitions(enabled = false) {
                                         NavHost(
                                             navController = navController,
                                             startDestination = if (needsOnboarding == true) "onboarding" else defaultStartRoute,
