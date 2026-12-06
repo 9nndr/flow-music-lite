@@ -66,6 +66,8 @@ internal fun musicQualityLabel(quality: MusicAudioQuality): Int =
         MusicAudioQuality.HIGH -> R.string.music_quality_high
         MusicAudioQuality.MEDIUM -> R.string.music_quality_medium
         MusicAudioQuality.LOW -> R.string.music_quality_low
+        MusicAudioQuality.VERY_HIGH -> R.string.music_quality_very_high
+        MusicAudioQuality.VERY_LOW -> R.string.music_quality_very_low
     }
 
 /** The codecs the setting lists: AV1 only on a device that decodes it in hardware, or while it is [selected]. */

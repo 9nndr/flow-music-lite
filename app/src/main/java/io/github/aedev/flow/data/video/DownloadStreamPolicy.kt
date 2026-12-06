@@ -139,10 +139,10 @@ object DownloadStreamPolicy {
                 aac.filter { it.isOriginal }
             }
         val candidates = inLanguage.ifEmpty { aac }
-        return when (quality) {
-            MusicAudioQuality.MEDIUM -> candidates.minByOrNull { abs(audioBitrate(it) - MEDIUM_BITRATE) }
-            MusicAudioQuality.LOW -> candidates.minByOrNull(::audioBitrate)
-            MusicAudioQuality.HIGH, MusicAudioQuality.AUTO -> candidates.maxByOrNull(::audioBitrate)
+        return if (quality == MusicAudioQuality.AUTO) {
+            candidates.maxByOrNull(::audioBitrate)
+        } else {
+            candidates.minByOrNull { abs(audioBitrate(it) - quality.targetBps) }
         }
     }
 

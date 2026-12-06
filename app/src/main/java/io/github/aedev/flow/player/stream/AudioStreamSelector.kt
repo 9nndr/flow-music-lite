@@ -32,14 +32,10 @@ object AudioStreamSelector {
         if (streams.isEmpty()) return null
 
         val streamsWithKnownBitrate = streams.filter { it.audioBitrate() > 0 }.ifEmpty { streams }
-        return when (preferredMusicAudioQuality) {
-            MusicAudioQuality.AUTO,
-            MusicAudioQuality.HIGH,
-            -> streamsWithKnownBitrate.maxByOrNull { it.audioBitrate() }
-
-            MusicAudioQuality.MEDIUM -> streamsWithKnownBitrate.minByOrNull { abs(it.audioBitrate() - MEDIUM_BITRATE_TARGET) }
-
-            MusicAudioQuality.LOW -> streamsWithKnownBitrate.minByOrNull { it.audioBitrate() }
+        return if (preferredMusicAudioQuality == MusicAudioQuality.AUTO) {
+            streamsWithKnownBitrate.maxByOrNull { it.audioBitrate() }
+        } else {
+            streamsWithKnownBitrate.minByOrNull { abs(it.audioBitrate() - preferredMusicAudioQuality.targetBps) }
         }
     }
 

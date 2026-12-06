@@ -137,7 +137,7 @@ fun FlowApp(
     val defaultStartRoute = defaultTab.route
     val currentNavigationTabs by rememberUpdatedState(navigationTabs)
     val lowRamDevice = remember(context) { context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true }
-    val reducedNavMotion by rememberUpdatedState(lowRamDevice || rememberPowerSaveMode())
+    val reducedNavMotion by rememberUpdatedState(true)
     val navTransitions =
         remember {
             FlowNavTransitions(searchIsTab = { FlowTab.Search in currentNavigationTabs }, reducedMotion = { reducedNavMotion })

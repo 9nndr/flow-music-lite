@@ -1559,9 +1559,11 @@
     <string name="open">مفتوح</string>
     <string name="music_quality_header">دقة صوت الموسيقي</string>
     <string name="music_quality_auto">تلقائي</string>
-    <string name="music_quality_high">عالية</string>
-    <string name="music_quality_medium">متوسطة</string>
-    <string name="music_quality_low">منخفضة</string>
+    <string name="music_quality_high">عالية (~160 kbps)</string>
+    <string name="music_quality_medium">متوسطة (~128 kbps)</string>
+    <string name="music_quality_low">منخفضة (~70 kbps، حوالي 0.5 ميجا/دقيقة)</string>
+    <string name="music_quality_very_low">منخفضة جداً (~48 kbps، الأقل بيانات)</string>
+    <string name="music_quality_very_high">عالية جداً (أعلى جودة متاحة، حتى 256 kbps)</string>
     <string name="music_playback_warning_forbidden">تم رفض الوصول إلى بث الموسيقى. قد يكون موقع يوتيوب يقيّد الوصول إلى هذا العنوان IP؛ حاول إعادة تحميل الصفحة أو تغيير الشبكة/VPN.</string>
     <string name="music_playback_warning_network">فشل بث الموسيقى بسبب مشكلة في الشبكة. تحقق من إتصالك بالإنترنت أو جرب شبكة أخرى.</string>
     <string name="music_playback_warning_final">لم يتم تحميل هذه الأغنية بعد عدة محاولات. جرّب شبكة أخرى أو استخدام VPN إذا استمرت مشكلة تحميل الأغاني.</string>

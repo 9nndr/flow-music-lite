@@ -248,14 +248,10 @@ object MusicPlayerUtils {
         if (formats.isEmpty()) return null
 
         val formatsWithKnownBitrate = formats.filter { it.audioBitrate() > 0 }.ifEmpty { formats }
-        return when (preferredMusicAudioQuality) {
-            MusicAudioQuality.AUTO,
-            MusicAudioQuality.HIGH,
-            -> formatsWithKnownBitrate.maxByOrNull { it.audioQualityScore() }
-
-            MusicAudioQuality.MEDIUM -> formatsWithKnownBitrate.minByOrNull { abs(it.audioBitrate() - MEDIUM_BITRATE_TARGET) }
-
-            MusicAudioQuality.LOW -> formatsWithKnownBitrate.minByOrNull { it.audioBitrate() }
+        return if (preferredMusicAudioQuality == MusicAudioQuality.AUTO) {
+            formatsWithKnownBitrate.maxByOrNull { it.audioQualityScore() }
+        } else {
+            formatsWithKnownBitrate.minByOrNull { abs(it.audioBitrate() - preferredMusicAudioQuality.targetBps) }
         }
     }
 

@@ -6110,18 +6110,21 @@ enum class VideoCodec(
 
 enum class MusicAudioQuality(
     val label: String,
+    val targetBps: Int = Int.MAX_VALUE,
 ) {
     AUTO("Auto"),
-    HIGH("High"),
-    MEDIUM("Medium"),
-    LOW("Low"),
+    VERY_HIGH("VeryHigh", 1_000_000_000),
+    HIGH("High", 160_000),
+    MEDIUM("Medium", 128_000),
+    LOW("Low", 70_000),
+    VERY_LOW("VeryLow", 0),
     ;
 
     /** The quality to actually stream: Auto picks High on Wi-Fi and Medium on mobile data, like video does. */
     fun resolve(onWifi: Boolean): MusicAudioQuality =
         when {
             this != AUTO -> this
-            onWifi -> HIGH
+            onWifi -> VERY_HIGH
             else -> MEDIUM
         }
 

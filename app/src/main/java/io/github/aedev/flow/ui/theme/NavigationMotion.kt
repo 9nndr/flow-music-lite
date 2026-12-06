@@ -36,7 +36,7 @@ object NavigationMotion {
         tween(TAB_FADE_TOTAL_MS - TAB_FADE_OUT_MS, delayMillis = TAB_FADE_OUT_MS, easing = LinearOutSlowInEasing)
 }
 
-private const val PAGE_SLIDE_STIFFNESS = 500f
-private const val PAGE_SLIDE_BRISK_STIFFNESS = 1400f
+private const val PAGE_SLIDE_STIFFNESS = 1400f
+private const val PAGE_SLIDE_BRISK_STIFFNESS = 3000f
 private const val TAB_FADE_TOTAL_MS = 300
 private const val TAB_FADE_OUT_MS = 90
