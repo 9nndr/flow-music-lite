@@ -38,6 +38,9 @@ internal class SessionPlayer(
         scope.launch { PlaybackTarget.followed.collect { invalidateState() } }
     }
 
+    /** Republishes the current player state to the session, for the notification and system controls. */
+    fun refreshState() = invalidateState()
+
     /** The driven device, when the request comes from outside the app while following it. */
     private fun driven(): RemotePlayer? =
         PlaybackTarget.current?.takeIf {

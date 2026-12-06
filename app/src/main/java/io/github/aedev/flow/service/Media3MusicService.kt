@@ -217,6 +217,7 @@ class Media3MusicService : MediaLibraryService() {
     private var shakeThreshold = 2.7
     private var sleepAfterSongsLimit = 0
     private var songsSinceStart = 0
+    private var sessionPlayerRef: SessionPlayer? = null
     private var applyingSavedShuffle = false
     private lateinit var connectivityObserver: NetworkConnectivityObserver
 
@@ -412,6 +413,29 @@ class Media3MusicService : MediaLibraryService() {
                 songsSinceStart = 0
             }
         }
+
+        // Keeps the session (notification, lock screen, Bluetooth) in step with the real player, and logs
+        // both sides so a stale one can be told apart from the logcat.
+        player.addListener(
+            object : androidx.media3.common.Player.Listener {
+                private fun sync(why: String) {
+                    Log.d(
+                        TAG,
+                        "MusicSync $why playWhenReady=${player.playWhenReady} isPlaying=${player.isPlaying} " +
+                            "state=${player.playbackState} suppression=${player.playbackSuppressionReason}",
+                    )
+                    sessionPlayerRef?.refreshState()
+                }
+
+                override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) = sync("playWhenReady/$reason")
+
+                override fun onIsPlayingChanged(isPlaying: Boolean) = sync("isPlaying")
+
+                override fun onPlaybackStateChanged(playbackState: Int) = sync("state")
+
+                override fun onPlaybackSuppressionReasonChanged(playbackSuppressionReason: Int) = sync("suppression")
+            },
+        )
 
         player.addListener(
             object : androidx.media3.common.Player.Listener {
@@ -1607,6 +1631,7 @@ class Media3MusicService : MediaLibraryService() {
             updateOffload { it.copy(pausedLong = false) }
         }.also {
             it.follow(lifecycleScope)
+            sessionPlayerRef = it
             sessionLyrics =
                 SessionLyrics(
                     this,
