@@ -447,12 +447,29 @@ class Media3MusicService : MediaLibraryService() {
             },
         )
 
+        // One hook for every change the player reports, including a new song, a seek and a pause
+        // from a controller: the session republishes from the player it actually drives, so the card
+        // cannot sit on the previous song or on a play state the player has already left.
+        player.addListener(
+            object : androidx.media3.common.Player.Listener {
+                override fun onEvents(player: androidx.media3.common.Player, events: androidx.media3.common.Player.Events) {
+                    sessionPlayerRef?.refreshState()
+                }
+            },
+        )
+
         player.addListener(
             object : androidx.media3.common.Player.Listener {
                 override fun onMediaItemTransition(
                     mediaItem: androidx.media3.common.MediaItem?,
                     reason: Int,
                 ) {
+                    // A card can be built from the item the player had a moment before the change;
+                    // republishing shortly after settles it on the song that is actually playing.
+                    lifecycleScope.launch {
+                        kotlinx.coroutines.delay(350)
+                        sessionPlayerRef?.refreshState()
+                    }
                     if (sleepAfterSongsLimit > 0 && reason == androidx.media3.common.Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
                         songsSinceStart++
                         if (songsSinceStart >= sleepAfterSongsLimit) {
@@ -1636,6 +1653,7 @@ class Media3MusicService : MediaLibraryService() {
             player,
             { mediaLibrarySession.controllerForCurrentRequest },
             onSkip = { index, mediaId -> crossfader?.skipTo(index, mediaId) != null },
+            scope = lifecycleScope,
             pauseFade = { pauseFade },
         ) {
             updateOffload { it.copy(pausedLong = false) }
@@ -1697,6 +1715,22 @@ class Media3MusicService : MediaLibraryService() {
             // A task removal takes away the activity that owned the visible controls; republishing
             // the notification keeps the service's foreground state and its media button session
             // valid for the panel, the headset and the lock screen after the swipe.
+            runCatching { updateNotification() }
+            return
+        }
+        // A swipe pauses when the viewer turned keeping playback on swipe off, but it never ends the
+        // session: the queue stays loaded and the card stays, so the headset, the lock screen and
+        // the notification resume the song instead of opening the app on a cold player. Only an
+        // explicit stop, which empties the queue, ends the service.
+        if (::player.isInitialized &&
+            player.mediaItemCount > 0 &&
+            player.playbackState != Player.STATE_IDLE &&
+            player.playbackState != Player.STATE_ENDED
+        ) {
+            if (player.playWhenReady) {
+                pauseLog.noteCause("task removed")
+                player.pause()
+            }
             runCatching { updateNotification() }
             return
         }
@@ -1792,11 +1826,12 @@ class Media3MusicService : MediaLibraryService() {
                 delay(12_000L)
                 if (!isPlaybackActive()) {
                     // The system keeps the audio hardware awake for as long as a paused offloaded
-                    // track exists (#1367); leaving offload makes the player release it.
+                    // track exists (#1367); leaving offload makes the player release it. The service
+                    // itself stays: stopping it here took the session and its card with it, so a
+                    // pause to hear a voice note, to open another app or a swipe from recents ended
+                    // the card, and the headset, the lock screen and the card then opened the app on
+                    // a cold player instead of resuming the song. Only an explicit stop ends it.
                     if (isOffloaded) updateOffload { it.copy(pausedLong = true) }
-                    if (!isAppInForeground()) {
-                        stopSelf()
-                    }
                 }
             }
     }
@@ -2022,6 +2057,14 @@ class Media3MusicService : MediaLibraryService() {
     }
 
     private fun updateNotification() {
+        // Called from player listeners: a throw in here would come out through ExoPlayer's listener
+        // loop and take the whole service process down, which is how a frozen card and a dead app
+        // arrive together. The card is rebuilt from player state on the next event anyway.
+        runCatching { publishNotificationButtons() }
+            .onFailure { Log.w(TAG, "notification update failed: ${it.message}") }
+    }
+
+    private fun publishNotificationButtons() {
         if (!::mediaLibrarySession.isInitialized) return
 
         val isLiked = io.github.aedev.flow.player.EnhancedMusicPlayerManager.isLiked.value

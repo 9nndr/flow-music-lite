@@ -28,6 +28,7 @@ internal class SessionPlayer(
     player: Player,
     private val requester: () -> MediaSession.ControllerInfo?,
     private val onSkip: (index: Int, mediaId: String) -> Boolean,
+    private val scope: CoroutineScope,
     private val pauseFade: () -> PauseFade? = { null },
     private val onResume: () -> Unit,
 ) : ForwardingSimpleBasePlayer(player) {
@@ -101,7 +102,16 @@ internal class SessionPlayer(
         if (remote == null) {
             val skipTo =
                 sessionSkipIndex(seekCommand, mediaItemIndex, player.currentMediaItemIndex, player.mediaItemCount, player.playWhenReady)
-            if (skipTo != null && onSkip(skipTo, player.getMediaItemAt(skipTo).mediaId)) return Futures.immediateVoidFuture()
+            if (skipTo != null) {
+                val mediaId = player.getMediaItemAt(skipTo).mediaId
+                // A Next from the card, the lock screen or a headset must not build the crossfade's
+                // next source on the thread the binder call arrived on: that work is what made the
+                // notification's buttons hang until it finished.
+                scope.launch {
+                    if (!onSkip(skipTo, mediaId)) player.seekTo(skipTo, 0L)
+                }
+                return Futures.immediateVoidFuture()
+            }
             return super.handleSeek(mediaItemIndex, positionMs, seekCommand)
         }
         when (seekCommand) {
