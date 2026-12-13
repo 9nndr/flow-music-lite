@@ -363,25 +363,12 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.client.encoding)
 
-    // --- Device Sync (FLOW-SYNC/1) ---
-    implementation(libs.ktor.server.core) {
-        exclude(group = "org.fusesource.jansi", module = "jansi")
-    }
-    implementation(libs.ktor.server.cio)
-    implementation(libs.ktor.server.websockets)
-    implementation(libs.zxing.core)
-    implementation(libs.androidx.camera.core)
-    implementation(libs.androidx.camera.camera2)
-    implementation(libs.androidx.camera.lifecycle)
-    implementation(libs.androidx.camera.view)
-
     // Serialization & JSON
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.gson)
 
-    // Linked devices: Ed25519, X25519 and HPKE, recovery words
+    // Ed25519 verification of the signed AI-list manifest
     implementation(libs.bouncycastle.bcprov)
-    implementation(libs.kotlin.bip39)
 
     // --- Media Playback ---
     implementation(libs.androidx.media3.exoplayer)
