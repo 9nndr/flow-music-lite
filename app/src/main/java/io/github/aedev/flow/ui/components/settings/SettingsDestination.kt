@@ -19,6 +19,8 @@ enum class SettingsDestination(
     HIDDEN_CONTENT("hidden_content", R.string.taste_hidden_title, TASTE),
     FAVOURITE_ARTISTS("favourite_artists", R.string.favourite_artists_title, TASTE),
     DISCOVER_CHANNELS("discover_channels", R.string.discover_channels_title, TASTE),
+    APPEARANCE("appearance", R.string.appearance_title),
+    THEME("theme", R.string.settings_item_theme, APPEARANCE),
     LANGUAGE_REGION("language_region", R.string.settings_language_region_title),
     PLAYBACK("playback", R.string.settings_playback_title),
     BUFFER("buffer", R.string.buffer_settings_title, PLAYBACK),

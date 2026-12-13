@@ -75,6 +75,8 @@ internal object DestinationIndex {
             SettingsDestination.PROFILES -> R.string.profiles_summary
             SettingsDestination.PROFILE_EDIT -> null
             SettingsDestination.HISTORY -> R.string.settings_history_summary
+            SettingsDestination.APPEARANCE -> R.string.settings_appearance_summary
+            SettingsDestination.THEME -> R.string.settings_theme_summary
             SettingsDestination.DOWNLOADS -> R.string.settings_downloads_summary
             SettingsDestination.LOCAL_MEDIA -> R.string.settings_local_media_summary
             SettingsDestination.CHANNEL_AUTO_DOWNLOAD -> R.string.channel_auto_download_summary

@@ -5,6 +5,8 @@ import io.github.aedev.flow.ui.components.settings.SettingsDestination
 import io.github.aedev.flow.ui.components.settings.SettingsTarget
 import io.github.aedev.flow.ui.screens.equalizer.EqualizerScreen
 import io.github.aedev.flow.ui.screens.settings.about.AboutScreen
+import io.github.aedev.flow.ui.screens.settings.appearance.AppearanceScreen
+import io.github.aedev.flow.ui.screens.settings.appearance.theme.ThemeScreen
 import io.github.aedev.flow.ui.screens.settings.diagnostics.DiagnosticsScreen
 import io.github.aedev.flow.ui.screens.settings.downloads.ChannelAutoDownloadScreen
 import io.github.aedev.flow.ui.screens.settings.downloads.DownloadSettingsScreen
@@ -46,6 +48,14 @@ internal fun SettingsDetail(
     when (target.destination) {
         // The list itself has no page of its own beside the settings list.
         SettingsDestination.HOME -> Unit
+
+        SettingsDestination.APPEARANCE -> {
+            AppearanceScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
+        }
+
+        SettingsDestination.THEME -> {
+            ThemeScreen(onBack = onBack, highlight = target.highlight)
+        }
 
         SettingsDestination.TASTE -> {
             TasteScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate, onOpenRecap = onOpenRecap)
