@@ -25,7 +25,6 @@ import io.github.aedev.flow.ui.components.shared.FlowConnectedToggleGroup
 import io.github.aedev.flow.ui.components.shared.FlowToggleOption
 import io.github.aedev.flow.ui.screens.music.MusicCastViewModel
 import io.github.aedev.flow.ui.screens.playon.LocalPlayOn
-import io.github.aedev.flow.ui.screens.playon.PlayOnButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,7 +75,6 @@ fun PlayerTopBar(
         },
         actions = {
             MusicCastButton(cast)
-            PlayOnButton(tint = contentColor)
         },
         colors =
             TopAppBarDefaults.centerAlignedTopAppBarColors(

@@ -64,7 +64,6 @@ import io.github.aedev.flow.ui.components.musicplayer.lyrics.SyncedLyricLine
 import io.github.aedev.flow.ui.components.shared.MediaPlayPauseButton
 import io.github.aedev.flow.ui.components.shared.titleMarquee
 import io.github.aedev.flow.ui.screens.playon.LocalPlayOn
-import io.github.aedev.flow.ui.screens.playon.PlayOnButton
 import kotlinx.coroutines.flow.conflate
 import kotlin.math.abs
 
@@ -241,7 +240,6 @@ internal fun MiniPlayerContent(
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (elsewhere != null) PlayOnButton()
                 MiniBarButtons(
                     buttons = barButtons(look.buttons, showPrevious),
                     isPlaying = playerState.isPlaying,
