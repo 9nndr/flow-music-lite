@@ -60,16 +60,13 @@ internal fun SettingsListScope.playbackSections(
                 )
             }
         }
-        switch(PlaybackIndex.startPaused, viewModel.startPaused, viewModel::setStartPaused)
         switch(PlaybackIndex.autoplay, viewModel.autoplay, viewModel::setAutoplay, enabled = !state.loopAll)
         switch(PlaybackIndex.queueAutoplay, viewModel.queueAutoplay, viewModel::setQueueAutoplay, enabled = !state.loopAll)
         choice(PlaybackIndex.autoplayCountdown, onClick = { openDialog(PlaybackDialog.AUTOPLAY_COUNTDOWN) }) {
             val seconds by viewModel.autoplayCountdown.collectAsStateWithLifecycle()
             countdownLabel(seconds)
         }
-        switch(PlaybackIndex.loopAll, viewModel.loopAll, viewModel::setLoopAll)
         switch(PlaybackIndex.skipSilence, viewModel.skipSilence, viewModel::setSkipSilence)
-        switch(PlaybackIndex.playDuringCalls, viewModel.playDuringCalls, viewModel::setPlayDuringCalls)
     }
     group(key = "playback.sound", header = R.string.eq_settings_section) {
         nav(
@@ -78,10 +75,8 @@ internal fun SettingsListScope.playbackSections(
             valueText = { equalizerSummary() },
         )
         switch(PlaybackIndex.normalizeVolume, viewModel.normalizeVolume, viewModel::setNormalizeVolume)
-        switch(PlaybackIndex.stableVolume, viewModel.stableVolume, viewModel::setStableVolume)
     }
     group(key = "playback.speed", header = R.string.settings_section_speed) {
-        switch(PlaybackIndex.rememberSpeed, viewModel.rememberSpeed, viewModel::setRememberSpeed)
         switch(PlaybackIndex.musicNormalSpeed, viewModel.musicNormalSpeed, viewModel::setMusicNormalSpeed)
         switch(PlaybackIndex.customSpeeds, viewModel.customSpeeds, viewModel::setCustomSpeeds)
         if (state.customSpeeds) {
@@ -91,17 +86,12 @@ internal fun SettingsListScope.playbackSections(
     }
     group(key = "playback.music", header = R.string.settings_section_music) {
         switch(PlaybackIndex.endlessRadio, viewModel.endlessRadio, viewModel::setEndlessRadio)
-        switch(PlaybackIndex.pauseMusicWhenMuted, viewModel.pauseMusicWhenMuted, viewModel::setPauseMusicWhenMuted)
         switch(PlaybackIndex.musicNormalizeVolume, viewModel.musicNormalizeVolume, viewModel::setMusicNormalizeVolume)
-        switch(PlaybackCrossfadeIndex.crossfade, viewModel.crossfadeEnabled, viewModel::setCrossfadeEnabled)
         if (state.crossfadeEnabled) {
             choice(PlaybackCrossfadeIndex.crossfadeDuration, onClick = { openDialog(PlaybackDialog.CROSSFADE_DURATION) }) {
                 val ms by viewModel.crossfadeMs.collectAsStateWithLifecycle()
                 crossfadeDurationLabel(ms.toLong())
             }
-            switch(PlaybackCrossfadeIndex.crossfadeOnAutoAdvance, viewModel.crossfadeOnAutoAdvance, viewModel::setCrossfadeOnAutoAdvance)
-            switch(PlaybackCrossfadeIndex.crossfadeOnManualSkip, viewModel.crossfadeOnManualSkip, viewModel::setCrossfadeOnManualSkip)
-            switch(PlaybackCrossfadeIndex.crossfadeKeepAlbums, viewModel.crossfadeKeepAlbums, viewModel::setCrossfadeKeepAlbums)
             choice(PlaybackCrossfadeIndex.crossfadeCurve, onClick = { openDialog(PlaybackDialog.CROSSFADE_CURVE) }) {
                 val curve by viewModel.crossfadeCurve.collectAsStateWithLifecycle()
                 crossfadeCurveLabel(curve)
@@ -122,21 +112,17 @@ internal fun SettingsListScope.playbackSections(
         if (state.trackGapOn && !state.crossfadeEnabled) {
             switch(PlaybackCrossfadeIndex.trackGapKeepAlbums, viewModel.trackGapKeepAlbums, viewModel::setTrackGapKeepAlbums)
         }
-        switch(PlaybackCrossfadeIndex.pauseFade, viewModel.pauseFadeEnabled, viewModel::setPauseFadeEnabled)
         if (state.pauseFadeEnabled) {
             choice(PlaybackCrossfadeIndex.pauseFadeDuration, onClick = { openDialog(PlaybackDialog.PAUSE_FADE_DURATION) }) {
                 val ms by viewModel.pauseFadeMs.collectAsStateWithLifecycle()
                 pauseFadeDurationLabel(ms.toLong())
             }
         }
-        switch(PlaybackIndex.musicResume, viewModel.musicResume, viewModel::setMusicResume)
         switch(PlaybackIndex.resumeFromHeadphones, viewModel.resumeFromHeadphones, viewModel::setResumeFromHeadphones)
-        switch(PlaybackIndex.musicSpeedSwipe, viewModel.musicSpeedSwipe, viewModel::setMusicSpeedSwipe)
         switch(PlaybackIndex.musicVolumeSwipe, viewModel.musicVolumeSwipe, viewModel::setMusicVolumeSwipe)
         entryRow(PlaybackIndex.lockScreenPlayer) { shape ->
             LockScreenPlayerSwitch(viewModel.lockScreenPlayer, viewModel::setLockScreenPlayer, shape)
         }
-        switch(PlaybackLyricsIndex.lyricsOnLockScreen, viewModel.lyricsOnLockScreen, viewModel::setLyricsOnLockScreen)
         if (state.lyricsOnLockScreen) {
             slider(
                 entry = PlaybackLyricsIndex.lyricsOnLockScreenTiming,
@@ -150,7 +136,6 @@ internal fun SettingsListScope.playbackSections(
         }
         switch(PlaybackLyricsIndex.lyricsInMiniPlayer, viewModel.lyricsInMiniPlayer, viewModel::setLyricsInMiniPlayer)
         switch(PlaybackLyricsIndex.lyricsSponsorBlockTiming, viewModel.lyricsSponsorBlockTiming, viewModel::setLyricsSponsorBlockTiming)
-        switch(PlaybackLyricsIndex.lyricsOnDemand, viewModel.lyricsOnDemand, viewModel::setLyricsOnDemand)
         choice(PlaybackLyricsIndex.lyricsProviders, onClick = { openDialog(PlaybackDialog.LYRICS) }) {
             val providers by viewModel.lyricsProviders.collectAsStateWithLifecycle()
             pluralStringResource(

@@ -24,15 +24,6 @@ internal object PlaybackIndex {
             section = R.string.playback_header,
             destination = page,
         )
-    val startPaused =
-        SettingEntry(
-            key = "playback.start_paused",
-            title = R.string.player_settings_start_paused,
-            summary = R.string.player_settings_start_paused_subtitle,
-            keywords = R.string.settings_keywords_autoplay,
-            section = R.string.playback_header,
-            destination = page,
-        )
     val openFullscreen =
         SettingEntry(
             key = "playback.open_fullscreen",
@@ -77,27 +68,11 @@ internal object PlaybackIndex {
             section = R.string.playback_header,
             destination = page,
         )
-    val loopAll =
-        SettingEntry(
-            key = "playback.loop_all",
-            title = R.string.global_loop,
-            summary = R.string.global_loop_subtitle,
-            section = R.string.playback_header,
-            destination = page,
-        )
     val skipSilence =
         SettingEntry(
             key = "playback.skip_silence",
             title = R.string.player_settings_skip_silence,
             summary = R.string.player_settings_skip_silence_subtitle,
-            section = R.string.playback_header,
-            destination = page,
-        )
-    val playDuringCalls =
-        SettingEntry(
-            key = "playback.play_during_calls",
-            title = R.string.player_settings_play_during_calls,
-            summary = R.string.player_settings_play_during_calls_subtitle,
             section = R.string.playback_header,
             destination = page,
         )
@@ -107,14 +82,6 @@ internal object PlaybackIndex {
             title = R.string.settings_pause_video_muted_title,
             summary = R.string.settings_pause_music_muted_summary,
             section = R.string.playback_header,
-            destination = page,
-        )
-    val rememberSpeed =
-        SettingEntry(
-            key = "playback.remember_speed",
-            title = R.string.player_settings_remember_speed,
-            summary = R.string.player_settings_remember_speed_subtitle,
-            section = R.string.settings_section_speed,
             destination = page,
         )
     val musicNormalSpeed =
@@ -171,14 +138,6 @@ internal object PlaybackIndex {
             key = "playback.normalize_volume",
             title = R.string.player_settings_normalize_volume,
             summary = R.string.player_settings_normalize_volume_summary,
-            section = R.string.eq_settings_section,
-            destination = page,
-        )
-    val stableVolume =
-        SettingEntry(
-            key = "playback.stable_volume",
-            title = R.string.player_settings_stable_volume,
-            summary = R.string.player_settings_stable_volume_summary,
             section = R.string.eq_settings_section,
             destination = page,
         )
@@ -421,27 +380,11 @@ internal object PlaybackIndex {
             section = R.string.settings_section_music,
             destination = page,
         )
-    val pauseMusicWhenMuted =
-        SettingEntry(
-            key = "playback.pause_music_when_muted",
-            title = R.string.settings_pause_music_muted_title,
-            summary = R.string.settings_pause_music_muted_summary,
-            section = R.string.settings_section_music,
-            destination = page,
-        )
     val musicNormalizeVolume =
         SettingEntry(
             key = "playback.music_normalize_volume",
             title = R.string.music_normalize_volume_title,
             summary = R.string.music_normalize_volume_desc,
-            section = R.string.settings_section_music,
-            destination = page,
-        )
-    val musicResume =
-        SettingEntry(
-            key = "playback.music_resume",
-            title = R.string.settings_music_resume_title,
-            summary = R.string.settings_music_resume_summary,
             section = R.string.settings_section_music,
             destination = page,
         )
@@ -452,15 +395,6 @@ internal object PlaybackIndex {
             summary = R.string.settings_resume_from_headphones_summary,
             section = R.string.settings_section_music,
             destination = page,
-        )
-    val musicSpeedSwipe =
-        SettingEntry(
-            key = "playback.music_speed_swipe",
-            title = R.string.settings_music_speed_swipe_title,
-            summary = R.string.settings_music_speed_swipe_summary,
-            section = R.string.settings_section_music,
-            destination = page,
-            availability = SettingAvailability.NotOnTv,
         )
     val musicVolumeSwipe =
         SettingEntry(
