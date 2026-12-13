@@ -90,8 +90,6 @@ fun EnhancedMusicScreen(
     val likedMusic by libraryViewModel.likedMusic.collectAsStateWithLifecycle()
     val musicSubscriptions by libraryViewModel.subscriptions.collectAsStateWithLifecycle()
     val hiddenShelves by libraryViewModel.hiddenShelves.collectAsStateWithLifecycle()
-    val lastFmSignedIn by libraryViewModel.lastFmSignedIn.collectAsStateWithLifecycle()
-    val discovery by libraryViewModel.discovery.collectAsStateWithLifecycle()
     val library =
         remember(
             ownPlaylists,
@@ -101,8 +99,6 @@ fun EnhancedMusicScreen(
             onPlaylistClick,
             onAllPlaylistsClick,
             onAllSubscriptionsClick,
-            lastFmSignedIn,
-            discovery,
         ) {
             MusicHomeLibrary(
                 playlists = ownPlaylists,
@@ -112,9 +108,6 @@ fun EnhancedMusicScreen(
                 onPlaylistClick = onPlaylistClick,
                 onAllPlaylistsClick = onAllPlaylistsClick,
                 onAllSubscriptionsClick = onAllSubscriptionsClick,
-                discoveryAvailable = lastFmSignedIn,
-                discovery = discovery,
-                onDiscoveryShown = libraryViewModel::loadDiscovery,
             )
         }
     val musicListState = rememberLazyListState()

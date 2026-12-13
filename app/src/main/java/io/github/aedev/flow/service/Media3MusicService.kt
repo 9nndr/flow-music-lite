@@ -59,7 +59,6 @@ import io.github.aedev.flow.data.newmusic.InnertubeMusicService
 import io.github.aedev.flow.data.profile.ActiveProfile
 import io.github.aedev.flow.data.profile.ProfileSwitchGate
 import io.github.aedev.flow.data.recommendation.music.MusicBrainEngine
-import io.github.aedev.flow.data.scrobble.ScrobbleRules
 import io.github.aedev.flow.extensions.setOffloadEnabled
 import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.models.WatchEndpoint
@@ -282,9 +281,6 @@ class Media3MusicService : MediaLibraryService() {
 
     @Inject
     lateinit var musicBrain: MusicBrainEngine
-
-    @Inject
-    lateinit var scrobbler: io.github.aedev.flow.data.scrobble.Scrobbler
 
     @Inject
     lateinit var videoSwitch: MusicVideoSwitch
@@ -888,7 +884,6 @@ class Media3MusicService : MediaLibraryService() {
                     if (playbackState == Player.STATE_READY) {
                         recoveringListenId = null
                         refreshLearnDuration()
-                        if (player.isPlaying) scheduleScrobbleCheck()
                         applyLoudnessGain()
                         failureStreak.reset()
                         player.currentMediaItem?.mediaId?.let { mediaId ->
@@ -960,8 +955,6 @@ class Media3MusicService : MediaLibraryService() {
                         if (learnTrack?.videoId != learnMediaId) learnTrack = listenTrack(playingId)
                         refreshLearnDuration()
                         learnPlayingSinceMs = android.os.SystemClock.elapsedRealtime()
-                        announceNowPlaying()
-                        scheduleScrobbleCheck()
                     } else {
                         closePlayingSegment()
                     }
@@ -1006,37 +999,8 @@ class Media3MusicService : MediaLibraryService() {
     private var learnPlayingSinceMs = -1L
     private var learnStartedAtMs = 0L
     private var learnAnnounced = false
-    private var learnScrobbled = false
-    private var scrobbleCheck: Job? = null
-
-    /** Queues the scrobble the moment the listen counts, so a process killed later in the song cannot lose it. */
-    private fun scheduleScrobbleCheck() {
-        scrobbleCheck?.cancel()
-        if (learnScrobbled || learnPlayingSinceMs < 0 || learnFromVideoList) return
-        val track = learnTrack?.takeIf { it.videoId == learnMediaId } ?: return
-        val durationMs = if (track.duration > 0) track.duration.toLong() * 1000 else learnDurationMs
-        val thresholdMs = ScrobbleRules.thresholdMs(durationMs) ?: return
-        val playedMs = learnPlayedMs + (android.os.SystemClock.elapsedRealtime() - learnPlayingSinceMs)
-        scrobbleCheck =
-            lifecycleScope.launch {
-                delay((thresholdMs - playedMs).coerceAtLeast(0L))
-                if (learnMediaId != track.videoId || learnScrobbled) return@launch
-                learnScrobbled = true
-                scrobbler.onListened(track, durationMs, thresholdMs, learnStartedAtMs)
-            }
-    }
-
-    /** Once per listen, when it really starts playing rather than when the item merely loads. */
-    private fun announceNowPlaying() {
-        val track = learnTrack?.takeIf { it.videoId == learnMediaId } ?: return
-        if (learnAnnounced || learnFromVideoList) return
-        learnAnnounced = true
-        val durationMs = if (track.duration > 0) track.duration.toLong() * 1000 else learnDurationMs
-        scrobbler.onNowPlaying(track, durationMs)
-    }
 
     private fun closePlayingSegment() {
-        scrobbleCheck?.cancel()
         if (learnPlayingSinceMs >= 0) {
             learnPlayedMs += android.os.SystemClock.elapsedRealtime() - learnPlayingSinceMs
             learnPlayingSinceMs = -1L
@@ -1089,13 +1053,10 @@ class Media3MusicService : MediaLibraryService() {
         learnPlayedMs = 0L
         learnStartedAtMs = System.currentTimeMillis()
         learnAnnounced = false
-        learnScrobbled = false
         learnPlayingSinceMs =
             if (::player.isInitialized && player.isPlaying) android.os.SystemClock.elapsedRealtime() else -1L
         refreshLearnDuration()
         if (learnPlayingSinceMs >= 0) {
-            announceNowPlaying()
-            scheduleScrobbleCheck()
         }
     }
 
@@ -1108,8 +1069,6 @@ class Media3MusicService : MediaLibraryService() {
         val pinnedGenre = learnGenre
         val fromVideoList = learnFromVideoList
         val startedAtMs = learnStartedAtMs
-        val alreadyScrobbled = learnScrobbled
-        learnScrobbled = false
         learnMediaId = null
         learnTrack = null
         learnGenre = null
@@ -1140,7 +1099,6 @@ class Media3MusicService : MediaLibraryService() {
         // Engine-scoped, NOT lifecycleScope: the finalize from onDestroy runs after
         // this service's scope is already cancelled, and the session must still land.
         musicBrain.onListenSessionAsync(track, playedMs.toDouble() / durationMs, pinnedGenre, playedMs)
-        if (!alreadyScrobbled) scrobbler.onListened(track, durationMs, playedMs, startedAtMs)
     }
 
     /**

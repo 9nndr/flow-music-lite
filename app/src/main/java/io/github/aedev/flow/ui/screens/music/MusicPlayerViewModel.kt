@@ -29,7 +29,6 @@ import io.github.aedev.flow.data.newmusic.InnertubeMusicService
 import io.github.aedev.flow.data.newmusic.MusicArtistLookup
 import io.github.aedev.flow.data.recommendation.music.MusicBrainEngine
 import io.github.aedev.flow.data.recommendation.music.onRepeatShelf
-import io.github.aedev.flow.data.scrobble.Scrobbler
 import io.github.aedev.flow.player.EnhancedMusicPlayerManager
 import io.github.aedev.flow.player.PlaybackTarget
 import io.github.aedev.flow.ui.components.music.sheet.resolveTrackArtists
@@ -59,7 +58,6 @@ class MusicPlayerViewModel
         private val likedVideosRepository: LikedVideosRepository,
         private val viewHistory: ViewHistory,
         private val musicBrain: MusicBrainEngine,
-        private val scrobbler: Scrobbler,
         private val lyricsHelper: LyricsHelper,
         private val artistLookup: MusicArtistLookup,
         localLyrics: LocalLyricsReader,
@@ -113,7 +111,6 @@ class MusicPlayerViewModel
                 downloadManager,
                 musicBrain,
                 playerPreferences,
-                scrobbler,
             )
 
         init {

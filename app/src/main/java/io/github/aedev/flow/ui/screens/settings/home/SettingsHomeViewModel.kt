@@ -66,9 +66,8 @@ class SettingsHomeViewModel
                 playerPreferences.deepFlowActivatedAt,
                 playerPreferences.deepFlowExpireHours,
                 playerPreferences.deepFlowSaveToHistory,
-                playerPreferences.deepFlowScrobble,
-            ) { active, activatedAt, expireHours, saveToHistory, scrobble ->
-                DeepFlowState(active, activatedAt, expireHours, saveToHistory, scrobble)
+            ) { active, activatedAt, expireHours, saveToHistory ->
+                DeepFlowState(active, activatedAt, expireHours, saveToHistory)
             }.combine(playerPreferences.deepFlowOnSearch) { state, onSearch ->
                 state.copy(showOnSearch = onSearch)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepFlowState())

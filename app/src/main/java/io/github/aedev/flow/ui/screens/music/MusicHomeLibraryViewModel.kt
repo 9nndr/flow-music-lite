@@ -11,9 +11,6 @@ import io.github.aedev.flow.data.music.model.ArtistDetails
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.data.playlist.sortedFor
-import io.github.aedev.flow.data.scrobble.LastFmDiscovery
-import io.github.aedev.flow.data.scrobble.ScrobbleService
-import io.github.aedev.flow.data.scrobble.ScrobbleStore
 import io.github.aedev.flow.ui.components.music.section.MusicHomeShelf
 import io.github.aedev.flow.ui.components.music.section.likedMusicCard
 import kotlinx.coroutines.Job
@@ -43,8 +40,6 @@ class MusicHomeLibraryViewModel
         likedVideosRepository: LikedVideosRepository,
         subscriptionRepository: SubscriptionRepository,
         preferences: PlayerPreferences,
-        scrobbleStore: ScrobbleStore,
-        private val lastFmDiscovery: LastFmDiscovery,
     ) : ViewModel() {
         private val sharing = SharingStarted.WhileSubscribed(5_000)
 
@@ -84,22 +79,7 @@ class MusicHomeLibraryViewModel
                         }
                 }.stateIn(viewModelScope, sharing, emptyList())
 
-        val lastFmSignedIn: StateFlow<Boolean> =
-            scrobbleStore.settings
-                .map { ScrobbleService.LASTFM in it.accounts }
-                .distinctUntilChanged()
-                .stateIn(viewModelScope, sharing, false)
 
-        private val _discovery = MutableStateFlow<List<MusicTrack>>(emptyList())
-        val discovery: StateFlow<List<MusicTrack>> = _discovery.asStateFlow()
-        private var discoveryJob: Job? = null
-
-        /** Called when the shelf comes into view; the discovery service keeps its result while the seeds hold. */
-        fun loadDiscovery() {
-            if (discoveryJob?.isActive == true) return
-            discoveryJob =
-                viewModelScope.launch { _discovery.value = runCatching { lastFmDiscovery.tracks() }.getOrDefault(_discovery.value) }
-        }
 
         val hiddenShelves: StateFlow<Set<MusicHomeShelf>> =
             preferences.hiddenMusicHomeShelves

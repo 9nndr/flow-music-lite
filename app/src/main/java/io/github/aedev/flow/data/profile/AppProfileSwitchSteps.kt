@@ -9,7 +9,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.data.backup.BackupCoordinator
 import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
 import io.github.aedev.flow.data.recommendation.music.MusicBrainEngine
-import io.github.aedev.flow.data.scrobble.Scrobbler
 import io.github.aedev.flow.data.stats.VideoStatsRecorder
 import io.github.aedev.flow.discord.DiscordPresenceController
 import io.github.aedev.flow.notification.NotificationHelper
@@ -33,7 +32,6 @@ class AppProfileSwitchSteps
     constructor(
         @ApplicationContext private val context: Context,
         private val musicResumeTracker: MusicResumeTracker,
-        private val scrobbler: Scrobbler,
         private val musicBrainEngine: MusicBrainEngine,
         private val neuroEngine: FlowNeuroEngine,
         private val videoStats: VideoStatsRecorder,
@@ -86,7 +84,6 @@ class AppProfileSwitchSteps
         // The music brain goes after the service has stopped: stopping finalizes the listen session it learns from.
         override suspend fun awaitWrites() {
             musicResumeTracker.awaitWrites()
-            scrobbler.awaitWrites()
             musicBrainEngine.awaitWrites()
             neuroEngine.awaitWrites()
             videoStats.awaitWrites()
