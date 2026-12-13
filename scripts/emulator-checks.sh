@@ -51,6 +51,15 @@ session_state() {
   adb shell dumpsys media_session 2>/dev/null | grep -m3 -E "state=PlaybackState|active=|package=$PKG" | tr '\n' ' '
 }
 
+# The emulator screen is not a phone size: derive every tap from wm size instead of guessing pixels.
+SIZE=$(adb shell wm size | sed 's/.*: //' | tr -d '\r')
+W=${SIZE%x*}
+H=${SIZE#*x}
+tap() { adb shell input tap $((W * $1 / 100)) $((H * $2 / 100)); }
+
+say "screen"
+echo "${W}x${H}" | tee -a "$OUT/checks.txt"
+
 say "device"
 adb shell getprop ro.build.version.release | tee -a "$OUT/checks.txt"
 adb shell getprop ro.build.version.sdk | tee -a "$OUT/checks.txt"
@@ -63,19 +72,25 @@ say "grant notification permission so the media card can be read"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS 2>/dev/null || true
 
 say "no launcher shortcuts"
-adb shell dumpsys shortcut 2>/dev/null | grep -A3 "$PKG" | tee -a "$OUT/checks.txt" || echo "no shortcuts block for $PKG" | tee -a "$OUT/checks.txt"
+echo "shortcut blocks for $PKG: $(adb shell dumpsys shortcut 2>/dev/null | grep -c "$PKG")" | tee -a "$OUT/checks.txt"
 
 say "widget receivers still registered (must be none)"
-adb shell dumpsys package "$PKG" 2>/dev/null | grep -iE "widget|appwidget" | tee -a "$OUT/checks.txt" || echo "no widget receivers" | tee -a "$OUT/checks.txt"
+echo "widget/appwidget lines for $PKG: $(adb shell dumpsys package "$PKG" 2>/dev/null | grep -icE "widget|appwidget")" | tee -a "$OUT/checks.txt"
 
 say "sync services and components (must be none)"
-adb shell dumpsys package "$PKG" 2>/dev/null | grep -iE "SyncForegroundService|sync2|\.sync\." | tee -a "$OUT/checks.txt" || echo "no sync components" | tee -a "$OUT/checks.txt"
+echo "sync component lines for $PKG: $(adb shell dumpsys package "$PKG" 2>/dev/null | grep -icE "SyncForegroundService|sync2|sync\.")" | tee -a "$OUT/checks.txt"
+echo "declared services: $(adb shell dumpsys package "$PKG" 2>/dev/null | grep -c "Service{")" | tee -a "$OUT/checks.txt"
 
 say "launch"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
 wait_frame "launch" 90
 shot 01-launch
 logs launch
+
+say "leave onboarding if the welcome page is showing"
+tap 30 94
+sleep 4
+shot 01b-after-onboarding
 
 say "deleted settings pages are unreachable"
 for target in appearance content backup network security sync; do
@@ -89,7 +104,7 @@ say "start a track by driving the UI: search, open the first result, press play"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
 wait_frame "back to home" 40
 # The search field sits at the top of the home page; tapping it opens the search page.
-adb shell input tap 540 150
+tap 50 12
 sleep 3
 shot 03-search-open
 adb shell input text "music"
@@ -97,11 +112,11 @@ adb shell input keyevent 66
 sleep 6
 shot 04-search-results
 # First result row under the search bar.
-adb shell input tap 540 420
+tap 50 35
 sleep 6
 shot 05-opened-result
 # Play: the row's play button, then the mini player's play button.
-adb shell input tap 540 420
+tap 50 35
 sleep 4
 shot 06-after-play-tap
 
