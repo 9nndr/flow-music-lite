@@ -18,7 +18,6 @@ internal object SettingsIndex {
             QualityIndex.all +
             TopicsIndex.all +
             IntegrationsIndex.all +
-            ScrobblingIndex.all +
             ProfilesIndex.all +
             DownloadsIndex.all +
             LocalMediaIndex.all +

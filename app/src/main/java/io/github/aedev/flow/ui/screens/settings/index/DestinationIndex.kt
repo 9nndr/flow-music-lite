@@ -70,7 +70,6 @@ internal object DestinationIndex {
             SettingsDestination.QUALITY -> R.string.settings_quality_summary
             SettingsDestination.TOPICS -> R.string.settings_topics_summary
             SettingsDestination.INTEGRATIONS -> R.string.settings_integrations_summary
-            SettingsDestination.SCROBBLING -> R.string.scrobbling_summary
             SettingsDestination.SYNC -> R.string.sync_devices_summary
             SettingsDestination.PROFILES -> R.string.profiles_summary
             SettingsDestination.PROFILE_EDIT -> null

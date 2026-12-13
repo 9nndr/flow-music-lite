@@ -78,9 +78,7 @@ internal fun IntegrationsScreen(
     ) {
         group(key = "integrations.scrobbling.group", header = R.string.scrobbling_title) {
             nav(
-                DestinationIndex.entry(SettingsDestination.SCROBBLING),
                 icon = Icons.Outlined.GraphicEq,
-                onClick = { onNavigate(SettingsTarget(SettingsDestination.SCROBBLING)) },
             )
         }
         aiListSection(
