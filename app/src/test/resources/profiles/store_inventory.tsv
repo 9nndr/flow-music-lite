@@ -24,9 +24,6 @@ prefs_datastore	linked_device	main:sync2/device/DeviceKeys.kt	DEVICE	-	Linked-de
 prefs_datastore	linked_lan_met	main:sync2/lan/LanMet.kt	DEVICE	-	When this device last synced with each linked device on its network; never synced or backed up.
 prefs_datastore	sync_brain_crdt	main:sync/merge/BrainCrdtStore.kt	PROFILE	private	Bound to the profile's brain, which syncs under its own link.
 prefs_datastore	sync_music_brain_crdt	main:sync/merge/MusicBrainCrdtStore.kt	PROFILE	private	Bound to the profile's music brain, which syncs under its own link.
-prefs_datastore	widget_content	main:widget/core/refresh/WidgetContentSync.kt	DEVICE	-	Mirrors what the launcher shows; cleared on switch so every widget redraws.
-prefs_datastore	widget_theme	main:widget/core/theme/WidgetThemeSignatureStore.kt	DEVICE	-	Mirrors what the launcher shows; cleared on switch so every widget redraws.
-prefs_datastore	now_playing_widget	main:widget/core/state/NowPlayingState.kt	DEVICE	-	Mirrors what the launcher shows; cleared on switch so every widget redraws.
 prefs_datastore	animated_artwork	main:data/music/artwork/AnimatedArtworkCache.kt	DEVICE	-	Album to artwork-loop lookup; not personal.
 prefs_datastore	moved_songs	main:data/music/moved/MovedSongAliases.kt	DEVICE	-	Song id to the id YouTube Music moved it to; not personal.
 prefs_datastore	playback_errors	main:player/error/PlaybackErrorLog.kt	DEVICE	-	Latest music playback failures for diagnostics; song ids and error codes.
@@ -120,8 +117,6 @@ public_dir	Download/Flow, Movies/Flow, Music/Flow	main:data/video/VideoDownloadM
 webview	app_webview/	main:utils/potoken/PoTokenWebView.kt	PROFILE	identity	Attestation session; suffixed per profile on API 28+, cleared at switch on 26-27.
 webview	app_webview/	main:utils/cipher/CipherWebView.kt	PROFILE	identity	Shares the WebView data folder; suffixed per profile on API 28+.
 webview	app_webview/	github:discord/DiscordLoginActivity.kt	PROFILE	identity	Discord login cookies; suffixed per profile on API 28+.
-glance_state	appWidget-<id>	main:widget/playlist/PlaylistWidgetConfig.kt	DEVICE	-	The widget belongs to the launcher; its playlist gets keyed per profile.
-glance_state	appWidget-<id>	main:widget/quickactions/QuickActionsConfig.kt	DEVICE	-	The widget belongs to the launcher.
 factory_datastore	profiles_registry.json	main:data/profile/ProfileRegistry.kt	DEVICE	-	The profiles and which one is active; the one store every profile shares.
 files_dir	datastore/profiles_registry.json	main:data/profile/ActiveProfile.kt	DEVICE	-	The registry path, built from the base context before the application context exists.
 files_dir	datastore/<name>.preferences_pb	main:data/profile/ProfileFiles.kt	DEVICE	-	Default's and device stores' paths, unchanged from before profiles.

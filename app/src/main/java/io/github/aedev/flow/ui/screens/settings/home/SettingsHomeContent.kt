@@ -63,7 +63,6 @@ internal fun SettingsListScope.homeContent(
     val deepFlowHint = R.string.deep_flow_long_press_hint.takeUnless { onTv }
     group(key = "home.look", header = R.string.settings_group_look) {
         page(SettingsDestination.APPEARANCE)
-        page(SettingsDestination.WIDGETS)
     }
     group(key = "home.watching", header = R.string.settings_group_watching) {
         page(SettingsDestination.PLAYBACK)

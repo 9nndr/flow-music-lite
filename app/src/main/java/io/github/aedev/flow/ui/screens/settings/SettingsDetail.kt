@@ -39,7 +39,6 @@ import io.github.aedev.flow.ui.screens.settings.taste.HiddenContentScreen
 import io.github.aedev.flow.ui.screens.settings.taste.TasteScreen
 import io.github.aedev.flow.ui.screens.settings.topics.TopicPreferencesScreen
 import io.github.aedev.flow.ui.screens.settings.wellbeing.WellbeingScreen
-import io.github.aedev.flow.ui.screens.settings.widgets.WidgetsSettingsScreen
 import io.github.aedev.flow.ui.screens.sync.SyncScreen
 
 /**
@@ -207,10 +206,6 @@ internal fun SettingsDetail(
 
         SettingsDestination.SECURITY -> {
             SecurityScreen(onBack = onBack, highlight = target.highlight)
-        }
-
-        SettingsDestination.WIDGETS -> {
-            WidgetsSettingsScreen(onBack = onBack, highlight = target.highlight)
         }
 
         SettingsDestination.ABOUT -> {

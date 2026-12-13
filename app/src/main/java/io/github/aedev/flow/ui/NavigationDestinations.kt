@@ -174,7 +174,6 @@ internal val PAGES_WITH_NAVIGATION_BAR: Set<String> =
         "notes",
         "notifications",
         "recognitionHistory",
-        ON_REPEAT_SHUFFLE_ROUTE,
     )
 
 /** Whether the bar shows on the screen at [route]: every tab's first screen, Search when [onSearch], listed pages when [onInnerPages]. */

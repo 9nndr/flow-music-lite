@@ -29,8 +29,6 @@ private val INSTANT_ROUTES =
         MUSIC_PLAYER_ROUTE_PATTERN,
         LINKED_PLAYLIST_ROUTE_PATTERN,
         PLAYER_ROUTE_PATTERN,
-        ON_REPEAT_SHUFFLE_ROUTE,
-        WIDGET_PLAYLIST_ROUTE,
     )
 
 /** Search counts as a tab only when the bar has a Search tab; otherwise it is a page over the tab it was opened from. */

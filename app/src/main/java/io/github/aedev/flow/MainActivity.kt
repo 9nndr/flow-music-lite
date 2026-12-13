@@ -105,12 +105,6 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var localPlayback: dagger.Lazy<io.github.aedev.flow.sync2.live.LocalPlayback>
 
-    @Inject
-    lateinit var widgetContentSync: dagger.Lazy<io.github.aedev.flow.widget.core.refresh.WidgetContentSync>
-
-    @Inject
-    lateinit var nowPlayingWidgetPublisher: dagger.Lazy<io.github.aedev.flow.widget.nowplaying.NowPlayingWidgetPublisher>
-
     private val incomingIntents by lazy { IncomingIntents(this, links, playlistTransfer, appLock) }
 
     private val splashController = SplashController(this)
@@ -204,15 +198,6 @@ class MainActivity : ComponentActivity() {
 
         val dataManager = LocalDataManager(applicationContext)
         val uiScalePrefs = io.github.aedev.flow.data.local.PlayerPreferences(applicationContext)
-
-        lifecycleScope.launch {
-            io.github.aedev.flow.widget.core.FlowWidgets
-                .observeThemeChanges(applicationContext)
-        }
-        lifecycleScope.launch(Dispatchers.Default) {
-            widgetContentSync.get().startIfPlaced()
-            nowPlayingWidgetPublisher.get().repairStalePlayback()
-        }
 
         incomingIntents.handleWhenUnlocked(intent, isRestoringState = incomingIntents.isRestoring(savedInstanceState))
 

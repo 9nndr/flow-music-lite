@@ -42,8 +42,6 @@ private val ROUTE_KEYS: Map<String, String> =
         "recognitionHistory" to "recognitionHistory",
         "youtube_browse/{browseId}?params={params}" to "youtube_browse",
         MUSIC_PLAYER_ROUTE_PATTERN to MUSIC_PLAYER_KEY,
-        ON_REPEAT_SHUFFLE_ROUTE to MUSIC_PLAYER_KEY,
-        WIDGET_PLAYLIST_ROUTE to MUSIC_PLAYER_KEY,
         DOWNLOADS_ROUTE to DOWNLOADS_ROUTE,
         DOWNLOADS_TAB_ROUTE to DOWNLOADS_TAB_ROUTE,
         LOCAL_MEDIA_TAB_ROUTE to LOCAL_MEDIA_TAB_ROUTE,

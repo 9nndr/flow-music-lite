@@ -113,16 +113,6 @@ internal class IncomingIntents(
         }
         val notificationVideoId = intent.getStringExtra("notification_video_id") ?: intent.getStringExtra("video_id")
 
-        val widgetRoute =
-            intent.getStringExtra(
-                io.github.aedev.flow.widget.core.action.WidgetDeepLink.EXTRA_WIDGET_ROUTE,
-            )
-        if (widgetRoute != null) {
-            intent.removeExtra(io.github.aedev.flow.widget.core.action.WidgetDeepLink.EXTRA_WIDGET_ROUTE)
-            links.openRoute(widgetRoute)
-            return
-        }
-
         val linkText = linkTextOf(intent)
         if (linkText != null && intent.component?.className?.endsWith(DOWNLOAD_SHARE_ALIAS) == true) {
             if (!isRestoringState && !links.openDownload(linkText)) {

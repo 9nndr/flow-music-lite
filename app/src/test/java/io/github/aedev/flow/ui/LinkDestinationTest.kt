@@ -103,6 +103,5 @@ class LinkDestinationTest {
             linkTextOf(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Look $url")),
         )
         assertNull(linkTextOf(Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_TEXT, url)))
-        assertNull(linkTextOf(Intent("io.github.aedev.flow.widget.OPEN", Uri.parse("flow://widget/video/$video"))))
     }
 }

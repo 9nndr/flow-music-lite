@@ -48,9 +48,8 @@ class TaskRemovalPolicyTest {
     }
 
     @Test
-    fun `the lock screen player and widget setup ending are not the app being swiped away`() {
+    fun `the lock screen player ending is not the app being swiped away`() {
         assertThat(isSideTaskRemoval("io.github.aedev.flow.ui.screens.lockscreen.LockScreenPlayerActivity")).isTrue()
-        assertThat(isSideTaskRemoval("io.github.aedev.flow.widget.config.WidgetConfigActivity")).isTrue()
     }
 
     @Test

@@ -37,7 +37,7 @@ class RouteKeysTest {
 
     @Test
     fun everyMusicPlayerEntryIsTheMusicPlayer() {
-        listOf(MUSIC_PLAYER_ROUTE_PATTERN, ON_REPEAT_SHUFFLE_ROUTE, WIDGET_PLAYLIST_ROUTE).forEach { route ->
+        listOf(MUSIC_PLAYER_ROUTE_PATTERN).forEach { route ->
             assertEquals("musicPlayer", routeKeyFor(route))
         }
     }
