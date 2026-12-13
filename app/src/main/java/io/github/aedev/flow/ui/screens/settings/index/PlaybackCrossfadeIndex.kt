@@ -7,6 +7,15 @@ import io.github.aedev.flow.ui.components.settings.SettingsDestination
 internal object PlaybackCrossfadeIndex {
     private val page = SettingsDestination.PLAYBACK
 
+    val crossfade =
+        SettingEntry(
+            key = "playback.crossfade",
+            title = R.string.settings_crossfade_title,
+            summary = R.string.settings_crossfade_summary,
+            keywords = R.string.settings_keywords_crossfade,
+            section = R.string.settings_section_music,
+            destination = page,
+        )
     val crossfadeDuration =
         SettingEntry(
             key = "playback.crossfade_duration",
@@ -68,6 +77,15 @@ internal object PlaybackCrossfadeIndex {
             section = R.string.settings_section_music,
             destination = page,
             revealVia = "playback.track_gap",
+        )
+    val pauseFade =
+        SettingEntry(
+            key = "playback.pause_fade",
+            title = R.string.settings_pause_fade_title,
+            summary = R.string.settings_pause_fade_summary,
+            keywords = R.string.settings_keywords_pause_fade,
+            section = R.string.settings_section_music,
+            destination = page,
         )
     val pauseFadeDuration =
         SettingEntry(

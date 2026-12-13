@@ -36,11 +36,31 @@ internal object PlaybackGesturesIndex {
             destination = page,
             availability = SettingAvailability.NotOnTv,
         )
+    val brightnessGesture =
+        SettingEntry(
+            key = "playback.brightness_gesture",
+            title = R.string.player_appearance_brightness_gesture_title,
+            summary = R.string.player_appearance_brightness_gesture_subtitle,
+            keywords = R.string.settings_keywords_gestures,
+            section = R.string.player_appearance_gestures_header,
+            destination = page,
+            availability = SettingAvailability.NotOnTv,
+        )
     val rememberBrightness =
         SettingEntry(
             key = "playback.remember_brightness",
             title = R.string.player_appearance_remember_brightness_title,
             summary = R.string.player_appearance_remember_brightness_subtitle,
+            section = R.string.player_appearance_gestures_header,
+            destination = page,
+            availability = SettingAvailability.NotOnTv,
+        )
+    val volumeGesture =
+        SettingEntry(
+            key = "playback.volume_gesture",
+            title = R.string.player_appearance_volume_gesture_title,
+            summary = R.string.player_appearance_volume_gesture_subtitle,
+            keywords = R.string.settings_keywords_gestures,
             section = R.string.player_appearance_gestures_header,
             destination = page,
             availability = SettingAvailability.NotOnTv,
