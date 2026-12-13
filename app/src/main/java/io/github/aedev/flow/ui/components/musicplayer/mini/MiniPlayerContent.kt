@@ -190,7 +190,7 @@ internal fun MiniPlayerContent(
                         }
                     val artistLine: @Composable () -> Unit = {
                         Text(
-                            text = elsewhere?.let { stringResource(R.string.play_on_playing_on, it.name) } ?: track.artist,
+                            text = track.artist,
                             style = MaterialTheme.typography.bodySmall,
                             color = artistColor,
                             maxLines = 1,
