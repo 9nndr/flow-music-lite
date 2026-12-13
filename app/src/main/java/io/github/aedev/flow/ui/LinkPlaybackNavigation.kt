@@ -11,7 +11,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import androidx.navigation.navigate
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.innertube.pages.isMix
 import io.github.aedev.flow.player.GlobalPlayerState
