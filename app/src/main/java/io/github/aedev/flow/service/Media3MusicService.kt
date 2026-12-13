@@ -458,10 +458,14 @@ class Media3MusicService : MediaLibraryService() {
                     reason: Int,
                 ) {
                     // A card can be built from the item the player had a moment before the change;
-                    // republishing shortly after settles it on the song that is actually playing.
+                    // republishing at once and again shortly after settles it on the song that is
+                    // actually playing, so a Next never leaves the old title, artwork or position.
+                    sessionPlayerRef?.refreshState()
+                    updateNotification()
                     lifecycleScope.launch {
                         kotlinx.coroutines.delay(350)
                         sessionPlayerRef?.refreshState()
+                        updateNotification()
                     }
                     if (sleepAfterSongsLimit > 0 && reason == androidx.media3.common.Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
                         songsSinceStart++
@@ -1667,7 +1671,10 @@ class Media3MusicService : MediaLibraryService() {
             ProfileSwitchGate.isSwitching ||
                 controllerInfo.declinesMediaButtonStart(
                     hasMediaItem = ::player.isInitialized && player.currentMediaItem != null,
-                    canResume = queuePersistence.hasResumableQueue() && HeadphoneResume.isAllowed(this),
+                    // An explicit Play from the card, the lock screen or a headset resumes the saved
+                    // queue whether or not automatic headphone resume is on: that setting is about a
+                    // headset connecting, not about a person pressing Play.
+                    canResume = queuePersistence.hasResumableQueue(),
                 )
         }
 
@@ -1690,12 +1697,11 @@ class Media3MusicService : MediaLibraryService() {
             taskRemovalLog("onTaskRemoved ignored, side task $root")
             return
         }
-        val keepsPlaying =
-            ::player.isInitialized &&
-                player.keepsPlayingOnTaskRemoved(
-                    lifecyclePlaybackPreferences.settings.keepPlayingAfterSwipe,
-                    playbackRequested(),
-                )
+        // Music never ends because the app was swiped away: the service and its session stay, a
+        // playing song keeps playing whatever the swipe setting says, and a paused queue stays
+        // loaded so the card's Play starts the song again without opening the app. Only an explicit
+        // stop, which empties the queue, ends the service.
+        val keepsPlaying = ::player.isInitialized && player.mediaItemCount > 0
         taskRemovalLog("onTaskRemoved root=$root keepsPlaying=$keepsPlaying ${taskRemovalSnapshot()}")
         if (keepsPlaying) {
             // A task removal takes away the activity that owned the visible controls; republishing

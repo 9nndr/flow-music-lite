@@ -24,13 +24,17 @@ internal class MusicNotificationProvider(
         customLayout: ImmutableList<CommandButton>,
         showPauseButton: Boolean,
     ): ImmutableList<CommandButton> {
+        val hasItems = session.player.mediaItemCount > 0
+
         val playPauseButton =
             CommandButton
                 .Builder(if (showPauseButton) CommandButton.ICON_PAUSE else CommandButton.ICON_PLAY)
                 .setPlayerCommand(Player.COMMAND_PLAY_PAUSE)
                 .setCustomIconResId(if (showPauseButton) R.drawable.ic_pause else R.drawable.ic_play)
                 .setDisplayName(context.getString(if (showPauseButton) R.string.pause else R.string.play))
-                .setEnabled(playerCommands.contains(Player.COMMAND_PLAY_PAUSE))
+                // Always live: the session masks COMMAND_PLAY_PAUSE while a song loads or right after
+                // the queue ends, and a play button greyed out over a playing song is the card lying.
+                .setEnabled(true)
                 .build()
 
         val prevButton =
@@ -39,7 +43,7 @@ internal class MusicNotificationProvider(
                 .setPlayerCommand(Player.COMMAND_SEEK_TO_PREVIOUS)
                 .setCustomIconResId(R.drawable.ic_previous)
                 .setDisplayName(context.getString(R.string.previous))
-                .setEnabled(playerCommands.contains(Player.COMMAND_SEEK_TO_PREVIOUS))
+                .setEnabled(playerCommands.contains(Player.COMMAND_SEEK_TO_PREVIOUS) || hasItems)
                 .build()
 
         val nextButton =
@@ -48,7 +52,7 @@ internal class MusicNotificationProvider(
                 .setPlayerCommand(Player.COMMAND_SEEK_TO_NEXT)
                 .setCustomIconResId(R.drawable.ic_next)
                 .setDisplayName(context.getString(R.string.next))
-                .setEnabled(playerCommands.contains(Player.COMMAND_SEEK_TO_NEXT))
+                .setEnabled(playerCommands.contains(Player.COMMAND_SEEK_TO_NEXT) || hasItems)
                 .build()
 
         var shuffleButton: CommandButton? = null

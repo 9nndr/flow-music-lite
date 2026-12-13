@@ -248,10 +248,13 @@ object MusicPlayerUtils {
         if (formats.isEmpty()) return null
 
         val formatsWithKnownBitrate = formats.filter { it.audioBitrate() > 0 }.ifEmpty { formats }
-        return if (preferredMusicAudioQuality == MusicAudioQuality.AUTO) {
-            formatsWithKnownBitrate.maxByOrNull { it.audioQualityScore() }
-        } else {
-            formatsWithKnownBitrate.minByOrNull { abs(it.audioBitrate() - preferredMusicAudioQuality.targetBps) }
+        // A real ladder: the top setting takes the best stream the track has, the bottom one takes
+        // the smallest, and the settings between take the nearest bitrate, so a low setting streams
+        // the low itag instead of the nearest thing above it.
+        return when (preferredMusicAudioQuality) {
+            MusicAudioQuality.AUTO, MusicAudioQuality.VERY_HIGH -> formatsWithKnownBitrate.maxByOrNull { it.audioQualityScore() }
+            MusicAudioQuality.VERY_LOW -> formatsWithKnownBitrate.minByOrNull { it.audioBitrate() }
+            else -> formatsWithKnownBitrate.minByOrNull { abs(it.audioBitrate() - preferredMusicAudioQuality.targetBps) }
         }
     }
 
