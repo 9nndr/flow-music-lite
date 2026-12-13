@@ -76,11 +76,6 @@ internal fun IntegrationsScreen(
         highlight = highlight,
         snackbarHostState = snackbarHostState,
     ) {
-        group(key = "integrations.scrobbling.group", header = R.string.scrobbling_title) {
-            nav(
-                icon = Icons.Outlined.GraphicEq,
-            )
-        }
         aiListSection(
             viewModel = viewModel,
             statusTitle = aiListStatusTitle,
