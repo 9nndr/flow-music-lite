@@ -87,10 +87,18 @@ wait_frame "launch" 90
 shot 01-launch
 logs launch
 
-say "leave onboarding if the welcome page is showing"
+say "leave onboarding: welcome, then skip every step until the app's own pages appear"
 tap 30 94
 sleep 4
 shot 01b-after-onboarding
+# Each onboarding step has a skip link at the top left and a forward arrow at the bottom right.
+for step in 1 2 3 4 5 6; do
+  tap 5 7
+  sleep 2
+  tap 93 94
+  sleep 3
+  shot "01c-onboarding-$step"
+done
 
 say "deleted settings pages are unreachable"
 for target in appearance content backup network security sync; do
