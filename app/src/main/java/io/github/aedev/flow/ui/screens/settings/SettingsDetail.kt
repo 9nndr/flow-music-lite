@@ -26,7 +26,6 @@ import io.github.aedev.flow.ui.screens.settings.taste.HiddenContentScreen
 import io.github.aedev.flow.ui.screens.settings.taste.TasteScreen
 import io.github.aedev.flow.ui.screens.settings.topics.TopicPreferencesScreen
 import io.github.aedev.flow.ui.screens.settings.wellbeing.WellbeingScreen
-import io.github.aedev.flow.ui.screens.sync.SyncScreen
 
 /**
  * The page a [SettingsTarget] opens. [onBack] is null for the root page beside the settings list,
@@ -98,10 +97,6 @@ internal fun SettingsDetail(
 
         SettingsDestination.INTEGRATIONS -> {
             IntegrationsScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
-        }
-
-        SettingsDestination.SYNC -> {
-            SyncScreen(onBack = onBack)
         }
 
         SettingsDestination.PROFILES -> {

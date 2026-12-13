@@ -28,7 +28,6 @@ enum class SettingsDestination(
     QUALITY("quality", R.string.quality),
     TOPICS("topics", R.string.settings_topics_title),
     INTEGRATIONS("integrations", R.string.settings_integrations_title),
-    SYNC("sync", R.string.sync_devices_title),
     PROFILES("profiles", R.string.profiles_title),
     PROFILE_EDIT("profile_edit", R.string.profiles_edit_title, PROFILES),
     HISTORY("history", R.string.settings_history_title),

@@ -151,7 +151,7 @@ fun FlowTvApp(
     }
 
     // Handoffs from other devices: the consent question, who took over, and the devices list.
-    PlayOnHost(onManageDevices = { mediaNavigator.openSettings(SettingsTarget(SettingsDestination.SYNC)) })
+    PlayOnHost(onManageDevices = {})
 
     val musicMenus = rememberMusicMenus()
 

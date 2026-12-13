@@ -76,7 +76,6 @@ import io.github.aedev.flow.ui.screens.playon.PlayOnHost
 import io.github.aedev.flow.ui.screens.playon.remoteSlot
 import io.github.aedev.flow.ui.screens.settings.wellbeing.TIMES_UP_ROUTE
 import io.github.aedev.flow.ui.screens.settings.wellbeing.TimesUpLaunchEffect
-import io.github.aedev.flow.ui.screens.sync.linked.LinkedSyncAlerts
 import io.github.aedev.flow.ui.screens.update.UPDATE_ROUTE
 import io.github.aedev.flow.ui.screens.update.UpdateLaunchEffect
 import io.github.aedev.flow.ui.theme.ThemeMode
@@ -494,9 +493,8 @@ fun FlowApp(
                                     LocalNetworkOnline provides networkOnline,
                                 ) {
                                     if (needsOnboarding == false) SubscriptionBellAlerts(snackbarHostState)
-                                    LinkedSyncAlerts(snackbarHostState)
                                     SwitchRefusals(profileSwitchViewModel)
-                                    PlayOnHost(onManageDevices = { mediaNavigator.openSettings(SettingsTarget(SettingsDestination.SYNC)) })
+                                    PlayOnHost(onManageDevices = {})
                                     // Artwork flights between screens are the heaviest thing the UI
                                     // draws on every navigation; they stay off so a page change is
                                     // just the page change.

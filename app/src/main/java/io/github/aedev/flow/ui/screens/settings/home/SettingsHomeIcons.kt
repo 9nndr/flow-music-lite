@@ -41,7 +41,6 @@ internal fun destinationIcon(destination: SettingsDestination): ImageVector =
         SettingsDestination.QUALITY -> Icons.Outlined.HighQuality
         SettingsDestination.TOPICS -> Icons.Outlined.FilterAlt
         SettingsDestination.INTEGRATIONS -> Icons.Outlined.Extension
-        SettingsDestination.SYNC -> Icons.Outlined.Devices
         SettingsDestination.HISTORY -> Icons.Outlined.History
         SettingsDestination.DOWNLOADS -> Icons.Outlined.Download
         SettingsDestination.NOTIFICATIONS -> Icons.Outlined.NotificationsNone

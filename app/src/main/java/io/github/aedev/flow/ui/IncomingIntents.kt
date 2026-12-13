@@ -96,11 +96,6 @@ internal class IncomingIntents(
             intent.replaceExtras(Bundle())
             return
         }
-        if (intent.getBooleanExtra(NotificationHelper.EXTRA_OPEN_LINKED, false)) {
-            intent.removeExtra(NotificationHelper.EXTRA_OPEN_LINKED)
-            links.openRoute("settings?target=${SettingsTarget(SettingsDestination.SYNC).encode()}")
-            return
-        }
         if (intent.getBooleanExtra(NotificationHelper.EXTRA_OPEN_UPDATE, false)) {
             intent.removeExtra(NotificationHelper.EXTRA_OPEN_UPDATE)
             links.openRoute(UPDATE_ROUTE)

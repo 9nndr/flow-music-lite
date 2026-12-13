@@ -70,7 +70,6 @@ internal fun SettingsListScope.homeContent(
         page(SettingsDestination.INTEGRATIONS)
     }
     group(key = "home.data", header = R.string.settings_group_data) {
-        page(SettingsDestination.SYNC)
         page(SettingsDestination.DOWNLOADS)
     }
     group(key = "home.system", header = R.string.settings_group_system) {

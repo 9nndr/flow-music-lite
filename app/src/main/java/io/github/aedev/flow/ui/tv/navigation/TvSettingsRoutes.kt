@@ -16,7 +16,6 @@ import io.github.aedev.flow.ui.screens.recap.story.RecapStoryScreen
 import io.github.aedev.flow.ui.screens.settings.SettingsHost
 import io.github.aedev.flow.ui.screens.settings.SettingsHostOptions
 import io.github.aedev.flow.ui.screens.settings.about.DonationsScreen
-import io.github.aedev.flow.ui.screens.sync.SyncScreen
 import io.github.aedev.flow.ui.screens.update.UPDATE_ROUTE
 import io.github.aedev.flow.ui.screens.update.UpdateScreen
 import io.github.aedev.flow.ui.tv.components.TvScreenFrame
@@ -91,7 +90,6 @@ private fun TvSettings(
             SettingsHostOptions(
                 pages =
                     mapOf(
-                        SettingsDestination.SYNC to { onBack -> SyncScreen(onBack = onBack, hostOnly = true) },
                         SettingsDestination.REMOTE_GUIDE to { onBack -> TvRemoteGuideScreen(onBack = onBack) },
                     ),
             )
