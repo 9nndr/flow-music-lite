@@ -54,7 +54,7 @@ internal fun SettingsDetail(
         }
 
         SettingsDestination.THEME -> {
-            ThemeScreen(onBack = onBack, highlight = target.highlight)
+            ThemeScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
         }
 
         SettingsDestination.TASTE -> {

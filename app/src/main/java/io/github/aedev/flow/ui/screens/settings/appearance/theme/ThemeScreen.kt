@@ -112,13 +112,6 @@ internal fun ThemeScreen(
             header(key = "theme.custom", text = R.string.settings_custom_themes_title)
             item("theme.custom.grid") { ThemeCardGrid(customItems) }
         }
-        group(key = "theme.manage") {
-            nav(
-                DestinationIndex.entry(SettingsDestination.CUSTOM_THEME),
-                icon = Icons.Outlined.Palette,
-                onClick = { onNavigate(SettingsTarget(SettingsDestination.CUSTOM_THEME)) },
-            )
-        }
         if (!settings.followsSystem) {
             header(key = ThemeIndex.palettes.key, text = R.string.settings_theme_palettes)
             item("theme.palettes.grid") { ThemeCardGrid(paletteItems) }
