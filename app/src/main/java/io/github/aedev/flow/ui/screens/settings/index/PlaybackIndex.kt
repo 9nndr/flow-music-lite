@@ -60,36 +60,12 @@ internal object PlaybackIndex {
             section = R.string.playback_header,
             destination = page,
         )
-    val autoplayCountdown =
-        SettingEntry(
-            key = "playback.autoplay_countdown",
-            title = R.string.player_settings_autoplay_countdown_title,
-            keywords = R.string.settings_keywords_autoplay,
-            section = R.string.playback_header,
-            destination = page,
-        )
-    val skipSilence =
-        SettingEntry(
-            key = "playback.skip_silence",
-            title = R.string.player_settings_skip_silence,
-            summary = R.string.player_settings_skip_silence_subtitle,
-            section = R.string.playback_header,
-            destination = page,
-        )
     val pauseVideoWhenMuted =
         SettingEntry(
             key = "playback.pause_video_when_muted",
             title = R.string.settings_pause_video_muted_title,
             summary = R.string.settings_pause_music_muted_summary,
             section = R.string.playback_header,
-            destination = page,
-        )
-    val musicNormalSpeed =
-        SettingEntry(
-            key = "playback.music_normal_speed",
-            title = R.string.settings_music_normal_speed_title,
-            summary = R.string.settings_music_normal_speed_summary,
-            section = R.string.settings_section_speed,
             destination = page,
         )
     val speedPerChannel =
@@ -100,28 +76,12 @@ internal object PlaybackIndex {
             section = R.string.settings_section_speed,
             destination = page,
         )
-    val customSpeeds =
-        SettingEntry(
-            key = "playback.custom_speeds",
-            title = R.string.player_settings_custom_speeds_title,
-            summary = R.string.player_settings_custom_speeds_subtitle,
-            section = R.string.settings_section_speed,
-            destination = page,
-        )
     val speedPresets =
         SettingEntry(
             key = "playback.speed_presets",
             title = R.string.player_settings_custom_speeds_header,
             section = R.string.settings_section_speed,
             revealVia = "playback.custom_speeds",
-            destination = page,
-        )
-    val speedSlider =
-        SettingEntry(
-            key = "playback.speed_slider",
-            title = R.string.player_settings_speed_slider_title,
-            summary = R.string.player_settings_speed_slider_subtitle,
-            section = R.string.settings_section_speed,
             destination = page,
         )
     val longPressSpeed =
@@ -396,15 +356,6 @@ internal object PlaybackIndex {
             section = R.string.settings_section_music,
             destination = page,
         )
-    val musicVolumeSwipe =
-        SettingEntry(
-            key = "playback.music_volume_swipe",
-            title = R.string.settings_music_volume_swipe_title,
-            summary = R.string.settings_music_volume_swipe_summary,
-            section = R.string.settings_section_music,
-            destination = page,
-            availability = SettingAvailability.NotOnTv,
-        )
     val musicVideoSwitch =
         SettingEntry(
             key = "playback.music_video_switch",
@@ -412,16 +363,6 @@ internal object PlaybackIndex {
             summary = R.string.settings_music_video_switch_summary,
             section = R.string.settings_section_music,
             destination = page,
-        )
-    val lockScreenPlayer =
-        SettingEntry(
-            key = "playback.lock_screen_player",
-            title = R.string.settings_lock_screen_player_title,
-            summary = R.string.settings_lock_screen_player_summary,
-            section = R.string.settings_section_music,
-            destination = page,
-            keywords = R.string.settings_keywords_lock_screen_player,
-            availability = SettingAvailability.NotOnTv,
         )
 
     val all =

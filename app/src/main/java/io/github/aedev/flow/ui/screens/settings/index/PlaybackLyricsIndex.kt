@@ -7,27 +7,11 @@ import io.github.aedev.flow.ui.components.settings.SettingsDestination
 internal object PlaybackLyricsIndex {
     private val page = SettingsDestination.PLAYBACK
 
-    val lyricsInMiniPlayer =
-        SettingEntry(
-            key = "playback.lyrics_in_mini_player",
-            title = R.string.lyrics_in_mini_player,
-            summary = R.string.lyrics_in_mini_player_summary,
-            section = R.string.settings_section_music,
-            destination = page,
-        )
     val lyricsOnLockScreenTiming =
         SettingEntry(
             key = "playback.lyrics_on_lock_screen_timing",
             title = R.string.lyrics_on_lock_screen_timing,
             summary = R.string.lyrics_on_lock_screen_timing_summary,
-            section = R.string.settings_section_music,
-            destination = page,
-        )
-    val lyricsSponsorBlockTiming =
-        SettingEntry(
-            key = "playback.lyrics_sponsorblock_timing",
-            title = R.string.lyrics_sponsorblock_timing,
-            summary = R.string.lyrics_sponsorblock_timing_summary,
             section = R.string.settings_section_music,
             destination = page,
         )
