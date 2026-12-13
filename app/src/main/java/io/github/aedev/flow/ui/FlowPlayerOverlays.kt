@@ -59,7 +59,6 @@ import io.github.aedev.flow.ui.screens.player.dialogs.PlayerQueueSheetHost
 import io.github.aedev.flow.ui.screens.player.state.SheetOnNewVideo
 import io.github.aedev.flow.ui.screens.player.state.VideoPlayerUiState
 import io.github.aedev.flow.ui.screens.player.state.sheetOnNewVideo
-import io.github.aedev.flow.ui.screens.playon.RemoteMiniBar
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -318,14 +317,6 @@ internal fun FlowPlayerOverlays(
                 swipeLeftAction = swipeLeftAction,
                 swipeRightAction = swipeRightAction,
                 swipeActions = videoBarActions,
-            )
-        }
-        if (showRemoteBar) {
-            RemoteMiniBar(
-                bounds = miniBarBounds,
-                containerHeightPx = with(density) { containerHeight.toPx() },
-                restingBottomPx = { bottomInsets.miniPlayerBaselinePx(density) },
-                dockShiftPx = bottomInsets::miniPlayerDockShiftPx,
             )
         }
         if (showVideoBar && showBarQueue) {

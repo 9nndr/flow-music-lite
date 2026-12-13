@@ -1,6 +1,5 @@
 package io.github.aedev.flow.data.contentfilter.aislist
 
-import io.github.aedev.flow.sync2.crypto.verify
 import java.util.Base64
 
 /**
@@ -38,7 +37,7 @@ internal object AiListEnvelope {
         val payload = envelope.payload?.decodeCanonicalBase64() ?: return Opened.Refused("payload is not standard base64")
         val signature = envelope.sig?.decodeCanonicalBase64() ?: return Opened.Refused("sig is not standard base64")
         if (signature.size != SIGNATURE_SIZE) return Opened.Refused("sig is not $SIGNATURE_SIZE bytes")
-        if (!verify(key, payload, signature)) return Opened.Refused("signature does not verify")
+        if (!verifySignedManifest(key, payload, signature)) return Opened.Refused("signature does not verify")
         return Opened.Verified(payload)
     }
 

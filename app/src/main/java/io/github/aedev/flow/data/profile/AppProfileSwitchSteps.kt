@@ -17,8 +17,6 @@ import io.github.aedev.flow.player.EnhancedMusicPlayerManager
 import io.github.aedev.flow.player.MusicResumeTracker
 import io.github.aedev.flow.player.PlaybackShutdown
 import io.github.aedev.flow.service.MusicServiceState
-import io.github.aedev.flow.sync.SyncManager
-import io.github.aedev.flow.sync2.service.LinkedSync
 import io.github.aedev.flow.utils.potoken.PoTokenGenerator
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -35,8 +33,6 @@ class AppProfileSwitchSteps
         private val musicBrainEngine: MusicBrainEngine,
         private val neuroEngine: FlowNeuroEngine,
         private val videoStats: VideoStatsRecorder,
-        private val sync: dagger.Lazy<SyncManager>,
-        private val linked: dagger.Lazy<LinkedSync>,
         private val backups: dagger.Lazy<BackupCoordinator>,
         private val discord: DiscordPresenceController,
         private val slices: dagger.Lazy<ProfileSlices>,
@@ -50,9 +46,7 @@ class AppProfileSwitchSteps
                 // The car shows this profile's library and would drop its connection mid-drive.
                 MusicServiceState.isCarConnected -> SwitchRefusal.CAR_CONNECTED
 
-                // Both write this profile's data until they finish; the restart would cut them off halfway.
-                sync.get().isBusy || linked.get().syncing.value -> SwitchRefusal.SYNC_RUNNING
-
+                // The backup writes this profile's data until it finishes; the restart would cut it off halfway.
                 backups.get().isRunning -> SwitchRefusal.BACKUP_RUNNING
 
                 registry.state

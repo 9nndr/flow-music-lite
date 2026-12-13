@@ -15,7 +15,6 @@ import io.github.aedev.flow.data.profile.TooManyProfiles
 import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
 import io.github.aedev.flow.data.recommendation.music.MusicBrainEngine
 import io.github.aedev.flow.notification.NotificationHelper
-import io.github.aedev.flow.sync2.service.LinkedReset
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -72,7 +71,6 @@ class BackupCoordinator
         private val repository: BackupRepository,
         private val musicBrain: MusicBrainEngine,
         private val localDataManager: LocalDataManager,
-        private val linkedReset: LinkedReset,
         private val slices: ProfileSlices,
         private val playlistTransfer: PlaylistTransfer,
     ) {
@@ -443,7 +441,7 @@ class BackupCoordinator
                 else -> context.getString(R.string.import_failed_template, error.message ?: context.getString(R.string.unknown_error))
             }
 
-        private suspend fun resetSyncLedgers() = linkedReset.dataReplaced()
+        private suspend fun resetSyncLedgers() = Unit
 
         private suspend fun writeStream(
             uri: Uri,

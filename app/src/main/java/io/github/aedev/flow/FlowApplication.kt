@@ -41,11 +41,6 @@ import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.PlaybackShutdown
 import io.github.aedev.flow.player.SleepTimerManager
 import io.github.aedev.flow.player.stream.StreamClientChoice
-import io.github.aedev.flow.sync2.service.LinkedCatchUp
-import io.github.aedev.flow.sync2.service.LinkedForeground
-import io.github.aedev.flow.sync2.service.LinkedProfiles
-import io.github.aedev.flow.sync2.service.LinkedSync
-import io.github.aedev.flow.sync2.service.syncAtStart
 import io.github.aedev.flow.ui.screens.home.HomeFeedLanguageReset
 import io.github.aedev.flow.utils.ActivityCreationBreadcrumbs
 import io.github.aedev.flow.utils.AppLanguageManager
@@ -106,9 +101,6 @@ class FlowApplication :
     lateinit var profileSlices: dagger.Lazy<ProfileSlices>
 
     @Inject
-    lateinit var linkedForeground: LinkedForeground
-
-    @Inject
     lateinit var breakReminderTimer: BreakReminderTimer
 
     @Inject
@@ -116,12 +108,6 @@ class FlowApplication :
 
     @Inject
     lateinit var appLock: AppLock
-
-    @Inject
-    lateinit var linkedProfiles: dagger.Lazy<LinkedProfiles>
-
-    @Inject
-    lateinit var linkedSync: dagger.Lazy<LinkedSync>
 
     @Inject
     lateinit var aiList: AiListRepository
@@ -159,7 +145,6 @@ class FlowApplication :
         // AnchoredDraggableUninitializedException with this on; off, M3 places it a frame later (#2065).
         ComposeMaterial3Flags.isAnchoredDraggableComponentsStrictOffsetCheckEnabled = false
         appContext = applicationContext
-        linkedForeground.install()
         breakReminderTimer.install()
         dailyLimitGuard.install()
         appLock.install()
@@ -205,10 +190,6 @@ class FlowApplication :
 
         PendingSlice.start(ProfileFiles.noBackupRoot(this), CoroutineScope(SupervisorJob() + Dispatchers.IO)) { file ->
             profileSlices.get().applyPending(file)
-        }
-        LinkedCatchUp.start(CoroutineScope(SupervisorJob() + Dispatchers.IO)) {
-            PendingSlice.await()
-            if (syncAtStart(linkedProfiles.get().catchingUp(), linkedSync.get().lastRunUnfinished())) linkedSync.get().syncNow()
         }
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             FlowNeuroEngine.getInstance(this@FlowApplication).aiListMatcher = aiList::currentMatcher

@@ -19,11 +19,6 @@ prefs_datastore	video_queue	main:data/video/VideoQueueStore.kt	PROFILE	private	T
 prefs_datastore	music_queue	main:data/local/QueuePersistence.kt	PROFILE	private	The queue the person left.
 prefs_datastore	scrobbling	main:data/scrobble/ScrobbleStore.kt	PROFILE	private	Personal Last.fm and ListenBrainz accounts and pending scrobbles.
 prefs_datastore	discord_presence	github:discord/DiscordPreferences.kt	PROFILE	private	A personal Discord link.
-prefs_datastore	sync_identity	main:sync/identity/DeviceIdentity.kt	DEVICE	-	Device id and name.
-prefs_datastore	linked_device	main:sync2/device/DeviceKeys.kt	DEVICE	-	Linked-devices keys, sealed by the Keystore; one roster member per install.
-prefs_datastore	linked_lan_met	main:sync2/lan/LanMet.kt	DEVICE	-	When this device last synced with each linked device on its network; never synced or backed up.
-prefs_datastore	sync_brain_crdt	main:sync/merge/BrainCrdtStore.kt	PROFILE	private	Bound to the profile's brain, which syncs under its own link.
-prefs_datastore	sync_music_brain_crdt	main:sync/merge/MusicBrainCrdtStore.kt	PROFILE	private	Bound to the profile's music brain, which syncs under its own link.
 prefs_datastore	animated_artwork	main:data/music/artwork/AnimatedArtworkCache.kt	DEVICE	-	Album to artwork-loop lookup; not personal.
 prefs_datastore	moved_songs	main:data/music/moved/MovedSongAliases.kt	DEVICE	-	Song id to the id YouTube Music moved it to; not personal.
 prefs_datastore	playback_errors	main:player/error/PlaybackErrorLog.kt	DEVICE	-	Latest music playback failures for diagnostics; song ids and error codes.
@@ -37,8 +32,6 @@ shared_prefs	flow_crash_prefs	main:utils/FlowCrashHandler.kt	DEVICE	-	Crash repo
 shared_prefs	music_home_cache_prefs	main:data/recommendation/MusicRecommendationAlgorithm.kt	CACHE	-	Freshness of the music home rows, which sit in each profile's database; suffixed per profile.
 shared_prefs	flow_file_tombstones	main:data/video/VideoDownloadManager.kt	DEVICE	-	Deleted download paths.
 room_database	flow_database	main:data/local/AppDatabase.kt	PROFILE	library	Default's database; also the device database for the download tables. Other profiles open their own file of the same class.
-room_database	linked_devices	main:sync2/data/LinkedDatabaseModule.kt	DEVICE	-	Linked-devices group, roster and read positions; the group belongs to the device. Never backed up.
-profile_file	linked_store	main:sync2/data/LinkedDatabaseModule.kt	DEVICE	-	The linked group as this device holds it: roster entries, wraps and sealed log objects, served to LAN peers, and batches kept for linked profiles that aren't active. Never backed up.
 room_table	videos	main:data/local/entity/VideoEntity.kt	PROFILE	library	Personal data, read through @ProfileDb.
 room_table	playlists	main:data/local/entity/PlaylistEntity.kt	PROFILE	library	Personal data, read through @ProfileDb.
 room_table	playlist_video_cross_ref	main:data/local/entity/PlaylistVideoCrossRef.kt	PROFILE	library	Personal data, read through @ProfileDb.
@@ -90,7 +83,6 @@ files_dir	local_subtitles.json	main:data/localmedia/LocalSubtitleStore.kt	DEVICE
 files_dir	fake_stream_wall, fake_stream_wall_all	main:player/datasource/FakeStreamWallDataSource.kt	DEVICE	-	Debug switch files.
 no_backup_dir	headphone_resume_off	main:service/HeadphoneResume.kt	DEVICE	-	Player control; written during a switch so no headset resumes.
 no_backup_dir	aislist/	main:data/contentfilter/aislist/AiListRepository.kt	DEVICE	-	AiSList channel list and its handle index; re-downloadable, the same for every profile, never backed up or synced.
-no_backup_dir	linked_sync_running	main:sync2/service/LinkedSync.kt	DEVICE	-	An empty file that stands while a linked sync runs, so the next start skips its sync after one that never finished.
 profile_file	ai_hidden_tally.json	main:data/contentfilter/aislist/AiHideTally.kt	PROFILE	private	The channels and artists the AI filter hid for this profile, for the settings count; never backed up or synced.
 cache_dir	innertube_http_cache/	main:FlowApplication.kt	CACHE	-	Left by the InnerTube HTTP cache older builds kept; deleted at every start.
 cache_dir	recap/, lyrics/	main:utils/SharedFiles.kt	CACHE	-	Share images from the active profile; deleted at switch.

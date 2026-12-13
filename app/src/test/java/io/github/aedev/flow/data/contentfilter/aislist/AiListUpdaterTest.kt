@@ -1,19 +1,25 @@
 package io.github.aedev.flow.data.contentfilter.aislist
 
 import com.google.common.truth.Truth.assertThat
-import io.github.aedev.flow.sync2.crypto.sign
-import io.github.aedev.flow.sync2.crypto.signingPublicKey
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import org.bouncycastle.math.ec.rfc8032.Ed25519
 import org.junit.Test
 import java.io.IOException
 import java.util.Base64
 
 /** The contract's update procedure (Flow-Tube/AIlist README) against a fake list host. */
+private fun signingPublicKey(seed: ByteArray): ByteArray = ByteArray(32).also { Ed25519.generatePublicKey(seed, 0, it, 0) }
+
+private fun sign(
+    seed: ByteArray,
+    message: ByteArray,
+): ByteArray = ByteArray(64).also { Ed25519.sign(seed, 0, message, 0, message.size, it, 0) }
+
 class AiListUpdaterTest {
     private val seed = ByteArray(32) { it.toByte() }
     private val source = AiListSource.from("https://lists.example.org/", Base64.getEncoder().encodeToString(signingPublicKey(seed)))

@@ -15,7 +15,6 @@ import io.github.aedev.flow.data.profile.ProfileRepository
 import io.github.aedev.flow.data.profile.ProfileSwitcher
 import io.github.aedev.flow.data.profile.SwitchRefusal
 import io.github.aedev.flow.data.profile.SwitchResult
-import io.github.aedev.flow.sync2.service.LinkedProfiles
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

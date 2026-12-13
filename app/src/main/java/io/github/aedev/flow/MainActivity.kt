@@ -42,7 +42,6 @@ import io.github.aedev.flow.player.LifecyclePlaybackPreferences
 import io.github.aedev.flow.player.MemoryPressurePolicy
 import io.github.aedev.flow.player.PictureInPictureHelper
 import io.github.aedev.flow.player.PipQueueNavigation
-import io.github.aedev.flow.sync2.service.LinkedSyncWorker
 import io.github.aedev.flow.ui.IncomingIntents
 import io.github.aedev.flow.ui.IncomingLinks
 import io.github.aedev.flow.ui.components.shared.HardwareKeyboardState
@@ -101,9 +100,6 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var videoPlayerManager: dagger.Lazy<EnhancedPlayerManager>
-
-    @Inject
-    lateinit var localPlayback: dagger.Lazy<io.github.aedev.flow.sync2.live.LocalPlayback>
 
     private val incomingIntents by lazy { IncomingIntents(this, links, playlistTransfer, appLock) }
 
@@ -178,13 +174,6 @@ class MainActivity : ComponentActivity() {
         // Player setup reads DataStore and opens the media cache index, so it runs off the main
         // thread and settles after the first frame instead of blocking onCreate.
         lifecycleScope.launch { GlobalPlayerState.initializeAsync(applicationContext) }
-        // A video another linked device handed over opens as a tapped link would, after any unlock.
-        lifecycleScope.launch {
-            localPlayback.get().openVideo.collectLatest {
-                appLock.awaitUnlocked()
-                links.openVideo(it)
-            }
-        }
         hideFromRecentsWhenAsked(appLock)
 
         // Snapshot lives in the process, not the activity: onUserLeaveHint/onStop read it
@@ -242,7 +231,6 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         DiscordPresenceRuntime.setAppForeground(true)
-        LinkedSyncWorker.syncOnOpen(this)
     }
 
     override fun onDestroy() {

@@ -23,8 +23,6 @@ import io.github.aedev.flow.player.RemotePlayer
 import io.github.aedev.flow.player.RepeatMode
 import io.github.aedev.flow.player.datasource.GoogleVideoRequestPolicy
 import io.github.aedev.flow.player.error.StreamDenialClassifier
-import io.github.aedev.flow.sync2.live.LiveMessage
-import io.github.aedev.flow.sync2.live.LocalPlayback
 import io.github.aedev.flow.utils.MusicPlayerUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -58,7 +56,6 @@ class DlnaMusicDriver
         @ApplicationContext private val context: Context,
         @ApplicationScope private val scope: CoroutineScope,
         private val downloads: DownloadDao,
-        private val localPlayback: LocalPlayback,
     ) : RemotePlayer {
         private val target = MutableStateFlow<DlnaDevice?>(null)
 
@@ -158,8 +155,6 @@ class DlnaMusicDriver
             if (!music) {
                 // A video plays here, where the video player is.
                 release()
-                val play = LiveMessage.Play("", queue[index], 0, false, null, queue, index, LiveMessage.PLAYING)
-                scope.launch { localPlayback.start(play) }
                 return
             }
             scope.launch {

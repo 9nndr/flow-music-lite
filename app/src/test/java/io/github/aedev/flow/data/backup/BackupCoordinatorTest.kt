@@ -11,7 +11,6 @@ import io.github.aedev.flow.data.profile.ProfileSlices
 import io.github.aedev.flow.data.profile.RunningProfile
 import io.github.aedev.flow.data.recommendation.music.FavouriteArtistsStore
 import io.github.aedev.flow.notification.NotificationHelper
-import io.github.aedev.flow.sync2.service.LinkedReset
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -36,7 +35,6 @@ class BackupCoordinatorTest {
     private val first: Uri = mockk()
     private val second: Uri = mockk()
     private val favourites: FavouriteArtistsStore = mockk(relaxed = true)
-    private val linkedReset: LinkedReset = mockk(relaxed = true)
     private val slices: ProfileSlices = mockk(relaxed = true)
 
     private fun coordinator() =
@@ -45,7 +43,6 @@ class BackupCoordinatorTest {
             repository,
             mockk(relaxed = true),
             mockk(relaxed = true),
-            linkedReset,
             slices,
             mockk(relaxed = true),
         )
@@ -115,7 +112,7 @@ class BackupCoordinatorTest {
                 restore.captured(picks)
                 Result.success(Unit)
             }
-            val realSlices = ProfileSlices(context, repository, mockk(relaxed = true), mockk(relaxed = true), favourites, linkedReset)
+            val realSlices = ProfileSlices(context, repository, mockk(relaxed = true), mockk(relaxed = true), favourites)
 
             realSlices.export(first)
             realSlices.import(second)
@@ -171,6 +168,5 @@ class BackupCoordinatorTest {
 
             coordinator.importMaster(second)
             withTimeout(2_000) { coordinator.operation.first { it is BackupOperation.Succeeded } }
-            coVerify(exactly = 1) { linkedReset.dataReplaced() }
         }
 }
