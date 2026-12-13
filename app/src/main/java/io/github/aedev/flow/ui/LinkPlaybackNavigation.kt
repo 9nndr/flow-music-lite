@@ -11,6 +11,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import androidx.navigation.navigate
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.innertube.pages.isMix
 import io.github.aedev.flow.player.GlobalPlayerState
@@ -145,3 +146,14 @@ internal fun linkedVideo(videoId: String) =
         description = "",
         channelThumbnailUrl = "",
     )
+
+/** Leaves a route that played at once: back where it came from, or the app's start screen. */
+internal fun NavHostController.popTransientRouteOrNavigateStart(defaultStartRoute: String) {
+    if (previousBackStackEntry != null) {
+        popBackStack()
+    } else {
+        navigate(defaultStartRoute) {
+            launchSingleTop = true
+        }
+    }
+}
