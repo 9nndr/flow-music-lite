@@ -9,11 +9,6 @@ internal object SettingsIndex {
         HomeIndex.all +
             TasteIndex.all +
             DestinationIndex.all +
-            ThemeIndex.all +
-            CustomThemeIndex.all +
-            FontIndex.all +
-            NavigationBarIndex.all +
-            DateTimeIndex.all +
             LanguageRegionIndex.all +
             PlaybackIndex.all +
             EqualizerIndex.all +
