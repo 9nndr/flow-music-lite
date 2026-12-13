@@ -48,8 +48,6 @@ import io.github.aedev.flow.ui.components.shared.ProvideChannelOrganizer
 import io.github.aedev.flow.ui.components.shared.ProvideDateDisplaySettings
 import io.github.aedev.flow.ui.components.shared.card.ProvideVideoCardState
 import io.github.aedev.flow.ui.screens.crash.CrashReportScreen
-import io.github.aedev.flow.ui.screens.playon.LocalPlayOn
-import io.github.aedev.flow.ui.screens.playon.PlayOnViewModel
 import io.github.aedev.flow.ui.theme.FlowFontFamily
 import io.github.aedev.flow.ui.tv.FlowTvApp
 import io.github.aedev.flow.ui.tv.screens.TvProfileGate
@@ -162,7 +160,6 @@ internal fun FlowRoot(
 
                                 ProvideChannelGroupLabels {
                                     // One "Play on" for every player and both shells.
-                                    CompositionLocalProvider(LocalPlayOn provides hiltViewModel<PlayOnViewModel>()) {
                                         if (appUiRoot == AppUiRoot.TV) {
                                             SideEffect { splashController.contentReady = true }
                                             TvProfileGate(hasLink = deeplinkVideoId != null) { startSettings ->
@@ -193,7 +190,6 @@ internal fun FlowRoot(
                                                 )
                                             }
                                         }
-                                    }
                                 }
                                 ProfileSwitchingOverlay(
                                     currentTone = splashTone.name,

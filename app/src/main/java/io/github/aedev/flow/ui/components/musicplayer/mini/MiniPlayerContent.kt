@@ -63,7 +63,6 @@ import io.github.aedev.flow.ui.components.musicplayer.lyrics.SyncedLines
 import io.github.aedev.flow.ui.components.musicplayer.lyrics.SyncedLyricLine
 import io.github.aedev.flow.ui.components.shared.MediaPlayPauseButton
 import io.github.aedev.flow.ui.components.shared.titleMarquee
-import io.github.aedev.flow.ui.screens.playon.LocalPlayOn
 import kotlinx.coroutines.flow.conflate
 import kotlin.math.abs
 
@@ -91,12 +90,7 @@ internal fun MiniPlayerContent(
 ) {
     val playerState by EnhancedMusicPlayerManager.playerState.collectAsStateWithLifecycle()
     val haptics = LocalHapticFeedback.current
-    // While the user drives another device from here, the player follows it and its controls go there.
-    val elsewhere =
-        LocalPlayOn.current
-            ?.elsewhere
-            ?.collectAsStateWithLifecycle()
-            ?.value
+    val elsewhere: Any? = null
 
     val ringProgress =
         rememberRingProgress(

@@ -42,11 +42,11 @@ internal class SessionPlayer(
     /** Republishes the current player state to the session, for the notification and system controls. */
     fun refreshState() = invalidateState()
 
-    /** The driven device, when the request comes from outside the app while following it. */
-    private fun driven(): RemotePlayer? =
-        PlaybackTarget.current?.takeIf {
-            PlaybackTarget.followed.value != null && requester()?.connectionHints?.getBoolean(APP_CONTROLLER_HINT) == false
-        }
+    /**
+     * This phone is always the device that plays: the play-on-another-device path went with the sync
+     * engine, so a request from the card, the lock screen or a headset never drives anything else.
+     */
+    private fun driven(): RemotePlayer? = null
 
     /** Reports [line] as the title: HyperOS's shade and lock screen read only the title and artist keys. */
     fun setLyricLine(line: String?) {

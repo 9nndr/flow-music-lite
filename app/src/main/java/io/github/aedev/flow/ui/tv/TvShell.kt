@@ -54,7 +54,6 @@ import io.github.aedev.flow.ui.components.settings.SettingsTarget
 import io.github.aedev.flow.ui.components.shared.MediaMiniBarDefaults
 import io.github.aedev.flow.ui.screens.home.HomeViewModel
 import io.github.aedev.flow.ui.screens.music.MusicPlayerViewModel
-import io.github.aedev.flow.ui.screens.playon.LocalPlayOn
 import io.github.aedev.flow.ui.tv.components.TvNavRail
 import io.github.aedev.flow.ui.tv.components.TvRailProfile
 import io.github.aedev.flow.ui.tv.components.railFocusDirection
@@ -99,8 +98,7 @@ fun TvShell(
     }
     val currentRoot = currentRoute?.takeIf { it in rootRoutes } ?: lastRoot
     val miniPlayerShown = rememberUpdatedState(activeMusicTrack != null)
-    val playOn = LocalPlayOn.current
-    val elsewhere = playOn?.elsewhere?.collectAsStateWithLifecycle()?.value
+    val elsewhere: Any? = null
     // Phone pages pad their ends by these insets, so they scroll clear of the floating mini player here too.
     val bottomInsets =
         remember(dimens) {
@@ -285,7 +283,6 @@ fun TvShell(
             onOpenNowPlaying = onExpandMusic,
             playingOnDevice = elsewhere?.name,
             playingOnTitle = elsewhere?.now?.title.orEmpty(),
-            onOpenPlayOn = { playOn?.open?.value = true },
             profile = { expanded -> TvRailProfile(expanded, onOpenSettings = { navController.navigate(TvRoutes.settingsPage(it)) }) },
             modifier =
                 Modifier

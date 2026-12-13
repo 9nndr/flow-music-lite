@@ -39,7 +39,6 @@ import io.github.aedev.flow.ui.mediaNavigationLocals
 import io.github.aedev.flow.ui.screens.home.HomeViewModel
 import io.github.aedev.flow.ui.screens.music.MusicPlayerViewModel
 import io.github.aedev.flow.ui.screens.player.VideoPlayerViewModel
-import io.github.aedev.flow.ui.screens.playon.PlayOnHost
 import io.github.aedev.flow.ui.tv.components.TvSheetPresenter
 import io.github.aedev.flow.ui.tv.music.TvMusicNowPlaying
 import io.github.aedev.flow.ui.tv.navigation.TvMediaNavigator
@@ -151,7 +150,6 @@ fun FlowTvApp(
     }
 
     // Handoffs from other devices: the consent question, who took over, and the devices list.
-    PlayOnHost(onManageDevices = {})
 
     val musicMenus = rememberMusicMenus()
 

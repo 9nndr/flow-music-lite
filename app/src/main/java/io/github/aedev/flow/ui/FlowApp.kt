@@ -71,8 +71,6 @@ import io.github.aedev.flow.ui.screens.equalizer.EqualizerViewModel
 import io.github.aedev.flow.ui.screens.home.HomeViewModel
 import io.github.aedev.flow.ui.screens.notifications.NotificationViewModel
 import io.github.aedev.flow.ui.screens.player.VideoPlayerViewModel
-import io.github.aedev.flow.ui.screens.playon.LocalPlayOn
-import io.github.aedev.flow.ui.screens.playon.PlayOnHost
 import io.github.aedev.flow.ui.screens.playon.remoteSlot
 import io.github.aedev.flow.ui.screens.settings.wellbeing.TIMES_UP_ROUTE
 import io.github.aedev.flow.ui.screens.settings.wellbeing.TimesUpLaunchEffect
@@ -309,8 +307,6 @@ fun FlowApp(
                     }
                 }
             }
-        val playOn = LocalPlayOn.current
-        LaunchedEffect(playOn, onMusicStarted) { playOn?.musicStarted?.collect { onMusicStarted() } }
         FlowMusicSheetEffects(
             musicPlayerSheetState = musicPlayerSheetState,
             currentMusicTrack = currentMusicTrack,
@@ -494,7 +490,6 @@ fun FlowApp(
                                 ) {
                                     if (needsOnboarding == false) SubscriptionBellAlerts(snackbarHostState)
                                     SwitchRefusals(profileSwitchViewModel)
-                                    PlayOnHost(onManageDevices = {})
                                     // Artwork flights between screens are the heaviest thing the UI
                                     // draws on every navigation; they stay off so a page change is
                                     // just the page change.

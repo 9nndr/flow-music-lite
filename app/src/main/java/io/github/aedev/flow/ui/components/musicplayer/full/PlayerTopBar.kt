@@ -24,7 +24,6 @@ import io.github.aedev.flow.R
 import io.github.aedev.flow.ui.components.shared.FlowConnectedToggleGroup
 import io.github.aedev.flow.ui.components.shared.FlowToggleOption
 import io.github.aedev.flow.ui.screens.music.MusicCastViewModel
-import io.github.aedev.flow.ui.screens.playon.LocalPlayOn
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,12 +34,7 @@ fun PlayerTopBar(
     modeSwitch: (@Composable () -> Unit)? = null,
     cast: MusicCastViewModel = hiltViewModel(),
 ) {
-    val elsewhere =
-        LocalPlayOn.current
-            ?.elsewhere
-            ?.collectAsStateWithLifecycle()
-            ?.value
-            ?.name
+    val elsewhere: String? = null
     val castTo =
         cast.device
             .collectAsStateWithLifecycle()
