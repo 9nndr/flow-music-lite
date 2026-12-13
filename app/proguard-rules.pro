@@ -4,9 +4,12 @@
 
 # https://developer.android.com/build/shrink-code
 
-## Open-source readable stack traces (no de-obfuscation pipeline required)
--dontobfuscate
+## Obfuscated on purpose: names and package paths are shortened to cut dex size. The build writes a
+## mapping file (app/build/outputs/mapping/fossRelease/mapping.txt); it is uploaded by CI and kept in
+## the repo under mapping/, so a stack trace from a release can still be read back to real names.
 -keepattributes SourceFile,LineNumberTable
+-repackageclasses ''
+-allowaccessmodification
 
 ## Strip debug and verbose logging from release binaries
 -assumenosideeffects class android.util.Log {
