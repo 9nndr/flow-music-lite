@@ -73,7 +73,7 @@ fun SettingsHost(
     val twoPane =
         navigator.scaffoldValue[ListDetailPaneScaffoldRole.List] == PaneAdaptedValue.Expanded &&
             navigator.scaffoldValue[ListDetailPaneScaffoldRole.Detail] == PaneAdaptedValue.Expanded
-    val current = stack.lastOrNull()?.let(SettingsTarget::decode) ?: SettingsTarget(SettingsDestination.APPEARANCE)
+    val current = stack.lastOrNull()?.let(SettingsTarget::decode) ?: SettingsTarget(SettingsDestination.HOME)
 
     fun updateStack(next: List<String>) {
         val kept = next.mapNotNull { SettingsTarget.decode(it)?.destination }

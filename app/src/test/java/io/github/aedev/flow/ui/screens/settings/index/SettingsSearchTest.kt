@@ -14,7 +14,6 @@ class SettingsSearchTest {
         keywords: List<String> = emptyList(),
         breadcrumb: String = "Appearance",
     ) = SearchableSetting(
-        entry = SettingEntry(key = key, title = 0, destination = SettingsDestination.APPEARANCE),
         title = title,
         summary = summary,
         keywords = keywords,

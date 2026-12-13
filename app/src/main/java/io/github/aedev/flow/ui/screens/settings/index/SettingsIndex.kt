@@ -9,34 +9,26 @@ internal object SettingsIndex {
         HomeIndex.all +
             TasteIndex.all +
             DestinationIndex.all +
-            AppearanceIndex.all +
             ThemeIndex.all +
             CustomThemeIndex.all +
             FontIndex.all +
             NavigationBarIndex.all +
             DateTimeIndex.all +
-            PlayerAppearanceIndex.all +
             LanguageRegionIndex.all +
             PlaybackIndex.all +
             EqualizerIndex.all +
             BufferIndex.all +
             QualityIndex.all +
-            ContentIndex.all +
-            MusicHomeIndex.all +
-            LibrarySectionsIndex.all +
             TopicsIndex.all +
             IntegrationsIndex.all +
             ScrobblingIndex.all +
             ProfilesIndex.all +
-            BackupIndex.all +
             DownloadsIndex.all +
             LocalMediaIndex.all +
             ChannelAutoDownloadIndex.all +
             NotificationsIndex.all +
-            NetworkIndex.all +
             HistoryIndex.all +
             WellbeingIndex.all +
-            SecurityIndex.all +
             DiagnosticsIndex.all +
             AboutIndex.all
     }

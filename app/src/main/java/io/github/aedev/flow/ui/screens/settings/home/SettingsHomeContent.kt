@@ -62,24 +62,19 @@ internal fun SettingsListScope.homeContent(
     // TV Home has no logo to long-press.
     val deepFlowHint = R.string.deep_flow_long_press_hint.takeUnless { onTv }
     group(key = "home.look", header = R.string.settings_group_look) {
-        page(SettingsDestination.APPEARANCE)
     }
     group(key = "home.watching", header = R.string.settings_group_watching) {
         page(SettingsDestination.PLAYBACK)
         page(SettingsDestination.QUALITY)
-        page(SettingsDestination.CONTENT)
         page(SettingsDestination.INTEGRATIONS)
     }
     group(key = "home.data", header = R.string.settings_group_data) {
-        page(SettingsDestination.BACKUP)
         page(SettingsDestination.SYNC)
         page(SettingsDestination.DOWNLOADS)
     }
     group(key = "home.system", header = R.string.settings_group_system) {
         page(SettingsDestination.MISC)
         page(SettingsDestination.NOTIFICATIONS)
-        page(SettingsDestination.NETWORK)
-        page(SettingsDestination.SECURITY)
     }
     group(key = "home.about", header = R.string.settings_header_about) {
         if (BuildConfig.UPDATER_ENABLED) {

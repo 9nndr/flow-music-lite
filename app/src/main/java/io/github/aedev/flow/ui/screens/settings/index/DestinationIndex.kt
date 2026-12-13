@@ -15,11 +15,9 @@ internal object DestinationIndex {
      */
     private val notOnTv =
         setOf(
-            SettingsDestination.NAVIGATION_BAR,
             SettingsDestination.LOCAL_MEDIA,
             SettingsDestination.CHANNEL_AUTO_DOWNLOAD,
             SettingsDestination.NOTIFICATIONS,
-            SettingsDestination.SECURITY,
         )
 
     fun entry(destination: SettingsDestination): SettingEntry =
@@ -54,7 +52,7 @@ internal object DestinationIndex {
     val all: List<SettingEntry> =
         SettingsDestination.entries
             .filter {
-                it != SettingsDestination.HOME && it != SettingsDestination.CUSTOM_THEME_EDIT &&
+                it != SettingsDestination.HOME &&
                     it != SettingsDestination.PROFILE_EDIT
             }.map(::entry)
 
@@ -65,26 +63,14 @@ internal object DestinationIndex {
             SettingsDestination.HIDDEN_CONTENT -> R.string.taste_hidden_summary
             SettingsDestination.FAVOURITE_ARTISTS -> R.string.favourite_artists_summary
             SettingsDestination.DISCOVER_CHANNELS -> R.string.discover_channels_summary
-            SettingsDestination.APPEARANCE -> R.string.settings_appearance_summary
-            SettingsDestination.THEME -> R.string.settings_theme_summary
-            SettingsDestination.FONT -> R.string.settings_font_summary
-            SettingsDestination.CUSTOM_THEME -> R.string.settings_custom_theme_summary
-            SettingsDestination.CUSTOM_THEME_EDIT -> null
-            SettingsDestination.NAVIGATION_BAR -> R.string.settings_navigation_bar_summary
-            SettingsDestination.DATE_TIME -> R.string.settings_item_datetime_subtitle
-            SettingsDestination.PLAYER_APPEARANCE -> R.string.settings_player_appearance_summary
             SettingsDestination.LANGUAGE_REGION -> R.string.settings_language_region_summary
             SettingsDestination.PLAYBACK -> R.string.settings_playback_summary
             SettingsDestination.BUFFER -> R.string.settings_item_buffer_subtitle
             SettingsDestination.EQUALIZER -> R.string.eq_settings_summary
             SettingsDestination.QUALITY -> R.string.settings_quality_summary
-            SettingsDestination.CONTENT -> R.string.settings_content_summary
-            SettingsDestination.MUSIC_HOME -> R.string.settings_music_home_summary
-            SettingsDestination.LIBRARY -> R.string.settings_library_summary
             SettingsDestination.TOPICS -> R.string.settings_topics_summary
             SettingsDestination.INTEGRATIONS -> R.string.settings_integrations_summary
             SettingsDestination.SCROBBLING -> R.string.scrobbling_summary
-            SettingsDestination.BACKUP -> R.string.settings_backup_summary
             SettingsDestination.SYNC -> R.string.sync_devices_summary
             SettingsDestination.PROFILES -> R.string.profiles_summary
             SettingsDestination.PROFILE_EDIT -> null
@@ -93,10 +79,8 @@ internal object DestinationIndex {
             SettingsDestination.LOCAL_MEDIA -> R.string.settings_local_media_summary
             SettingsDestination.CHANNEL_AUTO_DOWNLOAD -> R.string.channel_auto_download_summary
             SettingsDestination.NOTIFICATIONS -> R.string.settings_item_notifications_subtitle
-            SettingsDestination.NETWORK -> R.string.settings_network_summary
             SettingsDestination.MISC -> R.string.settings_misc_summary
             SettingsDestination.WELLBEING -> R.string.settings_wellbeing_summary
-            SettingsDestination.SECURITY -> R.string.settings_security_summary
             SettingsDestination.ABOUT -> R.string.settings_about_summary
             SettingsDestination.DIAGNOSTICS -> R.string.settings_item_diagnostics_subtitle
             SettingsDestination.REMOTE_GUIDE -> R.string.tv_remote_guide_subtitle

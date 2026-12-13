@@ -35,22 +35,17 @@ internal fun destinationIcon(destination: SettingsDestination): ImageVector =
     when (destination.root) {
         SettingsDestination.HOME -> Icons.Outlined.Settings
         SettingsDestination.TASTE -> Icons.Outlined.Psychology
-        SettingsDestination.APPEARANCE -> Icons.Outlined.Palette
         SettingsDestination.LANGUAGE_REGION -> Icons.Outlined.Language
         SettingsDestination.PLAYBACK -> Icons.Outlined.PlayCircle
         SettingsDestination.QUALITY -> Icons.Outlined.HighQuality
-        SettingsDestination.CONTENT -> Icons.Outlined.ViewAgenda
         SettingsDestination.TOPICS -> Icons.Outlined.FilterAlt
         SettingsDestination.INTEGRATIONS -> Icons.Outlined.Extension
-        SettingsDestination.BACKUP -> Icons.Outlined.CloudSync
         SettingsDestination.SYNC -> Icons.Outlined.Devices
         SettingsDestination.HISTORY -> Icons.Outlined.History
         SettingsDestination.DOWNLOADS -> Icons.Outlined.Download
         SettingsDestination.NOTIFICATIONS -> Icons.Outlined.NotificationsNone
-        SettingsDestination.NETWORK -> Icons.Outlined.Public
         SettingsDestination.MISC -> Icons.Outlined.Settings
         SettingsDestination.WELLBEING -> Icons.Outlined.SelfImprovement
-        SettingsDestination.SECURITY -> Icons.Outlined.Lock
         SettingsDestination.ABOUT -> Icons.Outlined.Info
         SettingsDestination.DIAGNOSTICS -> Icons.Outlined.BugReport
         else -> Icons.Outlined.Settings

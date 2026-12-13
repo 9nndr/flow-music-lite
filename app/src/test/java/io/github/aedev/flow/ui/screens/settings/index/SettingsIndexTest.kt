@@ -21,7 +21,6 @@ class SettingsIndexTest {
     @Test
     fun `every page but the editors, which need something to open, has an entry`() {
         val pages = all.mapNotNull(DestinationIndex::destinationOf).toSet()
-        val editors = setOf(SettingsDestination.CUSTOM_THEME_EDIT, SettingsDestination.PROFILE_EDIT)
         assertEquals(SettingsDestination.entries.toSet() - SettingsDestination.HOME - editors, pages)
     }
 
@@ -46,17 +45,13 @@ class SettingsIndexTest {
     fun `targets survive encoding`() {
         val target = SettingsTarget(SettingsDestination.QUALITY, tab = "shorts", highlight = "quality.shorts.wifi")
         assertEquals(target, SettingsTarget.decode(target.encode()))
-        assertEquals(SettingsTarget(SettingsDestination.THEME), SettingsTarget.decode("theme"))
         assertNull(SettingsTarget.decode("nope"))
         assertNull(SettingsTarget.decode(null))
     }
 
     @Test
     fun `sub-pages resolve their root`() {
-        assertEquals(SettingsDestination.APPEARANCE, SettingsDestination.CUSTOM_THEME.root)
         assertEquals(
-            listOf(SettingsDestination.APPEARANCE, SettingsDestination.THEME, SettingsDestination.CUSTOM_THEME),
-            SettingsDestination.CUSTOM_THEME.path,
         )
     }
 

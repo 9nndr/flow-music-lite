@@ -10,7 +10,6 @@ class NewSettingsPolicyTest {
     private val today = 20_400L
     private val buffer =
         SettingEntry(key = "buffer.cache_size", title = R.string.buffer_settings_title, destination = SettingsDestination.BUFFER)
-    private val theme = SettingEntry(key = "theme.follow", title = R.string.settings_item_theme, destination = SettingsDestination.THEME)
 
     @Test
     fun `the first run marks every existing key as always known, so nothing is new`() {
