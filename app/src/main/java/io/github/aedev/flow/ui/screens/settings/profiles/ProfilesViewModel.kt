@@ -48,15 +48,11 @@ internal class ProfilesViewModel
         @ApplicationContext context: Context,
         private val profiles: ProfileRepository,
         private val switcher: ProfileSwitcher,
-        linked: LinkedProfiles,
     ) : ViewModel() {
         val state: StateFlow<ProfileRegistryState?> = profiles.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-        /** The profiles that sync with the other linked devices. */
-        val synced: StateFlow<Set<String>> =
-            linked.choices
-                .map { choices -> choices.local.filter { it.link != null }.mapTo(HashSet()) { it.id } }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+        /** Profiles that sync with other devices. Device sync is gone, so none of them do. */
+        val synced: StateFlow<Set<String>> = MutableStateFlow(emptySet())
         val runningId: String = ActiveProfile.get(context).id
 
         private val _message = MutableStateFlow<ProfilesMessage?>(null)
