@@ -31,7 +31,6 @@ internal fun collectionMenu(
     onDelete: () -> Unit,
     onExport: () -> Unit,
     onSaveAsPlaylist: () -> Unit,
-    onMoveToVideos: () -> Unit,
 ): List<CollectionMenuItem> =
     buildList {
         if (state.kind == MusicCollectionKind.DAILY_MIX) {
@@ -41,9 +40,6 @@ internal fun collectionMenu(
             add(
                 CollectionMenuItem(stringResource(R.string.export_playlist_action), Icons.Rounded.SaveAs, onClick = onExport),
             )
-        }
-        if (state.isOwn || state.kind == MusicCollectionKind.SAVED) {
-            add(CollectionMenuItem(stringResource(R.string.playlist_move_to_videos), Icons.Rounded.VideoLibrary, onClick = onMoveToVideos))
         }
         if (state.isOwn) {
             add(CollectionMenuItem(stringResource(R.string.ui_add_songs), Icons.Rounded.Add, onClick = onAddSongs))

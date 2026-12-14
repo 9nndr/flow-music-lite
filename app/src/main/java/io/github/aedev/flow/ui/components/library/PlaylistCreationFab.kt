@@ -73,14 +73,6 @@ internal fun PlaylistCreationFabMenu(
         FloatingActionButtonMenuItem(
             onClick = {
                 expanded = false
-                onCreateVideo()
-            },
-            icon = { Icon(Icons.Default.VideoLibrary, contentDescription = null) },
-            text = { Text(stringResource(R.string.video)) },
-        )
-        FloatingActionButtonMenuItem(
-            onClick = {
-                expanded = false
                 onCreateMusic()
             },
             icon = { Icon(Icons.Default.MusicNote, contentDescription = null) },

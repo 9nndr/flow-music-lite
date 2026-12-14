@@ -199,14 +199,6 @@ class MusicCollectionViewModel
             }
         }
 
-        /** Moves this stored playlist to the video library; the page stays open on it. */
-        fun moveToVideos() {
-            viewModelScope.launch {
-                playlists.moveToLibrary(collectionId, isMusic = false)
-                _messages.send(CollectionMessage(stringRes = R.string.playlist_moved_to_videos))
-            }
-        }
-
         /** Takes songs out of your playlist, or unlikes them from Liked music, with an Undo. */
         fun removeTracks(videoIds: Set<String>) {
             if (videoIds.isEmpty()) return

@@ -345,18 +345,6 @@ private fun PlaylistOverflowMenu(
                     },
                 )
             }
-            state.isInMusicLibrary?.let { inMusic ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(if (inMusic) R.string.playlist_move_to_videos else R.string.playlist_move_to_music)) },
-                    leadingIcon = {
-                        Icon(if (inMusic) Icons.Outlined.VideoLibrary else Icons.Outlined.LibraryMusic, contentDescription = null)
-                    },
-                    onClick = {
-                        open = false
-                        actions.onMoveLibrary()
-                    },
-                )
-            }
             if (!state.canEdit) return@DropdownMenu
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.edit_playlist_action)) },
