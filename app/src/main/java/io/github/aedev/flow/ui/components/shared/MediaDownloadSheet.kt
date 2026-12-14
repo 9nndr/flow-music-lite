@@ -78,9 +78,10 @@ fun MediaDownloadSheet(
     val defaultCodec by prefs.defaultDownloadCodec.collectAsState(initial = VideoCodec.AUTO)
     val lastSubtitleLanguage by prefs.lastDownloadSubtitleLanguage.collectAsState(initial = null)
 
+    // Downloads are audio only, so no video quality is offered.
     val qualities =
         remember(innerTubeVideoFormats) {
-            DownloadSheetChoices.qualities(DownloadStreamPolicy.buildDownloadVideoFormats(innerTubeVideoFormats))
+            DownloadSheetChoices.qualities(DownloadStreamPolicy.buildDownloadVideoFormats(emptyList()))
         }
     val audioStreams = remember(innerTubeAudioFormats) { DownloadStreamPolicy.buildDownloadAudioFormats(innerTubeAudioFormats) }
     val audioTracks = remember(audioStreams) { DownloadStreamPolicy.audioTrackChoices(audioStreams) }

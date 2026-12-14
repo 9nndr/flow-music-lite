@@ -110,7 +110,7 @@ fun MediaDownloadSheetCompact(
             videoStreams.map(DownloadStreamPolicy::videoHeight).distinct().sortedDescending()
         }
 
-    val hasVideo = videoStreams.isNotEmpty()
+    val hasVideo = false
     val hasAudio = audioStreams.isNotEmpty()
 
     var title by remember(video.id) { mutableStateOf(video.title) }
@@ -203,7 +203,7 @@ fun MediaDownloadSheetCompact(
 
     val haptics = LocalHapticFeedback.current
     DownloadSheetFrame(
-        title = stringResource(R.string.download_video),
+        title = stringResource(R.string.download),
         slot = slot,
         onDismiss = onDismiss,
         footer = { sheet ->
