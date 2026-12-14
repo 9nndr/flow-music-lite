@@ -95,74 +95,14 @@ internal fun QualitySettingsScreen(
             )
         },
     ) {
-        when (selectedTab) {
-            SettingsTabs.QUALITY_SHORTS -> {
-                group(key = "quality.shorts.resolution", header = R.string.settings_section_resolution) {
-                    nav(QualityIndex.shortsWifi, value = shortsWifiLabel, showChevron = false, onClick = {
-                        picker =
-                            QualityPicker.SHORTS_WIFI
-                    })
-                    nav(QualityIndex.shortsMobile, value = shortsMobileLabel, showChevron = false, onClick = {
-                        picker =
-                            QualityPicker.SHORTS_MOBILE
-                    })
-                }
-                notice("quality.shorts.notice", text = { stringResource(R.string.shorts_quality_warning) }, icon = Icons.Outlined.DataUsage)
-            }
-
-            SettingsTabs.QUALITY_MUSIC -> {
-                group(key = QualityIndex.music.key, header = R.string.music_quality_header) {
-                    MusicQualities.forEach { quality ->
-                        option(
-                            key = "quality.music.${quality.name}",
-                            label = musicLabels.getValue(quality),
-                            supportingText = musicAutoSummary.takeIf { quality == MusicAudioQuality.AUTO },
-                            selected = music == quality,
-                            onClick = { viewModel.setMusic(quality) },
-                        )
-                    }
-                }
-            }
-
-            else -> {
-                group(key = "quality.video.resolution", header = R.string.settings_section_resolution) {
-                    nav(
-                        QualityIndex.videoWifi,
-                        value = videoWifiLabel,
-                        showChevron = false,
-                        onClick = { picker = QualityPicker.VIDEO_WIFI },
-                    )
-                    nav(QualityIndex.videoMobile, value = videoMobileLabel, showChevron = false, onClick = {
-                        picker =
-                            QualityPicker.VIDEO_MOBILE
-                    })
-                    switch(QualityIndex.meteredWifi, viewModel.meteredWifiAsMobile, viewModel::setMeteredWifiAsMobile)
-                    switch(QualityIndex.rememberVideo, viewModel.rememberVideo, viewModel::setRememberVideo)
-                    switch(QualityIndex.lowerWhenSmall, viewModel.lowerWhenSmall, viewModel::setLowerWhenSmall)
-                    switch(QualityIndex.limitFrameRate, viewModel.limitFrameRate, viewModel::setLimitFrameRate)
-                }
-                group(key = "quality.video.codec", header = R.string.settings_section_codec) {
-                    nav(QualityIndex.codec, value = codecLabel, showChevron = false, onClick = { picker = QualityPicker.CODEC })
-                    if (codec != VideoCodec.AUTO) {
-                        nav(QualityIndex.fallbackCodec, value = fallbackLabel, showChevron = false, onClick = {
-                            picker =
-                                QualityPicker.FALLBACK_CODEC
-                        })
-                    }
-                }
-                notice("quality.video.notice", text = { stringResource(R.string.video_quality_warning) }, icon = Icons.Outlined.DataUsage)
-                group(key = "quality.thumbnails", header = R.string.settings_section_thumbnails) {
-                    nav(QualityIndex.thumbnailsWifi, value = thumbnailsWifiLabel, showChevron = false, onClick = {
-                        picker = QualityPicker.THUMBNAILS_WIFI
-                    })
-                    nav(QualityIndex.thumbnailsMobile, value = thumbnailsMobileLabel, showChevron = false, onClick = {
-                        picker = QualityPicker.THUMBNAILS_MOBILE
-                    })
-                }
-                notice(
-                    "quality.thumbnails.notice",
-                    text = { stringResource(R.string.thumbnail_quality_notice) },
-                    icon = Icons.Outlined.DataUsage,
+        group(key = QualityIndex.music.key, header = R.string.music_quality_header) {
+            MusicQualities.forEach { quality ->
+                option(
+                    key = "quality.music.${quality.name}",
+                    label = musicLabels.getValue(quality),
+                    supportingText = musicAutoSummary.takeIf { quality == MusicAudioQuality.AUTO },
+                    selected = music == quality,
+                    onClick = { viewModel.setMusic(quality) },
                 )
             }
         }
