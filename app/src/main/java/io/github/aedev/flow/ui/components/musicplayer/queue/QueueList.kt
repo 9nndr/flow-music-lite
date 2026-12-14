@@ -74,10 +74,6 @@ internal class QueueActions(
     val onPlayNextFromQueue: (Int) -> Unit,
     val onSendQueueTrackToEnd: (Int) -> Unit,
     val onRemoveFromQueue: (Int) -> Unit,
-    val onRadioTrackClick: (MusicTrack) -> Unit,
-    val onPlayNextRadio: (MusicTrack) -> Unit,
-    val onAddRadioToQueue: (MusicTrack) -> Unit,
-    val onToggleEndlessRadio: (Boolean) -> Unit,
     val onShuffleQueue: () -> Unit,
     val onCycleRepeat: () -> Unit,
     val onRemoveTracks: (List<Int>) -> Unit,
@@ -87,18 +83,15 @@ internal class QueueActions(
 
 /**
  * The queue itself: hold and drag a row to reorder, swipe a row either way for what [swipes] sets
- * for that side, then the endless-radio toggle and its suggestions. While [selection] is active a
+ * for that side. While [selection] is active a
  * tap picks a row instead, and the picked songs can be moved, saved, downloaded or removed together.
  * [selectEntry] adds a Select row for a host with no header of its own.
  */
 @Composable
 internal fun QueueList(
     queue: List<MusicTrack>,
-    radioTracks: List<MusicTrack>,
     currentIndex: Int,
     isPlaying: Boolean,
-    isRadioLoading: Boolean,
-    endlessRadioEnabled: Boolean,
     downloadedTrackIds: Set<String>,
     swipes: QueueSwipes,
     actions: QueueActions,
@@ -174,11 +167,11 @@ internal fun QueueList(
         val index = target.index
         when (action) {
             QueueRowMenuAction.PLAY_NEXT -> {
-                if (target.isRadioItem) actions.onPlayNextRadio(target.track) else actions.onPlayNextFromQueue(index)
+                actions.onPlayNextFromQueue(index)
             }
 
             QueueRowMenuAction.ADD_TO_QUEUE -> {
-                actions.onAddRadioToQueue(target.track)
+                actions.onSendQueueTrackToEnd(index)
             }
 
             QueueRowMenuAction.MOVE_UP -> {
@@ -249,7 +242,6 @@ internal fun QueueList(
                             track = track,
                             isCurrent = isCurrent,
                             isPlaying = isPlaying,
-                            isRadioItem = false,
                             isDragging = isDragging,
                             swipeEnabled = !isCurrent && !isDragging && !selecting,
                             isDownloaded = downloadedTrackIds.contains(track.videoId),
@@ -292,71 +284,6 @@ internal fun QueueList(
                 }
 
                 if (!selecting) {
-                    item(key = "endless_radio_toggle") {
-                        Row(
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .animateItem()
-                                    .padding(top = 10.dp, bottom = 4.dp)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .clickable { actions.onToggleEndlessRadio(!endlessRadioEnabled) }
-                                    .padding(horizontal = 14.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Sensors,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(22.dp),
-                            )
-                            Text(
-                                text = stringResource(R.string.music_endless_radio_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.weight(1f),
-                            )
-                            FlowSwitch(
-                                checked = endlessRadioEnabled,
-                                onCheckedChange = actions.onToggleEndlessRadio,
-                            )
-                        }
-                    }
-
-                    if (endlessRadioEnabled) {
-                        itemsIndexed(radioTracks, key = { _, track -> "radio:${track.videoId}" }) { _, track ->
-                            Box(modifier = Modifier.animateItem()) {
-                                QueueTrackRow(
-                                    track = track,
-                                    isCurrent = false,
-                                    isPlaying = isPlaying,
-                                    isRadioItem = true,
-                                    isDragging = false,
-                                    swipeEnabled = true,
-                                    isDownloaded = downloadedTrackIds.contains(track.videoId),
-                                    leftSwipe = QueueRowSwipe.PLAY_NEXT,
-                                    rightSwipe = QueueRowSwipe.ADD_TO_QUEUE,
-                                    rowKey = "radio:${track.videoId}",
-                                    onClick = { actions.onRadioTrackClick(track) },
-                                    onSwipe = { swipe ->
-                                        if (swipe == QueueRowSwipe.PLAY_NEXT) {
-                                            actions.onPlayNextRadio(track)
-                                        } else {
-                                            actions.onAddRadioToQueue(track)
-                                        }
-                                    },
-                                    onMenu = { menuTarget = QueueMenuTarget(track, index = -1, isRadioItem = true) },
-                                )
-                            }
-                        }
-                        if (isRadioLoading && radioTracks.isEmpty()) {
-                            item(key = "radio_loading") {
-                                RadioLoadingRow()
-                            }
-                        }
-                    }
                 }
 
                 item(key = "bottom_spacer") {
@@ -405,7 +332,7 @@ internal fun QueueList(
     menuTarget?.let { target ->
         QueueRowMenuSheet(
             track = target.track,
-            actions = queueRowMenuActions(target.isRadioItem, target.index, localQueue.lastIndex),
+            actions = queueRowMenuActions(target.index, localQueue.lastIndex),
             onAction = { action -> onMenuAction(target, action) },
             onDismiss = { menuTarget = null },
         )
@@ -419,5 +346,4 @@ private val SelectionToolbarRoom = 96.dp
 private class QueueMenuTarget(
     val track: MusicTrack,
     val index: Int,
-    val isRadioItem: Boolean,
 )

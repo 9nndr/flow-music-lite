@@ -483,7 +483,6 @@
     <string name="section_top_albums">أفضل الألبومات</string>
     <string name="similar_to">مماثلة لـ</string>
     <string name="subtitle_community_playlists">قوائم تشغيل المجتمع</string>
-    <string name="radio">Radio</string>
     <string name="audio_settings_title">إعدادات الصوت</string>
     <string name="label_tempo_pitch">الإيقاع و درجة الصوت</string>
     <string name="action_reset">إعادة الضبط</string>
@@ -1673,7 +1672,6 @@
     <string name="feedback_not_interested_applied">سترى محتوي أقل من %1$s</string>
     <string name="feedback_artist_blocked">لن يتم اقتراح محتوي %1$s بعد الآن</string>
     <string name="music_endless_radio_title">راديو لانهائي</string>
-    <string name="music_endless_radio_desc">إضافة اغاني مشابهة عند انتهاء قائمة الانتظار</string>
     <string name="export_music_brain_title">تصدير بيانات محرك الموسيقى</string>
     <string name="export_music_brain_desc">احفظ ملف تعريف ذوقك الموسيقي كملف JSON</string>
     <string name="import_music_brain_title">استيراد بيانات محرك الموسيقى</string>
@@ -1877,7 +1875,6 @@
     <string name="category_sports">الرياضة</string>
     <string name="category_learning">التعلّم</string>
     <string name="category_fashion">الموضة</string>
-    <string name="start_radio">بدء الراديو</string>
     <plurals name="playlists_count_template">
         <item quantity="zero">لا توجد قوائم تشغيل</item>
         <item quantity="one">قائمة تشغيل واحدة</item>

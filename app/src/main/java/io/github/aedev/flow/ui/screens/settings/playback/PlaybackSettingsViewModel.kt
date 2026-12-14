@@ -153,7 +153,6 @@ class PlaybackSettingsViewModel
         val shortsPip = preferences.shortsPipEnabled.asState(false)
         val shortsContinueIntoFeed = preferences.shortsQueueContinuesIntoFeed.asState(true)
 
-        val endlessRadio = preferences.musicEndlessRadioEnabled.asState(true)
         val musicVideoSwitch = preferences.musicVideoSwitch.asState(false)
         val pauseMusicWhenMuted = preferences.pauseMusicWhenMuted.asState(false)
         val musicNormalizeVolume = preferences.musicLoudnessNormalizationEnabled.asState(true)
@@ -355,8 +354,6 @@ class PlaybackSettingsViewModel
         fun setShortsPip(value: Boolean) = write { preferences.setShortsPipEnabled(value) }
 
         fun setShortsContinueIntoFeed(value: Boolean) = write { preferences.setShortsQueueContinuesIntoFeed(value) }
-
-        fun setEndlessRadio(value: Boolean) = write { preferences.setMusicEndlessRadioEnabled(value) }
 
         fun setMusicVideoSwitch(value: Boolean) = write { preferences.setMusicVideoSwitch(value) }
 

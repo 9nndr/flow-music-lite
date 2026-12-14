@@ -110,7 +110,6 @@ class PlayerPreferences(
         val QUEUE_AUTOPLAY_ENABLED = booleanPreferencesKey("queue_autoplay_enabled")
         val START_VIDEOS_PAUSED = booleanPreferencesKey("start_videos_paused")
         val OPEN_VIDEOS_FULLSCREEN = booleanPreferencesKey("open_videos_fullscreen")
-        val MUSIC_ENDLESS_RADIO_ENABLED = booleanPreferencesKey("music_endless_radio_enabled")
         val AUTOPLAY_COUNTDOWN_SECONDS = intPreferencesKey("autoplay_countdown_seconds")
         val VIDEO_LOOP_ENABLED = booleanPreferencesKey("video_loop_enabled")
         val VIDEO_AMBIENT_MODE_ENABLED = booleanPreferencesKey("video_ambient_mode_enabled")
@@ -2600,19 +2599,6 @@ class PlayerPreferences(
     suspend fun setResumeFromHeadphones(enabled: Boolean) {
         context.devicePreferencesDataStore.edit { preferences ->
             preferences[DeviceKeys.RESUME_FROM_HEADPHONES] = enabled
-        }
-    }
-
-    // Music endless radio — its own switch, independent of the VIDEO autoplay toggles.
-    val musicEndlessRadioEnabled: Flow<Boolean> =
-        context.playerPreferencesDataStore.data
-            .map { preferences ->
-                preferences[Keys.MUSIC_ENDLESS_RADIO_ENABLED] ?: true
-            }
-
-    suspend fun setMusicEndlessRadioEnabled(enabled: Boolean) {
-        context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.MUSIC_ENDLESS_RADIO_ENABLED] = enabled
         }
     }
 

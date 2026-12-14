@@ -315,14 +315,6 @@ internal object PlaybackIndex {
             section = R.string.settings_section_watch_page,
             destination = page,
         )
-    val endlessRadio =
-        SettingEntry(
-            key = "playback.endless_radio",
-            title = R.string.music_endless_radio_title,
-            summary = R.string.music_endless_radio_desc,
-            section = R.string.settings_section_music,
-            destination = page,
-        )
     val musicNormalizeVolume =
         SettingEntry(
             key = "playback.music_normalize_volume",
@@ -393,7 +385,6 @@ internal object PlaybackIndex {
             ) +
             PlaybackShortsIndex.all +
             listOf(
-                endlessRadio,
                 musicNormalizeVolume,
             ) +
             PlaybackCrossfadeIndex.all +

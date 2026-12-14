@@ -460,8 +460,6 @@ class MusicPlayerViewModel
             if (index >= 0) EnhancedMusicPlayerManager.playFromQueue(index) else loadAndPlayTrack(track)
         }
 
-        fun setEndlessRadioEnabled(enabled: Boolean) = radioSwitch.set(enabled)
-
         fun seekTo(position: Long) {
             val duration =
                 _uiState.value.duration.takeIf { it > 0 }

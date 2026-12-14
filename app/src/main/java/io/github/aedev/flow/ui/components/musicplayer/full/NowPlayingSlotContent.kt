@@ -142,12 +142,9 @@ internal fun NowPlayingSidePane(
         upNext = {
             QueueList(
                 queue = uiState.queue,
-                radioTracks = uiState.autoplaySuggestions,
                 currentIndex = uiState.currentQueueIndex,
                 // The warm tree stays composed while collapsed; the row waveform must not animate there.
                 isPlaying = uiState.isPlaying && isPlayerSheetExpanded,
-                isRadioLoading = uiState.isRadioLoading,
-                endlessRadioEnabled = uiState.endlessRadioEnabled,
                 downloadedTrackIds = uiState.downloadedTrackIds,
                 swipes = queueSwipes,
                 actions = queueActions,
@@ -182,11 +179,8 @@ internal fun NowPlayingQueueSheet(
         QueueSheet(
             sheetCornerRadius = cornerRadius,
             queue = uiState.queue,
-            radioTracks = uiState.autoplaySuggestions,
             currentIndex = uiState.currentQueueIndex,
             isPlaying = uiState.isPlaying,
-            isRadioLoading = uiState.isRadioLoading,
-            endlessRadioEnabled = uiState.endlessRadioEnabled,
             shuffleEnabled = uiState.shuffleEnabled,
             repeatMode = uiState.repeatMode,
             downloadedTrackIds = uiState.downloadedTrackIds,

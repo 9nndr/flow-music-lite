@@ -29,11 +29,8 @@ import io.github.aedev.flow.player.RepeatMode
 internal fun QueueSheet(
     sheetCornerRadius: Dp,
     queue: List<MusicTrack>,
-    radioTracks: List<MusicTrack>,
     currentIndex: Int,
     isPlaying: Boolean,
-    isRadioLoading: Boolean,
-    endlessRadioEnabled: Boolean,
     shuffleEnabled: Boolean,
     repeatMode: RepeatMode,
     downloadedTrackIds: Set<String>,
@@ -85,11 +82,8 @@ internal fun QueueSheet(
 
             QueueList(
                 queue = queue,
-                radioTracks = radioTracks,
                 currentIndex = currentIndex,
                 isPlaying = isPlaying,
-                isRadioLoading = isRadioLoading,
-                endlessRadioEnabled = endlessRadioEnabled,
                 downloadedTrackIds = downloadedTrackIds,
                 swipes = swipes,
                 actions = actions,

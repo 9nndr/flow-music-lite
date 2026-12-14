@@ -31,7 +31,6 @@ internal fun rememberPlayerQueueActions(
             onRadioTrackClick = { viewModel.playRadioTrack(it) },
             onPlayNextRadio = { viewModel.playNextFromRadio(it) },
             onAddRadioToQueue = { viewModel.addRadioTrackToQueue(it) },
-            onToggleEndlessRadio = { viewModel.setEndlessRadioEnabled(it) },
             onShuffleQueue = { viewModel.toggleShuffle() },
             onCycleRepeat = { viewModel.toggleRepeat() },
             onRemoveTracks = { indices ->
