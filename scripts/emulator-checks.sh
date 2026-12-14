@@ -190,8 +190,12 @@ tap_desc() {
 }
 
 say "video section: open it from the music top bar, then open a video"
-adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-sleep 8
+# Launch past onboarding: the app skips it when the launch intent carries this flag, so the checks
+# below run on the real top bar instead of an onboarding step.
+adb shell am force-stop "$PKG"
+adb shell am start -n "$PKG/io.github.aedev.flow.MainActivity" \
+  --ez "io.github.aedev.flow.extra.BENCHMARK_BYPASS_ONBOARDING" true >/dev/null 2>&1 || true
+sleep 10
 shot 10-music-home
 if ! tap_desc "الفيديوهات"; then
   # Fallback: the actions sit at the start edge of the bar, which is the left in the Arabic layout.
