@@ -37,8 +37,10 @@ internal fun NavGraphBuilder.musicRoutes(
                 // Navigate to player
                 onMusicStarted()
             },
+            // Music only: a song never opens the video player, it plays as audio like any other.
             onVideoClick = { track ->
-                playerViewModel.playVideo(track.toVideo())
+                musicPlayerViewModel.loadAndPlayTrack(track, listOf(track), null)
+                onMusicStarted()
             },
             onArtistClick = { channelId ->
                 mediaNavigator.openArtist(channelId)

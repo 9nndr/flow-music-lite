@@ -531,7 +531,8 @@ object EnhancedMusicPlayerManager {
     fun showsVideo(videoId: String): Boolean = videoId in videoIds
 
     /** A device file plays from its MediaStore URI; everything else resolves through `music://`. */
-    private fun streamUri(videoId: String): Uri = LocalMediaIds.audioUri(videoId) ?: MusicVideoItems.streamUri(videoId, showsVideo(videoId))
+    // Music only: the queue never asks for a stream with its picture, so nothing can fall back to video.
+    private fun streamUri(videoId: String): Uri = LocalMediaIds.audioUri(videoId) ?: MusicVideoItems.streamUri(videoId, showsVideo = false)
 
     /**
      * Puts [track] in place of the queue entry at [index] while that entry is still [expectedId].

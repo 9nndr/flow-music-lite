@@ -349,24 +349,9 @@ fun NavGraphBuilder.flowAppGraph(
     page("history") {
         val musicPlayerViewModel = sharedMusicPlayerViewModel()
         HistoryScreen(
+            // Music only: history plays a song as audio, never as a video.
             onVideoClick = { track ->
-                val deviceFile = LocalMediaIds.videoUri(track.videoId)
-                if (deviceFile != null) {
-                    val video =
-                        io.github.aedev.flow.data.model.Video(
-                            id = track.videoId,
-                            title = track.title,
-                            channelName = track.artist,
-                            channelId = "",
-                            thumbnailUrl = deviceFile.toString(),
-                            duration = track.duration,
-                            viewCount = 0,
-                            uploadDate = "",
-                        )
-                    playerViewModel.playLocalVideo(video, deviceFile.toString())
-                } else {
-                    playerViewModel.playVideo(track.toVideo())
-                }
+                musicPlayerViewModel.loadAndPlayTrack(track, listOf(track), "History")
             },
             onShortsQueue = { source ->
                 navController.openShortsOrPlayer(source, disableShortsPlayer)
