@@ -100,6 +100,42 @@ for step in 1 2 3 4 5 6; do
   shot "01c-onboarding-$step"
 done
 
+# Finds a node by its content description in the accessibility tree and taps its centre. Compose
+# exposes content descriptions, so this needs no pixel guessing and works in the Arabic layout.
+tap_desc() {
+  local desc="$1" node
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  node=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -F "content-desc=\"$desc\"" | head -1)
+  [ -n "$node" ] || { echo "no node for $desc" | tee -a "$OUT/checks.txt"; return 1; }
+  local x1 y1 x2 y2
+  set -- $(echo "$node" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -c '0-9\n' ' ')
+  x1=${1:-0} y1=${2:-0} x2=${3:-0} y2=${4:-}
+  [ -n "${y2:-}" ] || { echo "no bounds for $desc" | tee -a "$OUT/checks.txt"; return 1; }
+  adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+}
+
+say "video section: open it from the music top bar, then open a video"
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+wait_frame "music home before video section" 60
+shot 10-music-home
+if ! tap_desc "الفيديوهات"; then
+  # Fallback: the actions sit at the start edge of the bar, which is the left in the Arabic layout.
+  tap 10 8
+fi
+sleep 5
+wait_frame "video section" 30 || true
+shot 11-video-section
+logs video-section
+say "video section is not the music page: its own header and a feed of videos"
+dump_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
+echo "video section nodes: $(echo "$dump_tree" | grep -o 'text=\"[^\"]*\"' | head -8 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+# The first card in the feed: a third of the way down, in the middle.
+tap 50 40
+sleep 6
+shot 12-video-opened
+logs video-opened
+echo "session after opening a video: $(session_state)" | tee -a "$OUT/checks.txt"
+
 say "deleted settings pages are unreachable"
 for target in appearance content backup network security sync; do
   adb shell am start -a android.intent.action.VIEW -d "flow://settings?target=$target" "$PKG" >/dev/null 2>&1 || true
