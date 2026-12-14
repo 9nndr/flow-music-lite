@@ -189,7 +189,7 @@ tap_desc() {
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
-say "video section: open it from the music top bar, then open a video"
+say "music home: the top bar carries no videos button, and nothing opens a video section"
 # Launch past onboarding: the app skips it when the launch intent carries this flag, so the checks
 # below run on the real top bar instead of an onboarding step.
 adb shell am force-stop "$PKG"
@@ -197,23 +197,19 @@ adb shell am start -n "$PKG/io.github.aedev.flow.MainActivity" \
   --ez "io.github.aedev.flow.extra.BENCHMARK_BYPASS_ONBOARDING" true >/dev/null 2>&1 || true
 sleep 10
 shot 10-music-home
-if ! tap_desc "الفيديوهات"; then
-  # Fallback: the actions sit at the start edge of the bar, which is the left in the Arabic layout.
-  tap 10 8
-fi
-sleep 5
-wait_frame "video section" 30 || true
-shot 11-video-section
-logs video-section
-say "video section is not the music page: its own header and a feed of videos"
 dump_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
-echo "video section nodes: $(echo "$dump_tree" | grep -o 'text=\"[^\"]*\"' | head -8 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
-# The first card in the feed: a third of the way down, in the middle.
+if echo "$dump_tree" | grep -qF 'content-desc="الفيديوهات"'; then
+  echo "FAIL: a videos button is still on the music top bar" | tee -a "$OUT/checks.txt"
+else
+  echo "ok: no videos button on the music top bar" | tee -a "$OUT/checks.txt"
+fi
+echo "top bar nodes: $(echo "$dump_tree" | grep -o 'content-desc="[^"]*"' | head -8 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+logs home-topbar
+say "music home keeps its own top bar and a feed of music"
 tap 50 40
 sleep 6
-shot 12-video-opened
-logs video-opened
-echo "session after opening a video: $(session_state)" | tee -a "$OUT/checks.txt"
+shot 11-music-card-opened
+logs music-card-opened
 
 say "done"
 ls -la "$OUT" | tee -a "$OUT/checks.txt"
