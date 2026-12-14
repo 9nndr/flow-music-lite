@@ -57,6 +57,19 @@ W=${SIZE%x*}
 H=${SIZE#*x}
 tap() { adb shell input tap $((W * $1 / 100)) $((H * $2 / 100)); }
 
+tap_text() {
+  local label="$1" node
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  node=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -F "text=\"$label\"" | head -1)
+  [ -n "$node" ] || { echo "no node for text $label" | tee -a "$OUT/checks.txt"; return 1; }
+  local x1 y1 x2 y2
+  set -- $(echo "$node" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -c '0-9\n' ' ')
+  x1=${1:-0} y1=${2:-0} x2=${3:-0} y2=${4:-}
+  [ -n "${y2:-}" ] || { echo "no bounds for text $label" | tee -a "$OUT/checks.txt"; return 1; }
+  adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+}
+
+
 say "screen"
 echo "${W}x${H}" | tee -a "$OUT/checks.txt"
 
@@ -124,15 +137,26 @@ adb shell input keyevent 4
 sleep 2
 
 say "settings pages carry no video rows"
-# There is no deep link into settings, so the gear on the music top bar opens it.
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
 sleep 6
+# The welcome button is a text node; the rest of onboarding offers a skip link and a forward arrow.
+tap_text "لنبدأ" || tap 30 94
+sleep 4
+for step in 1 2 3 4 5 6; do
+  tap_text "تخطي" || tap 5 7
+  sleep 2
+  tap_text "التالي" || tap 93 94
+  sleep 2
+done
+shot 02-after-onboarding
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | grep -o 'text="[^"]*"' | head -20 | tr '\n' ' ' | tee -a "$OUT/checks.txt"
+# The gear at the start edge of the music top bar opens settings.
 tap 20 7
 sleep 4
 shot 02-settings-home
 settings_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
 echo "settings home text nodes: $(echo "$settings_tree" | grep -o 'text="[^"]*"' | head -30 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
-echo "settings home desc nodes: $(echo "$settings_tree" | grep -o 'content-desc="[^"]*"' | head -20 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 
 say "start a track by driving the UI: search, open the first result, press play"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
