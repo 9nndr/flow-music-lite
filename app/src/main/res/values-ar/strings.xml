@@ -138,7 +138,7 @@
     <string name="settings_item_notifications_subtitle">تحكم في الإشعارات التي يرسلها Music Lite</string>
     <string name="notif_settings_title">تفضيلات الإشعارات</string>
     <string name="notif_type_new_videos">فديوهات جديدة</string>
-    <string name="notif_type_new_videos_subtitle">التنبيه عندما تقوم قناة مشترك بها بتحميل فيديوهات جديدة</string>
+    <string name="notif_type_new_videos_subtitle">التنبيه عندما يصدر فنان تتابعه شيئًا جديدًا</string>
     <string name="notif_type_downloads">إشعارات التحميل</string>
     <string name="notif_type_downloads_subtitle">التقدم، الإكتمال، و تنبيهات الفشل</string>
     <string name="notif_type_reminders">تذكيرات وقت استخدام الشاشة</string>
@@ -152,7 +152,7 @@
     <string name="notif_check_interval">الفاصل الزمني لفحص الموسيقى الجديدة</string>
     <string name="notif_check_interval_subtitle_template">التحقق كل %s</string>
     <string name="notif_check_interval_dialog_title">التحقق من الفاصل الزمني</string>
-    <string name="notif_check_interval_dialog_body">مدى تكرار تحقّق Music Lite من اشتراكاتك بحثًا عن فيديوهات جديدة.</string>
+    <string name="notif_check_interval_dialog_body">مدى تكرار تحقّق Music Lite من الموسيقى الجديدة</string>
     <string name="notif_interval_15m">15 دقيقة</string>
     <string name="notif_interval_30m">30 دقيقة</string>
     <string name="notif_interval_1h">1 ساعة</string>
@@ -162,7 +162,7 @@
     <string name="notif_interval_12h">12 ساعة</string>
     <string name="notif_interval_24h">24 ساعة</string>
     <string name="settings_item_theme">النمط</string>
-    <string name="settings_item_buffer_subtitle">ضبط سلوك تخزين الفيديو المؤقت</string>
+    <string name="settings_item_buffer_subtitle">ضبط سلوك التخزين المؤقت للتشغيل</string>
     <string name="settings_item_about_flow">عن Music Lite</string>
     <string name="settings_item_support">الدعم و التبرعات</string>
     <string name="settings_item_support_subtitle">ساهم في دعم تطوير Music Lite</string>
@@ -254,12 +254,12 @@
     <string name="categories_switch_to_list">التبديل إلى عرض القائمة</string>
     <string name="category_live">بث مباشر</string>
     <string name="continue_watching_title">مواصلة المشاهدة</string>
-    <string name="player_settings_mini_player_continue_watching_title">متابعة مشاهدة المشغل المصغر</string>
-    <string name="player_settings_mini_player_continue_watching_subtitle">عرض الفيديو الذي تمت مشاهدته مؤخرًا تلقائيًا في فقاعة عائمة</string>
+    <string name="player_settings_mini_player_continue_watching_title">المتابعة في المشغل المصغّر</string>
+    <string name="player_settings_mini_player_continue_watching_subtitle">يعرض ما كنت تستمع إليه تلقائيًا</string>
     <string name="player_mini_player_continue_watching_label">مواصلة المشاهدة</string>
     <string name="player_settings_background_play_subtitle">استمر في تشغيل الصوت عندما يكون التطبيق في الخلفية</string>
-    <string name="player_settings_autoplay">التشغيل التلقائي لمقاطع الفيديو ذات الصلة</string>
-    <string name="player_settings_autoplay_subtitle">تشغيل فيديو مقترح عند عدم وجود شيء في قائمة الانتظار</string>
+    <string name="player_settings_autoplay">متابعة تشغيل موسيقى مشابهة</string>
+    <string name="player_settings_autoplay_subtitle">يشغّل أغنية مشابهة عند انتهاء قائمة الانتظار</string>
     <string name="player_settings_skip_silence">تخطي السكوت</string>
     <string name="player_settings_background_play">التشغيل في الخلفية</string>
     <string name="player_settings_custom_speeds_header">إعدادات السرعة المسبقة</string>
@@ -296,9 +296,9 @@
     <string name="player_settings_audio_language_dialog_title">اللغة الصوتية</string>
     <string name="player_settings_audio_language_dialog_body">لغة الصوت المفضلة لديك. تُستخدم اللغة الأصلية عند عدم توفرها.</string>
     <string name="player_settings_audio_original">أصلي (محلي)</string>
-    <string name="player_settings_audio_original_desc">يستخدم مسار الصوت الأصلي للفيديو</string>
-    <string name="player_settings_double_tap_seek">النقر المزدوج لتقديم و تأخير الفيديو</string>
-    <string name="player_settings_double_tap_seek_dialog_title">النقر المزدوج لتقديم و تأخير الفيديو</string>
+    <string name="player_settings_audio_original_desc">يستخدم المسار الصوتي الأصلي للأغنية</string>
+    <string name="player_settings_double_tap_seek">النقر المزدوج للتقديم والتأخير</string>
+    <string name="player_settings_double_tap_seek_dialog_title">النقر المزدوج للتقديم والتأخير</string>
     <string name="player_settings_double_tap_seek_dialog_body">مقدار التقدم أو الرجوع عند النقر مرتين على أي جانب.</string>
     <string name="video_quality_title">جودة الفيديو</string>
     <string name="video_quality_warning">الدقة العالية تستخدم بيانات أكثر</string>
@@ -325,7 +325,7 @@
     <string name="action_like">أعجبني</string>
     <string name="action_save">حفظ</string>
     <string name="your_interests_desc">اختر المواضيع لتخصيص توصياتك.</string>
-    <string name="hidden_content_desc">لن يتم اقتراح فيديوهات حول هذه المواضيع. يمكنك أيضًا الضغط على «غير مهتم» في أي فيديو.</string>
+    <string name="hidden_content_desc">لن يتم اقتراح أغانٍ حول هذه المواضيع.</string>
     <string name="block_topic_title">حظر موضوع</string>
     <string name="block_topic_placeholder">مثال makeup، fortnite، asmr</string>
     <string name="quick_add">إضافة سريعة</string>
@@ -586,13 +586,13 @@
     <string name="error_generic">فشل تحميل الفيديو</string>
     <string name="error_generic_hint">حدث خطأ غير معروف. يرجى المحاولة مرة أخرى.</string>
     <string name="player_settings_overlay_cc">زر الترجمة المصاحبة</string>
-    <string name="player_settings_overlay_cc_subtitle">إظهار زر CC على طبقة مشغل الفيديو</string>
+    <string name="player_settings_overlay_cc_subtitle">إظهار زر الترجمة على المشغل</string>
     <string name="player_settings_overlay_pip">زر صورة داخل صورة</string>
-    <string name="player_settings_overlay_pip_subtitle">إظهار زر صورة داخل صورة على طبقة مشغل الفيديو</string>
+    <string name="player_settings_overlay_pip_subtitle">إظهار زر صورة داخل صورة على المشغل</string>
     <string name="player_settings_auto_pip_title">صورة داخل صورة تلقائيا</string>
     <string name="player_settings_auto_pip_subtitle">التبديل إلى وضع الصورة داخل الصورة عند مغادرة التطبيق</string>
     <string name="player_settings_overlay_autoplay">زر التشغيل التلقائي</string>
-    <string name="player_settings_overlay_autoplay_subtitle">إظهار زر التشغيل التلقائي في نافذة مشغل الفيديو</string>
+    <string name="player_settings_overlay_autoplay_subtitle">إظهار زر التشغيل التلقائي على المشغل</string>
     <string name="player_action_background">‪في الخلفية</string>
     <string name="player_action_copy_link">نسخ الرابط</string>
     <string name="player_action_copy_link_at_time">‏نسخ وقت محدد</string>
@@ -724,10 +724,10 @@
     <string name="player_settings_shorts_background_play">تشغيل الفيديوهات القصيرة في الخلفية</string>
     <string name="player_settings_shorts_background_play_subtitle">استمر في تشغيل الفيديوهات القصيرة عندما يكون التطبيق في الخلفية</string>
     <string name="player_settings_shorts_playback_mode_title">وضع مشغل الفيديوهات القصيرة</string>
-    <string name="player_settings_shorts_playback_mode_loop">Loop (تكرار الفيديو القصير الحالي)</string>
-    <string name="player_settings_shorts_playback_mode_auto_next">التشغيل التلقائي للتالي (الإنتقال إلي الفيديو القصير التالي)</string>
-    <string name="player_settings_shorts_playback_mode_dialog_title">وضع مشغل الفيديوهات القصيرة</string>
-    <string name="player_settings_shorts_playback_mode_dialog_body">ما يحدث عند انتهاء مقطع Short:</string>
+    <string name="player_settings_shorts_playback_mode_loop">تكرار المقطع الحالي</string>
+    <string name="player_settings_shorts_playback_mode_auto_next">التشغيل التلقائي للمقطع التالي</string>
+    <string name="player_settings_shorts_playback_mode_dialog_title">تشغيل المقاطع القصيرة</string>
+    <string name="player_settings_shorts_playback_mode_dialog_body">ما يحدث عند انتهاء مقطع Short</string>
     <string name="theme_name_monochrome">أُحادي اللون</string>
     <string name="theme_desc_monochrome">نسق محايد وخالٍ من المشتتات لعرض أكثر وضوحًا.</string>
     <string name="theme_name_custom">مخصص</string>
@@ -811,7 +811,7 @@
     <string name="metric_feed_memory">ذاكرة الخلاصة</string>
     <string name="profile_maturity_label">مدي نضج الملف الشخصي</string>
     <string name="taste_complexity">مدي التعقيد</string>
-    <string name="taste_duration">تفضيلات مدة المشاهدة</string>
+    <string name="taste_duration">تفضيلات مدة الاستماع</string>
     <string name="taste_topic_breadth">إتساع الموضوع</string>
     <string name="channel_affinity_strong">قوية</string>
     <string name="channel_affinity_balanced">متوازنة</string>
@@ -823,7 +823,7 @@
     <string name="download_all">تحميل الكل</string>
     <string name="title_copied">تم نسخ العنوان إلى الحافظة</string>
     <string name="notif_master_toggle">تمكين الإشعارات</string>
-    <string name="notif_master_toggle_subtitle">السماح لـ Music Lite بالبحث عن فيديوهات جديدة في الخلفية</string>
+    <string name="notif_master_toggle_subtitle">السماح لـ Music Lite بالبحث عن موسيقى جديدة</string>
     <string name="notif_check_interval_disabled">تم تعطيل التحقق من الإشعارات في الخلفية</string>
     <string name="player_settings_rytd_title">إرجاع زر عدم الإعجاب</string>
     <string name="player_settings_rytd_subtitle">إظهار عدد عدم الإعجاب من Return YouTube Dislike</string>
@@ -876,7 +876,7 @@
     <string name="playlist_sort_date_added_newest">تاريخ الإضافة (الأحدث)</string>
     <string name="playlist_sort_date_added_oldest">تاريخ الإضافة (الأقدم)</string>
     <string name="player_settings_overlay_speed_indicator">مؤشر سرعة التشغيل</string>
-    <string name="player_settings_overlay_speed_indicator_subtitle">إعرض السرعة الحالية على واجهة مشغل الفيديو</string>
+    <string name="player_settings_overlay_speed_indicator_subtitle">إظهار السرعة الحالية على المشغل</string>
     <string name="upcoming_video_reminder_action">ذكرني</string>
     <string name="upcoming_video_reminder_badge">تم تفعيل التذكير</string>
     <string name="subscriptions_quick_access_title">الوصول السريع</string>
@@ -959,15 +959,15 @@
     <string name="history_tab_local_videos">الفيديوهات المحلية</string>
     <string name="history_tab_local_music">الموسيقي المحلية</string>
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
-    <string name="deep_flow_save_history_title">حفظ إلي سجل المشاهدة</string>
-    <string name="deep_flow_save_history_subtitle">الاحتفاظ بسجل المشاهدة دون استخدامه لتحسين التوصيات</string>
+    <string name="deep_flow_save_history_title">حفظ في سجل الاستماع</string>
+    <string name="deep_flow_save_history_subtitle">يحتفظ بسجل الاستماع دون استخدامه لتحسين التوصيات</string>
     <string name="icon_name_flow_play">زر تشغيل</string>
     <string name="player_appearance_controls_while_loading_subtitle">إظهار عناصر التحكم قبل اكتمال تحميل الفيديو</string>
-    <string name="player_settings_queue_autoplay">تشغيل مقاطع الفيديو في قائمة الإنتظار تلقائيًاً</string>
-    <string name="player_settings_queue_autoplay_subtitle">تشغيل الفيديو التالي في قائمة تشغيل أو «المشاهدة لاحقًا»</string>
+    <string name="player_settings_queue_autoplay">تشغيل الأغاني في قائمة الانتظار بعد المقطع الحالي</string>
+    <string name="player_settings_queue_autoplay_subtitle">يشغّل الأغنية التالية في قائمة الانتظار أو المزيج</string>
     <string name="player_settings_autoplay_countdown_title">تأخير التشغيل التلقائي</string>
     <string name="player_settings_autoplay_countdown_none">لا يوجد (قم بالتبديل فوراً)</string>
-    <string name="player_settings_autoplay_countdown_dialog_body">العد التنازلي قبل بدء تشغيل الفيديو التالي. يمكنك إعادة التشغيل أو الإلغاء أو التخطي للأمام أثناء تشغيله.</string>
+    <string name="player_settings_autoplay_countdown_dialog_body">العد التنازلي قبل بدء الأغنية التالية</string>
     <string name="autoplay_countdown_up_next">التالي</string>
     <string name="autoplay_countdown_next_video">الفيديو التالي</string>
     <string name="autoplay_countdown_cancel">إلفاء</string>
@@ -1329,7 +1329,7 @@
     <string name="player_settings_subtitle_language_dialog_title">لغة الترجمة</string>
     <string name="player_settings_subtitle_language_dialog_body">تُفتح الترجمة بهذا اللغة عند توفرها. وإلا يترجم Music Lite مسارًا موجودًا.</string>
     <string name="player_settings_subtitle_language_none">لا يوجد تفضيلات</string>
-    <string name="player_settings_subtitle_language_none_desc">‎استخدم مسار الترجمة الأول الذي يقدمه الفيديو</string>
+    <string name="player_settings_subtitle_language_none_desc">يستخدم أول مسار ترجمة تقدمه الأغنية</string>
     <string name="player_settings_auto_enable_subtitles">‎تشغيل الترجمة تلقائيًا</string>
     <string name="player_settings_auto_enable_subtitles_subtitle">فعّل الترجمة باللغة المفضلة لديك</string>
     <string name="subtitle_translated">مترجم</string>
@@ -2053,7 +2053,7 @@
     <string name="settings_downloads_title">التنزيلات والتخزين</string>
     <string name="settings_wellbeing_title">الرفاهية</string>
     <string name="settings_group_look">المظهر والإحساس</string>
-    <string name="settings_group_watching">المشاهدة</string>
+    <string name="settings_group_watching">الاستماع</string>
     <string name="settings_group_data">بياناتك</string>
     <string name="settings_group_system">النظام</string>
     <string name="settings_appearance_summary">السمة وأيقونة التطبيق والتخطيط وشريط التنقل</string>
@@ -2084,7 +2084,7 @@
     </plurals>
     <string name="recap_play_story">تشغيل مُلخصك</string>
     <string name="settings_playback_summary">التشغيل التلقائي، الإيماءات، الترجمات وأزرار المشغّل</string>
-    <string name="settings_quality_summary">جودة الفيديو، والمقاطع القصيرة والموسيقى</string>
+    <string name="settings_quality_summary">جودة الموسيقى</string>
     <string name="settings_topics_summary">المواضيع التي تتابعها والمواضيع التي تخفيها</string>
     <string name="settings_integrations_summary">SponsorBlock وDeArrow وعدم الإعجابات والمزيد</string>
     <string name="settings_history_summary">سجل البحث والاقتراحات</string>
@@ -2345,7 +2345,7 @@
     <string name="removed_from_queue">تمت الإزالة من قائمة الانتظار</string>
     <string name="queue_after_this_template">%1$s بعد هذا</string>
     <string name="settings_downloads_summary">مواقع التنزيل والإعدادات الافتراضية وذاكرة التخزين المؤقت للوسائط</string>
-    <string name="settings_wellbeing_summary">وقت المشاهدة وتذكيرات الاستراحة</string>
+    <string name="settings_wellbeing_summary">وقت الاستماع وتذكيرات الاستراحة</string>
     <string name="settings_about_summary">الإصدار ومعلومات الجهاز</string>
     <string name="settings_theme_summary">لوحة الألوان والمظهر الفاتح أو الداكن</string>
     <string name="settings_section_style">المظهر</string>
@@ -2364,7 +2364,7 @@
     <string name="settings_section_language_captions">اللغة والترجمات</string>
     <string name="settings_section_shorts_player">مشغّل المقاطع القصيرة</string>
     <string name="settings_section_music">الموسيقى</string>
-    <string name="settings_keywords_autoplay">الفيديو التالي، التشغيل التالي، التشغيل التلقائي</string>
+    <string name="settings_keywords_autoplay">الأغنية التالية، التشغيل التالي</string>
     <string name="settings_keywords_gestures">السحب، النقر المزدوج، اللمس</string>
     <string name="settings_speed_preset_hint">مثل 1.35</string>
     <string name="settings_speed_preset_add">إضافة إعداد مسبق</string>
@@ -2420,7 +2420,7 @@
     <string name="settings_section_notification_types">أبلغني بشأن</string>
     <string name="settings_keywords_notifications">‎التنبيهات، الإشعارات الفورية، التحميلات الجديدة، التحقق في الخلفية، Shorts</string>
     <string name="settings_keywords_history">عمليات البحث الأخيرة، الخصوصية، النسيان، الحذف، الإكمال التلقائي</string>
-    <string name="settings_keywords_wellbeing">وقت استخدام الشاشة، الرفاهية الرقمية، النوم، موعد النوم، استراحة، وقت المشاهدة، الاستخدام، الحد اليومي، الحد الزمني</string>
+    <string name="settings_keywords_wellbeing">وقت الشاشة، الرفاهية الرقمية، وقت الاستماع</string>
     <string name="settings_sleep_window_summary">فترة النوم: %1$s</string>
     <string name="settings_notification_permission_needed">‎السماح بالإشعارات للحصول على التذكيرات</string>
     <string name="settings_section_this_device">هذا الجهاز</string>
@@ -2431,7 +2431,7 @@
     <string name="settings_diagnostics_app_version">إصدار التطبيق</string>
     <string name="settings_diagnostics_copy_summary">تفاصيل الجهاز والتحذيرات وتقارير الأعطال</string>
     <string name="settings_diagnostics_share_summary">إرسال التقرير إلى تطبيق آخر</string>
-    <string name="settings_diagnostics_reset_summary">جرّب هذا إذا توقفت الفيديوهات عن التشغيل أو لم تعمل</string>
+    <string name="settings_diagnostics_reset_summary">جرّب هذا إذا توقف التشغيل</string>
     <string name="settings_keywords_diagnostics">السجلات، تعطل، تقرير الأخطاء، تصحيح الأخطاء، الدعم، Logcat</string>
     <string name="settings_keywords_about">الإصدار، الترخيص، مفتوح المصدر، GitHub، Reddit، التواصل، سجل التغييرات</string>
     <string name="settings_changelog_version">الإصدار %1$s</string>
@@ -2523,8 +2523,8 @@
     <string name="taste_unblock">إلغاء الحظر</string>
     <string name="taste_unblock_item">إلغاء حظر %1$s</string>
     <string name="taste_data_header">بياناتك</string>
-    <string name="taste_export_video">تصدير ملف الفيديو</string>
-    <string name="taste_import_video">استيراد ملف الفيديو</string>
+    <string name="taste_export_video">تصدير ملف الاستماع</string>
+    <string name="taste_import_video">استيراد ملف الاستماع</string>
     <string name="taste_reset_video">إعادة ضبط ملف الاستماع</string>
     <string name="taste_export_music">تصدير ملف الموسيقى</string>
     <string name="taste_import_music">استيراد ملف الموسيقى</string>
@@ -2826,7 +2826,7 @@
     <string name="lyrics_source_local_file">ملف الكلمات</string>
     <string name="lyrics_source_embedded">‎كلمات الأغنية المضمّنة</string>
     <string name="settings_section_watch_history">سجل الاستماع</string>
-    <string name="pause_watch_history_title">إيقاف سجل المشاهدة مؤقتًا</string>
+    <string name="pause_watch_history_title">إيقاف سجل الاستماع مؤقتًا</string>
     <string name="pause_watch_history_subtitle">‎إيقاف حفظ ما تشاهده. سيؤدي ذلك أيضًا إلى إيقاف تعلّم Music Lite مؤقتًا</string>
     <string name="subtitle_forced">إجباري</string>
     <string name="subtitle_track_number">المسار %1$d</string>
@@ -2877,7 +2877,7 @@
     <string name="favourite_artists_title">الفنّانون المفضلون</string>
     <string name="home_reason_channel_memory">من قناة تشاهدها</string>
     <string name="taste_remembered_header">القنوات التي تواصل الاستماع إليها</string>
-    <string name="taste_remembered_footer">تظهر الفيديوهات الجديدة من هذه القنوات في الصفحة الرئيسية من حين لآخر. يؤدي الاشتراك في قناة أو إزالتها إلى حذفها من هذه القائمة.</string>
+    <string name="taste_remembered_footer">تظهر الإصدارات الجديدة من هؤلاء الفنانين في مزيجك</string>
     <string name="taste_remembered_empty">شاهد قناة عدة مرات دون الاشتراك فيها، وستظهر هنا.</string>
     <string name="taste_remembered_remove">إزالة</string>
     <string name="taste_remembered_remove_item">إزالة %1$s</string>
@@ -2914,7 +2914,7 @@
     <string name="cache_size_2gb">2 جيجابايت</string>
     <string name="cache_size_5gb">5 جيجابايت</string>
     <string name="settings_music_video_switch_title">التبديل بين الأغنية والفيديو</string>
-    <string name="settings_music_video_switch_summary">التبديل بين الأغنية والفيديو الموسيقي الخاص بها في المشغّل</string>
+    <string name="settings_music_video_switch_summary">التبديل بين الأغنية والفيديو الموسيقي</string>
     <string name="music_player_mode_song">أغنية</string>
     <string name="music_player_mode_video">فيديو</string>
     <string name="music_video_unavailable">لا يوجد فيديو موسيقي لهذه الأغنية</string>
@@ -2948,7 +2948,7 @@
     <string name="player_settings_sponsorblock_video">SponsorBlock لهذا الفيديو</string>
     <string name="link_cannot_open">لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الرابط</string>
     <string name="player_settings_overlay_sponsorblock">زر SponsorBlock</string>
-    <string name="player_settings_overlay_sponsorblock_subtitle">‎يظهر عند تفعيل SponsorBlock واحتواء الفيديو على مقاطع مصنّفة</string>
+    <string name="player_settings_overlay_sponsorblock_subtitle">يظهر عند تفعيل SponsorBlock</string>
     <string name="sb_segment_notice">%1$s مقطع</string>
     <string name="sb_off_for_video">تعطيل SponsorBlock لهذا الفيديو</string>
     <string name="sb_on_for_video">تفعيل SponsorBlock لهذا الفيديو</string>
@@ -3098,7 +3098,7 @@
     <string name="mark_as_unwatched_toast">تمت تحديده كغير مشاهد</string>
     <string name="mark_as_unwatched">علّم كغير مشاهَد</string>
     <string name="music_playback_warning_unavailable">لم تعد هذه الأغنية متاحة على YouTube.</string>
-    <string name="notif_type_shorts_subtitle">تضمين المقاطع القصيرة في تنبيهات الفيديو الجديد من الاشتراكات</string>
+    <string name="notif_type_shorts_subtitle">تضمين المقاطع القصيرة في التنبيهات</string>
     <string name="notif_type_shorts">Shorts</string>
     <string name="about_notices">إشعارات المصادر المفتوحة</string>
     <string name="about_notices_summary">قوائم الكلمات والأكواد من مشاريع أخرى</string>
@@ -3123,7 +3123,7 @@
     <string name="diagnostics_record_home_snapshots">تسجيل لقطات الصفحة الرئيسية</string>
     <string name="settings_diagnostics_record_snapshots_summary">يحتفظ بآخر 3 عمليات تحميل للصفحة الرئيسية على هذا الجهاز لتقرير التوصيات</string>
     <string name="diagnostics_export_home_snapshot">تصدير أحدث لقطة</string>
-    <string name="settings_diagnostics_export_snapshot_summary">‎يحتوي على عناوين من سجل المشاهدة الخاص بك</string>
+    <string name="settings_diagnostics_export_snapshot_summary">يحتوي على عناوين من سجل الاستماع</string>
     <string name="diagnostics_no_home_snapshot">افتح الصفحة الرئيسية مع تشغيل التسجيل أولاً</string>
     <string name="diagnostics_snapshot_exported">تم تصدير اللقطة</string>
     <string name="diagnostics_snapshot_export_failed">تعذّر تصدير اللقطة</string>
@@ -3159,10 +3159,10 @@
     <string name="player_settings_speed_swipe_step_value">%1$s لكل خطوة</string>
     <string name="player_settings_seek_zone_edge_to_edge_desc">‎أثلاث تمتد إلى حواف الشاشة، بحيث تُحتسب النقرات عليها أيضًا.</string>
     <string name="player_settings_overlay_next_prev">زر السابق و التالي</string>
-    <string name="player_settings_overlay_next_prev_subtitle">إظهار زري الفيديو السابق والتالي على مشغّل الفيديو</string>
-    <string name="settings_keywords_next_prev">تخطي، الفيديو السابق، الفيديو التالي، النقر المزدوج</string>
+    <string name="player_settings_overlay_next_prev_subtitle">إظهار زري السابق والتالي على المشغل</string>
+    <string name="settings_keywords_next_prev">تخطي، الأغنية السابقة، الأغنية التالية</string>
     <string name="settings_original_titles">العناوين الأصلية</string>
-    <string name="settings_original_titles_summary">عرض العناوين والأوصاف بلغة الفيديو الأصلية</string>
+    <string name="settings_original_titles_summary">عرض العناوين والأوصاف بلغة الأغنية الأصلية</string>
     <string name="settings_keywords_original_titles">غير مترجم، مترجم تلقائيًا، الترجمة، اللغة الأصلية، العناوين، الأوصاف</string>
     <string name="notif_check_interval_off_new_videos">معطّل طالما أن "الموسيقى الجديدة" معطّلة</string>
     <string name="shared_link_play_now">تشغيل الآن</string>
@@ -3237,7 +3237,7 @@
     <string name="notifications_already_in_watch_later">موجود بالفعل في قائمة المشاهدة لاحقًا</string>
     <string name="notifications_save_to_watch_later">حفظ في قائمة المشاهدة لاحقًا</string>
     <string name="player_settings_normalize_volume">توحيد مستوى الصوت</string>
-    <string name="player_settings_normalize_volume_summary">خفّض صوت الفيديوهات العالية إلى مستوى موحّد، مثل youtube.com</string>
+    <string name="player_settings_normalize_volume_summary">يوازن بين الأغاني العالية والهادئة</string>
     <string name="filter_artists">‎الفنانون</string>
     <string name="filter_featured_playlists">قوائم التشغيل المميزة</string>
     <string name="filter_podcasts">البودكاست</string>
@@ -3266,8 +3266,8 @@
     <string name="music_service_disabled">تعذّر تشغيل الموسيقى. خدمة الموسيقى في Music Lite متوقفة على هذا الجهاز.</string>
     <string name="deep_flow_long_press_hint">اضغط مطولًا على شعار Music Lite أو اسمه في الشاشة الرئيسية للتبديل إلى Deep Music Lite</string>
     <string name="nav_downloads">التنزيلات</string>
-    <string name="player_settings_open_fullscreen">افتح الفيديوهات بملء الشاشة</string>
-    <string name="player_settings_open_fullscreen_subtitle">يبدأ تشغيل الفيديو الذي تفتحه بملء الشاشة</string>
+    <string name="player_settings_open_fullscreen">افتح المشغل بملء الشاشة</string>
+    <string name="player_settings_open_fullscreen_subtitle">يفتح المشغل بملء الشاشة عند بدء أغنية</string>
     <string name="player_settings_tilt_fullscreen">‎أَمِل الجهاز لملء الشاشة</string>
     <string name="player_settings_tilt_fullscreen_subtitle">أدر الجهاز إلى الوضع الأفقي لملء الشاشة، حتى مع قفل التدوير</string>
     <string name="buffer_long_memory_note">تتوقف المقاطع المخزّنة مؤقتًا لفترة طويلة مبكرًا عند انخفاض الذاكرة.</string>
@@ -3318,7 +3318,7 @@
     <string name="diagnostics_profile_delete_body">تمت إزالة كل ما يحتفظ به ملف التعريف هذا على هذا الجهاز.</string>
     <string name="profile_default_name">الافتراضي</string>
     <string name="profiles_title">ملفات التعريف</string>
-    <string name="profiles_summary">موجزات وسجل مشاهدة وإعدادات منفصلة لكل شخص</string>
+    <string name="profiles_summary">توصيات وسجل استماع وإعدادات منفصلة لكل ملف</string>
     <string name="profiles_keywords">ملف التعريف، المستخدم، الشخص، العائلة، الحساب، تبديل المستخدم</string>
     <string name="profiles_edit_title">تعديل ملف التعريف</string>
     <string name="profiles_new_title">ملف تعريفي جديد</string>
@@ -3336,12 +3336,12 @@
     <string name="profiles_add_summary">لكل ملف تعريف موجزه وسجل مشاهداته وإعداداته الخاصة</string>
     <string name="profiles_limit">يمكنك إنشاء ما يصل إلى %1$d ملفات تعريف</string>
     <string name="profiles_count">%1$d من %2$d ملفات تعريفية</string>
-    <string name="profiles_footer">تحتفظ ملفات التعريف بالتوصيات وسجل المشاهدة والإعدادات بشكل منفصل. لكنها غير محمية بقفل، لذا يمكن لأي شخص يستخدم هذا الجهاز التبديل بينها. أما التنزيلات واللغة والمنطقة وعناصر التحكم في المشغّل، فهي مشتركة بين جميع ملفات التعريف.</string>
+    <string name="profiles_footer">تحتفظ ملفات التعريف بالتوصيات وسجل الاستماع والإعدادات بشكل منفصل. لكنها غير محمية بقفل، لذا يمكن لأي شخص يستخدم هذا الجهاز التبديل بينها.</string>
     <string name="profiles_in_use">قيد الاستخدام</string>
     <string name="profiles_default_syncs">تتم مزامنته مع أجهزتك الأخرى</string>
     <string name="profiles_delete">حذف</string>
     <string name="profiles_delete_title">هل تريد حذف %1$s؟</string>
-    <string name="profiles_delete_body">ستتم إزالة سجل المشاهدة والاشتراكات وقوائم التشغيل والملاحظات والتوصيات الخاصة به من هذا الجهاز. ستبقى التنزيلات كما هي. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="profiles_delete_body">سيتم إزالة سجل الاستماع والاشتراكات وقوائم التشغيل والإعدادات الخاصة به.</string>
     <string name="profiles_deleted">تم حذف ملف التعريف</string>
     <string name="profiles_name">الاسم</string>
     <string name="profiles_name_taken">يوجد ملف تعريف آخر يحمل هذا الاسم بالفعل</string>
@@ -3524,7 +3524,7 @@
     <string name="player_appearance_more_videos_gesture_title">اسحب لأعلى لمشاهدة المزيد من الفيديوهات</string>
     <string name="player_appearance_more_videos_gesture_subtitle">اسحب لأعلى في وضع ملء الشاشة لعرض الفيديوهات ذات الصلة</string>
     <string name="daily_limit_title">الحد اليومي</string>
-    <string name="daily_limit_subtitle">أوقف تشغيل الفيديوهات بعد مدة محددة يوميًا</string>
+    <string name="daily_limit_subtitle">إيقاف التشغيل بعد مدة محددة يوميًا</string>
     <string name="daily_limit_time_title">الحد</string>
     <string name="daily_limit_time_description">المدة المسموح فيها بتشغيل الموسيقى يوميًا</string>
     <string name="daily_limit_music_title">احتسب الموسيقى أيضًا</string>
@@ -3572,8 +3572,8 @@
     <string name="subscriptions_pinned_section">مثبّت</string>
     <string name="group_ungrouped">غير مجمّع</string>
     <string name="subscription_posts_empty">لا توجد منشورات خلال آخر 30 يومًا</string>
-    <string name="player_settings_minimize_to_audio_bar_title">تصغير إلى شريط الصوت</string>
-    <string name="player_settings_minimize_to_audio_bar_subtitle">تستمر الفيديوهات المصغّرة في التشغيل صوتيًا فقط</string>
+    <string name="player_settings_minimize_to_audio_bar_title">التصغير إلى شريط صغير</string>
+    <string name="player_settings_minimize_to_audio_bar_subtitle">يُبقي المشغل المصغّر الموسيقى قيد التشغيل</string>
     <string name="player_settings_ambient_glow">توهج محيطي</string>
     <string name="player_settings_ambient_glow_subtitle">توهج ألوان الفيديو حول المشغّل</string>
     <string name="tv_rail_now_playing">يُعرض الآن</string>
@@ -3595,7 +3595,7 @@
     <string name="player_settings_spherical_motion">حرّك هاتفك لاستكشاف ما حولك</string>
     <string name="player_settings_spherical_motion_summary">سحب الفيديو يعمل دائمًا</string>
     <string name="disk_read_ahead_title">التخزين المؤقت المسبق على القرص</string>
-    <string name="disk_read_ahead_summary">يحفظ الأجزاء التالية من الفيديو في ذاكرة التخزين المؤقت</string>
+    <string name="disk_read_ahead_summary">يحفظ الجزء التالي من المقطع في الذاكرة</string>
     <string name="disk_read_ahead_footer">يُبقي الموسيقى قيد التشغيل عند انقطاع الاتصال</string>
     <plurals name="disk_read_ahead_minutes">
         <item quantity="zero">%1$d دقيقة</item>
@@ -3799,7 +3799,7 @@
     <string name="ai_music_attribution_soul_summary">رخصة CC BY 4.0، مع تعديلات من Music Lite</string>
     <string name="ai_music_attribution_blocker_title">قائمة الموسيقى من Spotify AI Blocker</string>
     <string name="ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
-    <string name="settings_pause_video_muted_title">إيقاف الفيديو مؤقتًا عند كتم الصوت</string>
+    <string name="settings_pause_video_muted_title">الإيقاف المؤقت عند كتم الصوت</string>
     <string name="lyrics_repeat_count">(×%1$d)</string>
     <string name="chat_replay">إعادة تشغيل الدردشة</string>
     <string name="translate">ترجمة</string>
