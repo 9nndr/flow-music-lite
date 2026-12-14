@@ -32,12 +32,6 @@ fun PlayerTopBar(
     contentColor: Color = Color.White,
     modeSwitch: (@Composable () -> Unit)? = null,
 ) {
-    val elsewhere: String? = null
-    val castTo =
-        cast.device
-            .collectAsStateWithLifecycle()
-            .value
-            ?.friendlyName
     CenterAlignedTopAppBar(
         title = {
             if (modeSwitch != null) {
@@ -55,7 +49,7 @@ fun PlayerTopBar(
                         color = contentColor.copy(alpha = 0.9f),
                     )
                     Text(
-                        text = (elsewhere ?: castTo)?.let { stringResource(R.string.play_on_playing_on, it) } ?: playingFrom,
+                        text = playingFrom,
                         style = MaterialTheme.typography.bodyMedium,
                         color = contentColor.copy(alpha = 0.7f),
                         maxLines = 1,

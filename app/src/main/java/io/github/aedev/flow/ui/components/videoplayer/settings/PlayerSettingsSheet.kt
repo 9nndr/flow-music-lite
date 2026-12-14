@@ -161,7 +161,6 @@ fun SettingsMenuDialog(
                         },
                         onCastClick = { leaveFor(onCastClick) },
                         onPipClick = { sheetState.dismiss(onPipClick) },
-                        onSleepTimerClick = { leaveFor(onSleepTimerClick) },
                         onStatsForNerds = { leaveFor(onStatsForNerds) },
                         onLoopToggle = onLoopToggle,
                         onAutoplayToggle = onAutoplayToggle,

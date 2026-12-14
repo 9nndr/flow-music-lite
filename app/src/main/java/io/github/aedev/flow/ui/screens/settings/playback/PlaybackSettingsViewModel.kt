@@ -288,8 +288,6 @@ class PlaybackSettingsViewModel
 
         fun setControlsWhileLoading(value: Boolean) = write { preferences.setShowControlsWhileLoading(value) }
 
-        fun setCastButton(value: Boolean) = write { preferences.setOverlayCastEnabled(value) }
-
         fun setCaptionsButton(value: Boolean) = write { preferences.setOverlayCcEnabled(value) }
 
         fun setPipButton(value: Boolean) =
@@ -299,8 +297,6 @@ class PlaybackSettingsViewModel
             }
 
         fun setAutoplayButton(value: Boolean) = write { preferences.setOverlayAutoplayEnabled(value) }
-
-        fun setSleepTimerButton(value: Boolean) = write { preferences.setOverlaySleepTimerEnabled(value) }
 
         fun setLockButton(value: Boolean) = write { preferences.setOverlayLockModeEnabled(value) }
 
