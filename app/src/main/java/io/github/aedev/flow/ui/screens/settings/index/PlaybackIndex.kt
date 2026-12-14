@@ -24,24 +24,6 @@ internal object PlaybackIndex {
             section = R.string.playback_header,
             destination = page,
         )
-    val openFullscreen =
-        SettingEntry(
-            key = "playback.open_fullscreen",
-            title = R.string.player_settings_open_fullscreen,
-            summary = R.string.player_settings_open_fullscreen_subtitle,
-            section = R.string.playback_header,
-            destination = page,
-        )
-    val tiltFullscreen =
-        SettingEntry(
-            key = "playback.tilt_fullscreen",
-            title = R.string.player_settings_tilt_fullscreen,
-            summary = R.string.player_settings_tilt_fullscreen_subtitle,
-            keywords = R.string.settings_keywords_tilt_fullscreen,
-            section = R.string.playback_header,
-            destination = page,
-            availability = SettingAvailability.NotOnTv,
-        )
     val autoplay =
         SettingEntry(
             key = "playback.autoplay",
@@ -60,22 +42,6 @@ internal object PlaybackIndex {
             section = R.string.playback_header,
             destination = page,
         )
-    val pauseVideoWhenMuted =
-        SettingEntry(
-            key = "playback.pause_video_when_muted",
-            title = R.string.settings_pause_video_muted_title,
-            summary = R.string.settings_pause_music_muted_summary,
-            section = R.string.playback_header,
-            destination = page,
-        )
-    val speedPerChannel =
-        SettingEntry(
-            key = "playback.speed_per_channel",
-            title = R.string.settings_speed_per_channel_title,
-            summary = R.string.settings_speed_per_channel_summary,
-            section = R.string.settings_section_speed,
-            destination = page,
-        )
     val speedPresets =
         SettingEntry(
             key = "playback.speed_presets",
@@ -84,127 +50,12 @@ internal object PlaybackIndex {
             revealVia = "playback.custom_speeds",
             destination = page,
         )
-    val longPressSpeed =
-        SettingEntry(
-            key = "playback.long_press_speed",
-            title = R.string.player_appearance_long_press_speed_title,
-            keywords = R.string.settings_keywords_gestures,
-            section = R.string.settings_section_speed,
-            destination = page,
-            availability = SettingAvailability.NotOnTv,
-        )
     val normalizeVolume =
         SettingEntry(
             key = "playback.normalize_volume",
             title = R.string.player_settings_normalize_volume,
             summary = R.string.player_settings_normalize_volume_summary,
             section = R.string.eq_settings_section,
-            destination = page,
-        )
-    val captionsButton =
-        SettingEntry(
-            key = "playback.captions_button",
-            title = R.string.player_settings_overlay_cc,
-            summary = R.string.player_settings_overlay_cc_subtitle,
-            keywords = R.string.settings_keywords_captions,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val pipButton =
-        SettingEntry(
-            key = "playback.pip_button",
-            title = R.string.player_settings_overlay_pip,
-            summary = R.string.player_settings_overlay_pip_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val autoplayButton =
-        SettingEntry(
-            key = "playback.autoplay_button",
-            title = R.string.player_settings_overlay_autoplay,
-            summary = R.string.player_settings_overlay_autoplay_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val lockButton =
-        SettingEntry(
-            key = "playback.lock_button",
-            title = R.string.player_settings_overlay_lock_mode,
-            summary = R.string.player_settings_overlay_lock_mode_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-            availability = SettingAvailability.NotOnTv,
-        )
-    val speedIndicator =
-        SettingEntry(
-            key = "playback.speed_indicator",
-            title = R.string.player_settings_overlay_speed_indicator,
-            summary = R.string.player_settings_overlay_speed_indicator_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val commentsButton =
-        SettingEntry(
-            key = "playback.comments_button",
-            title = R.string.player_settings_overlay_comments,
-            summary = R.string.player_settings_overlay_comments_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val sponsorBlockButton =
-        SettingEntry(
-            key = "playback.sponsorblock_button",
-            title = R.string.player_settings_overlay_sponsorblock,
-            summary = R.string.player_settings_overlay_sponsorblock_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val nextPrevButtons =
-        SettingEntry(
-            key = "playback.next_prev_buttons",
-            title = R.string.player_settings_overlay_next_prev,
-            summary = R.string.player_settings_overlay_next_prev_subtitle,
-            keywords = R.string.settings_keywords_next_prev,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val continueWatchingMiniPlayer =
-        SettingEntry(
-            key = "playback.continue_watching_mini_player",
-            title = R.string.player_settings_mini_player_continue_watching_title,
-            summary = R.string.player_settings_mini_player_continue_watching_subtitle,
-            section = R.string.settings_section_pip,
-            destination = page,
-        )
-    val minimizeToAudioBar =
-        SettingEntry(
-            key = "playback.minimize_to_audio_bar",
-            title = R.string.player_settings_minimize_to_audio_bar_title,
-            summary = R.string.player_settings_minimize_to_audio_bar_subtitle,
-            section = R.string.settings_section_pip,
-            destination = page,
-        )
-    val restoreMusicMiniPlayer =
-        SettingEntry(
-            key = "playback.restore_music_mini_player",
-            title = R.string.content_settings_restored_music_mini_player_title,
-            summary = R.string.content_settings_restored_music_mini_player_subtitle,
-            section = R.string.settings_section_pip,
-            destination = page,
-        )
-    val openMusicPlayerOnPlay =
-        SettingEntry(
-            key = "playback.open_music_player_on_play",
-            title = R.string.settings_open_music_player_on_play_title,
-            summary = R.string.settings_open_music_player_on_play_summary,
-            section = R.string.settings_section_pip,
-            destination = page,
-        )
-    val audioLanguage =
-        SettingEntry(
-            key = "playback.audio_language",
-            title = R.string.player_settings_audio_language,
-            section = R.string.settings_section_language_captions,
             destination = page,
         )
     val musicNormalizeVolume =
@@ -223,44 +74,18 @@ internal object PlaybackIndex {
             section = R.string.settings_section_music,
             destination = page,
         )
-    val musicVideoSwitch =
-        SettingEntry(
-            key = "playback.music_video_switch",
-            title = R.string.settings_music_video_switch_title,
-            summary = R.string.settings_music_video_switch_summary,
-            section = R.string.settings_section_music,
-            destination = page,
-        )
 
     val all =
         listOf(
             backgroundPlay,
             keepPlayingAfterSwipe,
-            openFullscreen,
-            tiltFullscreen,
             autoplay,
             queueAutoplay,
-            pauseVideoWhenMuted,
             normalizeVolume,
-            speedPerChannel,
             speedPresets,
-            longPressSpeed,
         ) +
             PlaybackGesturesIndex.all +
             listOf(
-                captionsButton,
-                pipButton,
-                autoplayButton,
-                lockButton,
-                speedIndicator,
-                commentsButton,
-                sponsorBlockButton,
-                nextPrevButtons,
-                continueWatchingMiniPlayer,
-                minimizeToAudioBar,
-                restoreMusicMiniPlayer,
-                openMusicPlayerOnPlay,
-                audioLanguage,
             ) +
             listOf(
                 musicNormalizeVolume,
@@ -268,7 +93,6 @@ internal object PlaybackIndex {
             PlaybackCrossfadeIndex.all +
             listOf(
                 resumeFromHeadphones,
-                musicVideoSwitch,
             ) +
             PlaybackLyricsIndex.all
 }
