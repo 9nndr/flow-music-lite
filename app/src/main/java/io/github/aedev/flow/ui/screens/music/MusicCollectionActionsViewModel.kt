@@ -20,7 +20,7 @@ import javax.inject.Inject
 private const val FETCH_TIMEOUT_MS = 12_000L
 
 /** How an album or playlist starts from its menu. */
-enum class CollectionPlayMode { Play, Shuffle, Radio }
+enum class CollectionPlayMode { Play, Shuffle }
 
 /**
  * An album or playlist menu's actions: play it, shuffle it or start a radio from it, and keep it in
@@ -71,7 +71,7 @@ class MusicCollectionActionsViewModel
                     val tracks = fetch(item)?.tracks.orEmpty()
                     check(tracks.isNotEmpty()) { "No tracks for ${item.id}" }
                     val queue = if (mode == CollectionPlayMode.Shuffle) tracks.shuffled() else tracks
-                    start(queue.first(), if (mode == CollectionPlayMode.Radio) emptyList() else queue, mode == CollectionPlayMode.Radio)
+                    start(queue.first(), queue, false)
                 }
             }
         }

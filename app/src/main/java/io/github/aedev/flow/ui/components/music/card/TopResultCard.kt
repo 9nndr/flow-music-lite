@@ -66,7 +66,6 @@ fun TopResultCard(
     item: YTItem,
     onClick: () -> Unit,
     onShuffleClick: () -> Unit,
-    onRadioClick: () -> Unit,
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     onMenuClick: (() -> Unit)? = null,
@@ -173,36 +172,6 @@ fun TopResultCard(
                             Spacer(modifier = Modifier.width(ButtonDefaults.iconSpacingFor(buttonHeight)))
                             Text(
                                 text = stringResource(R.string.shuffle),
-                                style = ButtonDefaults.textStyleFor(buttonHeight),
-                            )
-                        }
-                    }) {}
-                    customItem({
-                        val interaction = remember { MutableInteractionSource() }
-                        Button(
-                            onClick = onRadioClick,
-                            shapes = ButtonDefaults.shapesFor(buttonHeight),
-                            colors =
-                                ButtonDefaults.buttonColors(
-                                    containerColor = colors.tonalContainer,
-                                    contentColor = colors.onContainer,
-                                ),
-                            interactionSource = interaction,
-                            contentPadding = ButtonDefaults.contentPaddingFor(buttonHeight, hasStartIcon = true),
-                            modifier =
-                                Modifier
-                                    .weight(1f)
-                                    .heightIn(min = buttonHeight)
-                                    .animateWidth(interaction),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Radio,
-                                contentDescription = null,
-                                modifier = Modifier.size(ButtonDefaults.iconSizeFor(buttonHeight)),
-                            )
-                            Spacer(modifier = Modifier.width(ButtonDefaults.iconSpacingFor(buttonHeight)))
-                            Text(
-                                text = stringResource(R.string.radio),
                                 style = ButtonDefaults.textStyleFor(buttonHeight),
                             )
                         }

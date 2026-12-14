@@ -27,7 +27,6 @@ internal fun ArtistRoute(
     onArtistClick: (String) -> Unit,
     onSeeAllClick: (browseId: String, params: String?) -> Unit,
     onPlayWatchPlaylist: suspend (playlistId: String, params: String?) -> Boolean,
-    onStartRadio: (MusicTrack) -> Unit,
     musicViewModel: MusicViewModel = sharedMusicViewModel(),
     downloads: ArtistDownloadsViewModel = hiltViewModel(),
 ) {
@@ -79,7 +78,6 @@ internal fun ArtistRoute(
                 onFollowClick = { musicViewModel.toggleFollowArtist(details) },
                 onSeeAllClick = onSeeAllClick,
                 onPlayWatchPlaylist = onPlayWatchPlaylist,
-                onStartRadio = onStartRadio,
                 topSongsProgress = downloadProgress[details.channelId],
                 onDownloadTopSongs = {
                     downloads.downloadTopSongs(details.channelId, details.topTracks, uiState.downloadedTrackIds)

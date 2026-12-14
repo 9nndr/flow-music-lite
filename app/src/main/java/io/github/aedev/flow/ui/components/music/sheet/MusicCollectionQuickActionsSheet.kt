@@ -81,11 +81,6 @@ fun MusicCollectionQuickActionsSheet(
                     label = stringResource(R.string.shuffle),
                     onClick = { play(CollectionPlayMode.Shuffle) },
                 ),
-                QuickPrimaryAction(
-                    icon = Icons.Outlined.Radio,
-                    label = stringResource(R.string.start_radio),
-                    onClick = { play(CollectionPlayMode.Radio) },
-                ),
             ),
         )
         val savedLabel = stringResource(R.string.saved_to_library)

@@ -252,10 +252,6 @@ internal fun NavGraphBuilder.musicRoutes(
                     if (played) onMusicStarted()
                 }
             },
-            onStartRadio = { track ->
-                musicPlayerViewModel.startRadio(track)
-                onMusicStarted()
-            },
         )
     }
 

@@ -80,13 +80,12 @@ private val StartingStrokeWidth = 2.dp
 private const val COLLAPSED_BIO_LINES = 3
 
 /** The queues the artist page fetches before playing, so the tapped button can show it is working. */
-enum class ArtistQueue { SHUFFLE, RADIO }
+enum class ArtistQueue { SHUFFLE }
 
 /**
  * The artist page header: a full-bleed portrait ending in the extra-extra-large bottom corners,
  * the name below it so no text ever sits on the photo, then one row of actions, each one tap:
  * Subscribe, Radio, Shuffle and a round Play. The audience figures follow the actions. Everything
- * reads the page scheme the portrait seeded. A null [onRadioClick] leaves Radio out.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -96,7 +95,6 @@ fun ArtistHero(
     onFollowClick: () -> Unit,
     onPlayClick: () -> Unit,
     onShuffleClick: () -> Unit,
-    onRadioClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -180,14 +178,6 @@ fun ArtistHero(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val busy = startingQueue != null
-                if (onRadioClick != null) {
-                    ArtistQueueButton(
-                        icon = Icons.Rounded.Radio,
-                        label = stringResource(R.string.start_radio),
-                        starting = startingQueue == ArtistQueue.RADIO,
-                        onClick = { if (!busy) onRadioClick() },
-                    )
-                }
                 ArtistQueueButton(
                     icon = Icons.Rounded.Shuffle,
                     label = stringResource(R.string.shuffle),

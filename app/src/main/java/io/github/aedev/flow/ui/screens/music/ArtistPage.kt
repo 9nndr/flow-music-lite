@@ -77,7 +77,6 @@ internal fun ArtistPage(
     knownRelatedArtistIds: Set<String> = emptySet(),
     onSeeAllClick: (String, String?) -> Unit = { _, _ -> },
     onPlayWatchPlaylist: suspend (playlistId: String, params: String?) -> Boolean = { _, _ -> false },
-    onStartRadio: (MusicTrack) -> Unit = {},
     aiNotice: ArtistAiNotice? = null,
     onShowAiArtist: () -> Unit = {},
     topSongsProgress: Float? = null,
@@ -190,14 +189,6 @@ internal fun ArtistPage(
                                 if (topTracks.isNotEmpty()) onTrackClick(topTracks.random(), topTracks.shuffled())
                             }
                         },
-                        onRadioClick =
-                            artistDetails.radioPlaylistId?.let { radioId ->
-                                {
-                                    playWatchPlaylist(ArtistQueue.RADIO, radioId, artistDetails.radioParams) {
-                                        topTracks.firstOrNull()?.let(onStartRadio)
-                                    }
-                                }
-                            },
                     )
                 }
 

@@ -232,11 +232,6 @@ internal fun MusicSearchBody(
                                             playArtistTracks(topItem, shuffle = true, artistSourceTemplate.format(topItem.title))
                                         }
                                     },
-                                    onRadioClick = {
-                                        if (topItem is ArtistItem) {
-                                            playArtistTracks(topItem, shuffle = false, artistSourceTemplate.format(topItem.title))
-                                        }
-                                    },
                                     onLongClick = menuActionFor(topItem),
                                     onMenuClick = menuActionFor(topItem),
                                 )

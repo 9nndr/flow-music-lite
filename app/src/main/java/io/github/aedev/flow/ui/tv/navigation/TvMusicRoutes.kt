@@ -57,7 +57,6 @@ internal fun NavGraphBuilder.tvMusicRoutes(
                 onArtistClick = { navController.navigate(TvRoutes.musicArtist(it)) },
                 onSeeAllClick = { browseId, params -> navController.navigate(TvRoutes.artistItems(artistChannelId, browseId, params)) },
                 onPlayWatchPlaylist = musicPlayerViewModel::playWatchPlaylist,
-                onStartRadio = musicPlayerViewModel::startRadio,
             )
         }
     }

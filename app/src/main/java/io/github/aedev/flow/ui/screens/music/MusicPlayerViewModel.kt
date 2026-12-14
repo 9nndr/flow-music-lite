@@ -83,7 +83,6 @@ class MusicPlayerViewModel
         private var isInitialized = false
         private var loadTrackJob: kotlinx.coroutines.Job? = null
         private val seekGuard = MusicSeekGuard()
-        private val radioSwitch = MusicRadioSwitch(viewModelScope, _uiState, playerPreferences)
         private val playStart = MusicPlayStart(downloadManager, viewHistory, playerPreferences, playlistRepository)
         private val lyrics =
             MusicPlayerLyrics(
@@ -234,17 +233,6 @@ class MusicPlayerViewModel
                 }
             }
 
-            viewModelScope.launch {
-                EnhancedMusicPlayerManager.automixItems.collect { automix ->
-                    _uiState.update { it.copy(autoplaySuggestions = automix) }
-                }
-            }
-
-            viewModelScope.launch {
-                EnhancedMusicPlayerManager.radioLoading.collect { loading ->
-                    _uiState.update { it.copy(isRadioLoading = loading) }
-                }
-            }
         }
 
         private var favoriteJob: Job? = null
@@ -355,11 +343,6 @@ class MusicPlayerViewModel
                         )
                     }
 
-                    // Flagged as late as possible: the service consumes the seed on the next
-                    // playlist change, and an unrelated advance during the lookup above would
-                    // otherwise eat it.
-                    EnhancedMusicPlayerManager.pendingRadioSeedId = track.videoId.takeIf { asRadio }
-
                     withContext(kotlinx.coroutines.Dispatchers.Main) {
                         EnhancedMusicPlayerManager.playTrack(
                             track = track,
@@ -422,18 +405,6 @@ class MusicPlayerViewModel
             val tracks = musicBrain.onRepeatShelf().shuffled()
             loadAndPlayTrack(tracks.firstOrNull() ?: return, tracks, sourceName)
         }
-
-        /**
-         * Starts a station seeded from this track alone. The seed is flagged for the service,
-         * which would otherwise read a track taken from the playing queue as an in-queue skip
-         * and leave the previous station running.
-         */
-        fun startRadio(track: MusicTrack) {
-            loadAndPlayTrack(track, asRadio = true)
-        }
-
-        /** Local files have no InnerTube seed, so no station can be built from one. */
-        fun canStartRadio(track: MusicTrack): Boolean = !isLocalMediaId(track.videoId)
 
         fun togglePlayPause() {
             EnhancedMusicPlayerManager.togglePlayPause()
