@@ -69,22 +69,22 @@
     <string name="library_watch_later_label">Watch Later</string>
     <string name="library_downloads_label">Downloads</string>
     <string name="library_local_media_label">Local media</string>
-    <string name="library_local_media_subtitle">Play videos and music on this device</string>
+    <string name="library_local_media_subtitle">Play music stored on this device</string>
     <string name="local_media_title">Local media</string>
     <string name="local_media_empty_title">No %1$s found</string>
-    <string name="local_media_empty_body">Videos and music stored on this device will appear here.</string>
+    <string name="local_media_empty_body">Music stored on this device will appear here.</string>
     <string name="local_media_permission_title">Permission needed</string>
-    <string name="local_media_permission_body">Allow access to your media so Music Lite can find and play local videos and music.</string>
+    <string name="local_media_permission_body">Allow access to your media so Music Lite can find and play local music.</string>
     <string name="local_media_grant">Grant access</string>
     <string name="library_settings_data_header"><![CDATA[Settings & Data]]></string>
     <string name="about">About</string>
     <string name="clear_all">Clear All</string>
     <string name="clear_watch_history_alert_title">Clear watch history?</string>
-    <string name="clear_watch_history_alert_body">This will remove all videos from your watch history. This action cannot be undone.</string>
+    <string name="clear_watch_history_alert_body">This will remove all songs from your listening history. This action cannot be undone.</string>
     <string name="clear">Clear</string>
     <string name="cancel">Cancel</string>
-    <string name="empty_watch_history">No Watch History</string>
-    <string name="empty_watch_history_body">Videos you watch will appear here</string>
+    <string name="empty_watch_history">No listening history</string>
+    <string name="empty_watch_history_body">Songs you listen to will appear here</string>
     <string name="search_watch_history">Search watch history</string>
     <string name="history_filter_all_years">All years</string>
     <string name="history_sort_newest">Newest first</string>
@@ -564,8 +564,8 @@
     <string name="downloads_find_earlier_running">Searching…</string>
     <string name="play_all">Play all</string>
     <string name="remove_from_watch_later">Remove from Watch Later</string>
-    <string name="no_videos_saved">No videos saved</string>
-    <string name="no_videos_saved_body">Videos you save to watch later will appear here</string>
+    <string name="no_videos_saved">No saved songs</string>
+    <string name="no_videos_saved_body">Songs you save will appear here</string>
     <!-- Search Screen -->
     <string name="search_hint">Search</string>
     <string name="search_videos_channels_placeholder">Search videos, channels...</string>
@@ -644,7 +644,7 @@
     <string name="note_insert_time">Insert %1$s</string>
     <string name="note_at_time">Note at %1$s</string>
     <string name="notes_title">Notes</string>
-    <string name="notes_library_subtitle">Your notes on videos and channels</string>
+    <string name="notes_library_subtitle">Your notes on songs and artists</string>
     <plurals name="notes_count">
         <item quantity="one">%d note</item>
         <item quantity="other">%d notes</item>
@@ -1323,7 +1323,7 @@
     <string name="cache_size_mb_value">%1$s MB</string>
     <string name="cache_size_gb_value">%1$s GB</string>
     <string name="buffer_cache_size_link">Cache size</string>
-    <string name="buffer_cache_size_link_summary">How much video and music Music Lite keeps on disk</string>
+    <string name="buffer_cache_size_link_summary">How much music Music Lite keeps on disk</string>
     <string name="btn_back">Back</string>
     <string name="back">Back</string>
     <string name="btn_close">Close</string>
@@ -1373,7 +1373,7 @@
     <string name="bedtime_reminder_title">Bedtime Reminder</string>
     <string name="bedtime_reminder_subtitle">Get notified when it\'s time to sleep</string>
     <string name="break_reminder_title">Break Reminder</string>
-    <string name="break_reminder_subtitle">Take regular breaks while watching</string>
+    <string name="break_reminder_subtitle">Take regular breaks while listening</string>
     <string name="daily_limit_title">Daily limit</string>
     <string name="daily_limit_subtitle">Pause videos after a set time each day</string>
     <string name="daily_limit_time_title">Limit</string>
@@ -1622,7 +1622,7 @@
     <string name="delete_playlist_action">Delete playlist</string>
     <string name="remove_from_playlist_action">Remove from playlist</string>
     <string name="playlist_empty_title">This playlist is empty</string>
-    <string name="playlist_empty_desc">Add videos from the video player\nto build your playlist</string>
+    <string name="playlist_empty_desc">Add songs from your library\nto build your playlist</string>
     <string name="playlist_downloads_queued">Queued %1$d/%2$d downloads</string>
     <string name="playlist_download_queue_empty">Could not queue any downloads from this playlist</string>
     <string name="delete_playlist_dialog_title">Delete playlist?</string>
@@ -2073,15 +2073,15 @@
     <string name="delete_download_dialog_title">Delete download?</string>
     <string name="delete_download_dialog_text">%1$s will be removed from this device.</string>
     <string name="library_empty_title">Your library is empty</string>
-    <string name="library_empty_body">Videos and music you watch, like, save or download will collect here.</string>
+    <string name="library_empty_body">Music you like, save or download will collect here.</string>
     <string name="playlist_load_failed">Could not load this playlist</string>
     <string name="youtube_page_unavailable">YouTube says this page is not available</string>
-    <string name="playlist_unavailable_hidden">Unavailable videos are hidden</string>
+    <string name="playlist_unavailable_hidden">Unavailable songs are hidden</string>
     <plurals name="playlist_loading_all">
         <item quantity="one">Loading %1$d video</item>
         <item quantity="other">Loading all %1$d videos</item>
     </plurals>
-    <string name="playlist_loading_all_unknown">Loading all videos</string>
+    <string name="playlist_loading_all_unknown">Loading all songs</string>
     <plurals name="playlist_download_new">
         <item quantity="one">Download %1$d new video</item>
         <item quantity="other">Download %1$d new videos</item>
@@ -2750,8 +2750,8 @@
     <string name="local_filter_unwatched">Unwatched</string>
     <string name="local_view_all">All</string>
     <string name="local_view_folders">Folders</string>
-    <string name="local_search_hint">Search videos and music</string>
-    <string name="local_continue_watching">Continue watching</string>
+    <string name="local_search_hint">Search music</string>
+    <string name="local_continue_watching">Continue listening</string>
     <string name="local_new_badge">New</string>
     <string name="local_grid_view">Show as grid</string>
     <string name="local_list_view">Show as list</string>
@@ -2760,10 +2760,10 @@
         <item quantity="other">%1$d files hidden</item>
     </plurals>
     <string name="local_manage">Manage</string>
-    <string name="local_partial_access_title">Music Lite can see only the videos you picked</string>
-    <string name="local_partial_access_body">Allow access to all videos to see the rest.</string>
+    <string name="local_partial_access_title">Music Lite can see only the files you picked</string>
+    <string name="local_partial_access_body">Allow access to all files to see the rest.</string>
     <string name="local_open_settings">Open settings</string>
-    <string name="local_permission_denied_body">Allow access to videos and music in the app settings to see them here.</string>
+    <string name="local_permission_denied_body">Allow access to music in the app settings to see it here.</string>
     <string name="local_load_failed">Couldn\'t read the files on this device</string>
     <plurals name="local_videos_count">
         <item quantity="one">%1$d video</item>
@@ -2865,7 +2865,7 @@
     <string name="download_collection_remove_body">Its downloads are deleted too, unless another downloaded playlist holds them.</string>
     <string name="download_collection_delete_files">Delete downloads</string>
     <string name="download_collection_keep_files">Keep files</string>
-    <string name="download_merging_audio_video">Merging audio &amp; video…</string>
+    <string name="download_merging_audio_video">Merging…</string>
     <string name="importing_label">Importing %1$s…</string>
     <string name="imported_from_google_takeout">Imported from Google Takeout</string>
     <string name="imported_playlist_fallback">Imported Playlist</string>
@@ -3386,7 +3386,7 @@
     <string name="recap_summary_top_artist">Top artist</string>
     <!-- Playlist search, file export and import -->
     <string name="search_in_playlist">Search in playlist</string>
-    <string name="playlist_search_no_results">No videos match “%1$s”</string>
+    <string name="playlist_search_no_results">No songs match “%1$s”</string>
     <string name="export_playlist_action">Save as file</string>
     <string name="import_playlist_action">Import from file</string>
     <string name="imported_playlist_default_name">Imported playlist</string>
@@ -3405,7 +3405,7 @@
     <string name="playlist_share_failed">Couldn\'t share the playlist</string>
     <string name="playlist_import_not_a_playlist">This file isn\'t a Music Lite playlist</string>
     <string name="playlist_import_too_new">This playlist needs a newer version of Music Lite</string>
-    <string name="playlist_import_empty">This playlist has no videos to import</string>
+    <string name="playlist_import_empty">This playlist has no songs to import</string>
     <string name="playlist_import_unreadable">Couldn\'t read this file</string>
     <plurals name="playlist_imported">
         <item quantity="one">Imported %1$s, %2$d video</item>
@@ -3419,8 +3419,8 @@
     <!-- Liked videos and Liked music built-in playlists -->
     <string name="liked_videos_playlist">Liked videos</string>
     <string name="liked_music_playlist">Liked music</string>
-    <string name="liked_videos_empty_title">No liked videos yet</string>
-    <string name="liked_videos_empty_body">Videos you like show up here</string>
+    <string name="liked_videos_empty_title">No liked songs yet</string>
+    <string name="liked_videos_empty_body">Songs you like show up here</string>
     <string name="remove_selected_likes_text">They will be unliked.</string>
     <string name="liked_video_template">Liked %1$s</string>
     <string name="liked_music_empty_title">No liked songs yet</string>

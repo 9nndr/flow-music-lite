@@ -59,10 +59,7 @@ internal fun DownloadsStorageCard(
             val separator = stringResource(R.string.metadata_separator)
             Text(
                 text =
-                    listOf(
-                        stringResource(R.string.downloads_storage_videos, Formatter.formatShortFileSize(context, videoBytes)),
-                        stringResource(R.string.downloads_storage_music, Formatter.formatShortFileSize(context, musicBytes)),
-                    ).joinToString(" $separator "),
+                    stringResource(R.string.downloads_storage_music, Formatter.formatShortFileSize(context, musicBytes)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

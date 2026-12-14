@@ -168,14 +168,6 @@ internal object PlaybackIndex {
             section = R.string.settings_section_player_buttons,
             destination = page,
         )
-    val autoPip =
-        SettingEntry(
-            key = "playback.auto_pip",
-            title = R.string.player_settings_auto_pip_title,
-            summary = R.string.player_settings_auto_pip_subtitle,
-            section = R.string.settings_section_pip,
-            destination = page,
-        )
     val continueWatchingMiniPlayer =
         SettingEntry(
             key = "playback.continue_watching_mini_player",
@@ -212,23 +204,6 @@ internal object PlaybackIndex {
         SettingEntry(
             key = "playback.audio_language",
             title = R.string.player_settings_audio_language,
-            section = R.string.settings_section_language_captions,
-            destination = page,
-        )
-    val subtitleLanguage =
-        SettingEntry(
-            key = "playback.subtitle_language",
-            title = R.string.player_settings_subtitle_language,
-            keywords = R.string.settings_keywords_captions,
-            section = R.string.settings_section_language_captions,
-            destination = page,
-        )
-    val autoCaptions =
-        SettingEntry(
-            key = "playback.auto_captions",
-            title = R.string.player_settings_auto_enable_subtitles,
-            summary = R.string.player_settings_auto_enable_subtitles_subtitle,
-            keywords = R.string.settings_keywords_captions,
             section = R.string.settings_section_language_captions,
             destination = page,
         )
@@ -281,14 +256,11 @@ internal object PlaybackIndex {
                 commentsButton,
                 sponsorBlockButton,
                 nextPrevButtons,
-                autoPip,
                 continueWatchingMiniPlayer,
                 minimizeToAudioBar,
                 restoreMusicMiniPlayer,
                 openMusicPlayerOnPlay,
                 audioLanguage,
-                subtitleLanguage,
-                autoCaptions,
             ) +
             listOf(
                 musicNormalizeVolume,

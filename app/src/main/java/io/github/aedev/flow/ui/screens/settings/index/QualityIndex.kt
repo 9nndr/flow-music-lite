@@ -46,14 +46,6 @@ internal object QualityIndex {
             R.string.settings_quality_tab_video,
             summary = R.string.settings_quality_remember_summary,
         )
-    val lowerWhenSmall =
-        entry(
-            "video.lower_when_small",
-            R.string.settings_quality_lower_when_small,
-            SettingsTabs.QUALITY_VIDEO,
-            R.string.settings_quality_tab_video,
-            summary = R.string.settings_quality_lower_when_small_summary,
-        )
     val limitFrameRate =
         entry(
             "video.limit_30fps",
@@ -106,7 +98,6 @@ internal object QualityIndex {
             videoMobile,
             meteredWifi,
             rememberVideo,
-            lowerWhenSmall,
             limitFrameRate,
             codec,
             fallbackCodec,

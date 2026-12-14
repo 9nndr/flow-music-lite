@@ -99,15 +99,6 @@ fun HistoryScreen(
                     FlowTopBarOverflow(
                         items =
                             buildList {
-                                if (uiState.shortsEnabled) {
-                                    add(
-                                        FlowTopBarMenuItem(
-                                            label = stringResource(R.string.history_delete_shorts),
-                                            enabled = uiState.historyEntries.any { it.isShort },
-                                            onClick = { showClearShortsDialog = true },
-                                        ),
-                                    )
-                                }
                                 add(
                                     FlowTopBarMenuItem(
                                         label = stringResource(R.string.clear_all),

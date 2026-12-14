@@ -8,8 +8,8 @@
     <string name="library_playlists_label">قوائم التشغيل</string>
     <string name="library_watch_later_label">المشاهدة لاحقا</string>
     <string name="cancel">إلغاء</string>
-    <string name="empty_watch_history">لا يوجد سجل مشاهدة</string>
-    <string name="empty_watch_history_body">الفيديوهات التي شاهدتها ستظهر هنا</string>
+    <string name="empty_watch_history">لا يوجد سجل استماع</string>
+    <string name="empty_watch_history_body">الأغاني التي تستمع إليها ستظهر هنا</string>
     <string name="liked">إعجاب</string>
     <string name="library_downloads_label">التحميلات</string>
     <string name="home_refresh_feed">تحديث الصفحة</string>
@@ -94,8 +94,8 @@
     <string name="empty_downloads">لا يوجد تحميلات بعد</string>
     <string name="play_all">تشغيل الكل</string>
     <string name="remove_from_watch_later">الإزالة من المشاهدة لاحقا</string>
-    <string name="no_videos_saved">لا يوجد فديوهات محفوظه</string>
-    <string name="no_videos_saved_body">الفيديوهات المحفوظة للمشاهدة لاحقا ستظهر هنا</string>
+    <string name="no_videos_saved">لا توجد أغانٍ محفوظة</string>
+    <string name="no_videos_saved_body">الأغاني التي تحفظها ستظهر هنا</string>
     <string name="search_hint">البحث</string>
     <string name="search_videos_channels_placeholder">بحث الفيديوهات، القنوات…</string>
     <string name="recent_searches">البحث السابق</string>
@@ -214,7 +214,7 @@
     <string name="library_saved_shorts_label">الشورتز المحفوظة</string>
     <string name="library_settings_data_header"><![CDATA[الإعدادات والبيانات]]></string>
     <string name="about">حول</string>
-    <string name="clear_watch_history_alert_body">هذا سيزيل كل المقاطع من سجل المشاهدة. لا يمكنك التراجع عن هذا الإجراء.</string>
+    <string name="clear_watch_history_alert_body">هذا سيزيل كل الأغاني من سجل الاستماع. لا يمكنك التراجع عن هذا الإجراء.</string>
     <string name="empty_liked_body">المحتوى الذي أعجبتَ به سيظهر هنا</string>
     <string name="video">فيديو</string>
     <string name="up_next">التالي</string>
@@ -341,7 +341,7 @@
     <string name="bedtime_reminder_title">تذكير قبل النوم</string>
     <string name="bedtime_reminder_subtitle">احصل على إشعار عندما يحين وقت النوم</string>
     <string name="break_reminder_title">تذكير بالإستراحة</string>
-    <string name="break_reminder_subtitle">خذ فترات راحة منتظمة أثناء المشاهدة</string>
+    <string name="break_reminder_subtitle">خذ فترات راحة منتظمة أثناء الاستماع</string>
     <string name="frequency_description">كم مرة يجب أن يتم تذكيرك</string>
     <string name="bedtime_start_title">بداية وقت النوم</string>
     <string name="bedtime_end_title">وقت الاستيقاظ</string>
@@ -435,7 +435,7 @@
     <string name="delete_playlist_action">حذف قائمة التشغيل</string>
     <string name="remove_from_playlist_action">إزالة من قائمة التشغيل</string>
     <string name="playlist_empty_title">قائمة التشغيل هذه فارغة</string>
-    <string name="playlist_empty_desc">أضف مقاطع الفيديو من مشغل الفيديو\nلإنشاء قائمة التشغيل الخاصة بك</string>
+    <string name="playlist_empty_desc">أضف أغاني من مكتبتك\nلإنشاء قائمة التشغيل الخاصة بك</string>
     <string name="delete_playlist_dialog_title">هل تريد حذف قائمة التشغيل؟</string>
     <string name="delete_playlist_dialog_text">سيؤدي هذا إلى حذف \'%1$s\' وجميع مقاطع الفيديو فيه بشكل دائم.</string>
     <string name="onboarding_btn_continue">إستمرار</string>
@@ -949,12 +949,12 @@
     <string name="donation_prompt_later">رُبما لاحقاً</string>
     <string name="donation_prompt_never">لا تظهر مجدداً</string>
     <string name="library_local_media_label">الوسائط المحلية</string>
-    <string name="library_local_media_subtitle">شَغٍل مقاطع الفيديو و الموسيقى على هذا الجهاز</string>
+    <string name="library_local_media_subtitle">شغّل الموسيقى المخزنة على هذا الجهاز</string>
     <string name="local_media_title">الوسائط المحلية</string>
     <string name="local_media_empty_title">لا يوجد %1$s</string>
-    <string name="local_media_empty_body">سَتظهر هنا مقاطع الفيديو والموسيقى المخزنة على هذا الجهاز.</string>
+    <string name="local_media_empty_body">ستظهر هنا الموسيقى المخزنة على هذا الجهاز.</string>
     <string name="local_media_permission_title">الإذن مطلوب</string>
-    <string name="local_media_permission_body">إسمح بالوصول إلى الوسائط الخاصة بك حتى يتمكن Music Lite من العثور على مقاطع الفيديو والموسيقى المحلية وتشغيلها.</string>
+    <string name="local_media_permission_body">اسمح بالوصول إلى الوسائط حتى يتمكن Music Lite من العثور على الموسيقى المحلية وتشغيلها.</string>
     <string name="local_media_grant">منح الوصول</string>
     <string name="history_tab_local_videos">الفيديوهات المحلية</string>
     <string name="history_tab_local_music">الموسيقي المحلية</string>
@@ -1192,7 +1192,7 @@
     <string name="error_failed_to_load_media_invalid_streams">فشل تحميل الوسائط: تدفقات غير صالحة</string>
     <string name="error_playback_retry_hint">حاول مرة أخرى لاحقاً أو تحقق من اتصالك بالشبكة.</string>
     <string name="download_failed_try_again">فشل التنزيل. يرجى المحاولة مرة أخرى.</string>
-    <string name="download_merging_audio_video">دمج الصوت و الفيديو…</string>
+    <string name="download_merging_audio_video">جارٍ الدمج…</string>
     <string name="importing_label">استيراد %1$s…</string>
     <string name="imported_from_google_takeout">مستورد من Google Takeout</string>
     <string name="fallback_more_results">المزيد من النتائج</string>
@@ -1773,7 +1773,7 @@
     <string name="delete_download_dialog_title">هل تريد حذف التحميل؟</string>
     <string name="delete_download_dialog_text">سيتم إزالة %1$s من هذا الجهاز.</string>
     <string name="library_empty_title">المكتبة فارغة</string>
-    <string name="library_empty_body">ستظهر هنا الفيديوهات والموسيقى التي تشاهدها أو تعجبك أو تحفظها أو تنزلها.</string>
+    <string name="library_empty_body">ستظهر هنا الموسيقى التي تعجبك أو تحفظها أو تنزلها.</string>
     <string name="playlist_load_failed">تعذَّر تحميل قائمة التشغيل</string>
     <string name="library_settings_subtitle">التشغيل، والتنزيلات، والمظهر، والبيانات</string>
     <string name="music_search_no_results">لا توجد نتائج لـ \"%1$s\"</string>
@@ -2195,8 +2195,8 @@
     <string name="local_filter_unwatched">لم تتم مشاهدته</string>
     <string name="local_view_all">الكل</string>
     <string name="local_view_folders">المجلدات</string>
-    <string name="local_search_hint">البحث عن الفيديوهات والموسيقى</string>
-    <string name="local_continue_watching">‎متابعة المشاهدة</string>
+    <string name="local_search_hint">البحث في الموسيقى</string>
+    <string name="local_continue_watching">متابعة الاستماع</string>
     <string name="local_new_badge">جديد</string>
     <string name="local_grid_view">عرض كشبكة</string>
     <string name="local_list_view">عرض كقائمة</string>
@@ -2209,10 +2209,10 @@
         <item quantity="other">تم إخفاء %1$d ملف</item>
     </plurals>
     <string name="local_manage">إدارة</string>
-    <string name="local_partial_access_title">يمكن لـ Music Lite رؤية الفيديوهات التي اخترتها فقط</string>
-    <string name="local_partial_access_body">اسمح بالوصول إلى جميع الفيديوهات لرؤية البقية.</string>
+    <string name="local_partial_access_title">يمكن لـ Music Lite رؤية الملفات التي اخترتها فقط</string>
+    <string name="local_partial_access_body">اسمح بالوصول إلى جميع الملفات لرؤية البقية.</string>
     <string name="local_open_settings">فتح الإعدادات</string>
-    <string name="local_permission_denied_body">‎اسمح بالوصول إلى الفيديوهات والموسيقى من إعدادات التطبيق لعرضها هنا.</string>
+    <string name="local_permission_denied_body">اسمح بالوصول إلى الموسيقى من إعدادات التطبيق لعرضها هنا.</string>
     <string name="local_load_failed">تعذّرت قراءة الملفات على هذا الجهاز</string>
     <plurals name="local_videos_count">
         <item quantity="zero">لا توجد فيديوهات</item>
@@ -2623,7 +2623,7 @@
     <string name="recap_summary_top_channel">أكثر قناة مشاهدةً</string>
     <string name="recap_summary_top_artist">أكثر فنان استماعًا</string>
     <string name="search_in_playlist">البحث في قائمة التشغيل</string>
-    <string name="playlist_search_no_results">لا توجد فيديوهات تطابق «%1$s»</string>
+    <string name="playlist_search_no_results">لا توجد أغانٍ تطابق «%1$s»</string>
     <string name="export_playlist_action">‏حفظ كملف</string>
     <string name="import_playlist_action">استيراد من ملف</string>
     <string name="imported_playlist_default_name">قائمة تشغيل مستوردة</string>
@@ -2632,12 +2632,12 @@
     <string name="playlist_share_failed">تعذّرت مشاركة قائمة التشغيل</string>
     <string name="playlist_import_not_a_playlist">هذا الملف ليس قائمة تشغيل لـ Music Lite</string>
     <string name="playlist_import_too_new">تحتاج قائمة التشغيل هذه إلى إصدار أحدث من Music Lite</string>
-    <string name="playlist_import_empty">لا توجد فيديوهات في قائمة التشغيل هذه لاستيرادها</string>
+    <string name="playlist_import_empty">لا توجد أغانٍ في قائمة التشغيل هذه لاستيرادها</string>
     <string name="playlist_import_unreadable">تعذّر قراءة هذا الملف</string>
     <string name="liked_videos_playlist">الفيديوهات التي أعجبتك</string>
     <string name="liked_music_playlist">الموسيقى التي أعجبتك</string>
-    <string name="liked_videos_empty_title">لا توجد فيديوهات أعجبتك بعد</string>
-    <string name="liked_videos_empty_body">ستظهر هنا الفيديوهات التي تعجبك</string>
+    <string name="liked_videos_empty_title">لا توجد أغانٍ أعجبتك بعد</string>
+    <string name="liked_videos_empty_body">ستظهر هنا الأغاني التي تعجبك</string>
     <string name="remove_selected_likes_text">سيتم إلغاء الإعجاب بها.</string>
     <string name="liked_video_template">%1$s التي أعجبتك</string>
     <string name="liked_music_empty_title">لا توجد أغانٍ أعجبتك بعد</string>
@@ -2992,7 +2992,7 @@
     <string name="note_insert_time">إدراج %1$s</string>
     <string name="note_at_time">ملاحظة عند %1$s</string>
     <string name="notes_title">الملاحظات</string>
-    <string name="notes_library_subtitle">ملاحظاتك على الفيديوهات والقنوات</string>
+    <string name="notes_library_subtitle">ملاحظاتك على الأغاني والفنانين</string>
     <plurals name="notes_count">
         <item quantity="zero">لا توجد ملاحظات</item>
         <item quantity="one">ملاحظة واحدة</item>
@@ -3244,7 +3244,7 @@
     <string name="filter_episodes">الحلقات</string>
     <string name="filter_profiles">الملفات الشخصية</string>
     <string name="subtitle_profile">الملف الشخصي</string>
-    <string name="playlist_unavailable_hidden">يتم إخفاء الفيديوهات غير المتاحة</string>
+    <string name="playlist_unavailable_hidden">يتم إخفاء الأغاني غير المتاحة</string>
     <string name="error_members_or_paid">فيديو للأعضاء فقط أو فيديو مدفوع</string>
     <string name="error_members_or_paid_hint">يحتاج هذا الفيديو إلى عضوية في القناة أو عملية شراء على YouTube.</string>
     <string name="error_rate_limited">يقيّد YouTube هذه الشبكة</string>
@@ -3415,7 +3415,7 @@
     <string name="cache_size_mb_value">%1$s ميجابايت</string>
     <string name="cache_size_gb_value">%1$s جيجابايت</string>
     <string name="buffer_cache_size_link">حجم التخزين المؤقت</string>
-    <string name="buffer_cache_size_link_summary">حجم مساحة التخزين التي يشغلها الفيديو والموسيقى المحفوظان في Music Lite</string>
+    <string name="buffer_cache_size_link_summary">حجم مساحة التخزين التي تشغلها الموسيقى في Music Lite</string>
     <string name="settings_crossfade_albums_title">إبقاء الألبومات بدون فجوات</string>
     <string name="settings_crossfade_albums_summary">عدم تطبيق التلاشي المتداخل بين مقطوعات الألبوم نفسه</string>
     <string name="settings_keywords_cache">حجم و حدود التخزين المؤقت، التخزين المؤقت للوسائط، التخزين، مساحة القرص</string>
@@ -3915,7 +3915,7 @@
         <item quantity="many">جارٍ تحميل %1$d فيديو</item>
         <item quantity="other">جارٍ تحميل %1$d فيديو</item>
     </plurals>
-    <string name="playlist_loading_all_unknown">جارٍ تحميل كل الفيديوهات</string>
+    <string name="playlist_loading_all_unknown">جارٍ تحميل كل الأغاني</string>
     <plurals name="playlist_download_new">
         <item quantity="zero">تنزيل %1$d فيديو جديد</item>
         <item quantity="one">تنزيل فيديو جديد واحد</item>
