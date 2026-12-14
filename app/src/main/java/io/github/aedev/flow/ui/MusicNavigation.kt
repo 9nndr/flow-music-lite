@@ -46,9 +46,6 @@ internal fun NavGraphBuilder.musicRoutes(
             onSearchClick = {
                 navController.navigate("musicSearch")
             },
-            onOpenVideosClick = {
-                navController.navigate(VIDEOS_ROUTE)
-            },
             onRecognizeClick = {
                 navController.navigate("musicRecognize")
             },

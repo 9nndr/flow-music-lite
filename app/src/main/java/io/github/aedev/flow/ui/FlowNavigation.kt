@@ -14,10 +14,8 @@ import io.github.aedev.flow.data.localmedia.LocalMediaIds
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.music.model.toMusicTrack
 import io.github.aedev.flow.data.music.model.toVideo
-import io.github.aedev.flow.R
 import io.github.aedev.flow.data.shorts.queue.ShortsQueueSource
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
-import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
 import io.github.aedev.flow.ui.components.layout.navigation.MediaNavigator
 import io.github.aedev.flow.ui.components.musicplayer.sheet.MusicPlayerSheetState
 import io.github.aedev.flow.ui.components.settings.LocalNewSettings
@@ -27,7 +25,6 @@ import io.github.aedev.flow.ui.components.videoplayer.PlayerDraggableState
 import io.github.aedev.flow.ui.screens.channel.ChannelScreen
 import io.github.aedev.flow.ui.screens.equalizer.EqualizerScreen
 import io.github.aedev.flow.ui.screens.history.HistoryScreen
-import io.github.aedev.flow.ui.screens.home.HomeScreen
 import io.github.aedev.flow.ui.screens.home.HomeViewModel
 import io.github.aedev.flow.ui.screens.library.LibraryScreen
 import io.github.aedev.flow.ui.screens.music.sharedMusicPlayerViewModel
@@ -226,46 +223,6 @@ fun NavGraphBuilder.flowAppGraph(
                 } else {
                     navController.navigateToTab(searchExitTab(), defaultStartRoute)
                 }
-            },
-        )
-    }
-
-    page(VIDEOS_ROUTE) {
-        // The video section: the app's own video home, opened from the music top bar.
-        HomeScreen(
-            onVideoClick = { video ->
-                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
-            },
-            onOpenPreview = { video, _ ->
-                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
-            },
-            onShortClick = { source ->
-                navController.openShortsOrPlayer(source, disableShortsPlayer)
-            },
-            onSearchClick = {
-                navController.navigate(
-                    searchRoute("", io.github.aedev.flow.data.local.SearchFilter(), 1),
-                )
-            },
-            // Arabic only: the section's own title instead of the app logo, and no chip in another script.
-            titleRes = R.string.tab_videos,
-            showLogoIcon = false,
-            arabicOnlyChips = true,
-            // The video section is videos: the Shorts shelf belongs to Shorts, not here.
-            showShortsShelf = false,
-            // Back to music, the page the videos button sits on, so the two work as a pair.
-            onBack = {
-                if (navController.previousBackStackEntry != null) {
-                    navController.popBackStack()
-                } else {
-                    navController.navigateToTab(FlowTab.Music, defaultStartRoute)
-                }
-            },
-            onNavigateToHistory = {
-                navController.navigate("history")
-            },
-            onOpenShortsFeed = {
-                navController.openShortsOrPlayer(ShortsQueueSource.Feed, disableShortsPlayer)
             },
         )
     }
