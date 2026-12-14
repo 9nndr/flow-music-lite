@@ -73,10 +73,8 @@ fun NavGraphBuilder.flowAppGraph(
     searchIsTab: () -> Boolean = { false },
     showTopBarSearch: () -> Boolean = { true },
 ) {
-    val openSearch: () -> Unit = {
-        // With a Search tab in the bar, the icon opens that tab, so Search keeps its state like any other tab.
-        if (searchIsTab()) navController.navigateToTab(FlowTab.Search, defaultStartRoute) else navController.navigate("search")
-    }
+    // Search is music search: the video search surface is gone.
+    val openSearch: () -> Unit = { navController.navigate("musicSearch") }
 
     // =============================================
     // ONBOARDING (First-time user experience)
@@ -171,57 +169,6 @@ fun NavGraphBuilder.flowAppGraph(
             },
             onSavedShortClick = { video ->
                 navController.openShortsOrPlayer(ShortsQueueSource.Saved(video.id), disableShortsPlayer)
-            },
-        )
-    }
-
-    page(
-        route = SEARCH_ROUTE_PATTERN,
-        arguments =
-            listOf(
-                navArgument(SEARCH_QUERY_ARG) {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument(SEARCH_FILTERS_ARG) {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument(SEARCH_DEPTH_ARG) {
-                    type = NavType.IntType
-                    defaultValue = 1
-                },
-            ),
-    ) { entry ->
-        val depth = entry.arguments?.getInt(SEARCH_DEPTH_ARG) ?: 1
-        // Search owns the whole screen, the way YouTube's does.
-        SearchScreen(
-            onNewSearch = { query, filters ->
-                navController.navigate(searchRoute(query, filters, minOf(depth + 1, MAX_SEARCH_DEPTH))) {
-                    if (depth >= MAX_SEARCH_DEPTH) popUpTo(entry.destination.id) { inclusive = true }
-                }
-            },
-            onVideoClick = { video ->
-                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
-            },
-            onShortsQueue = { source ->
-                navController.openShortsOrPlayer(source, disableShortsPlayer)
-            },
-            onChannelClick = { channel ->
-                mediaNavigator.openChannel(channel.url.ifBlank { channel.id })
-            },
-            onPlaylistClick = { playlist ->
-                navController.navigate("playlist/${playlist.id}")
-            },
-            onBack = {
-                // As the opening tab Search has nothing under it, and Home may be hidden (#1697).
-                if (navController.previousBackStackEntry != null) {
-                    navController.popBackStack()
-                } else {
-                    navController.navigateToTab(searchExitTab(), defaultStartRoute)
-                }
             },
         )
     }

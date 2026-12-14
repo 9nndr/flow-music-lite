@@ -93,7 +93,7 @@ internal class FlowMediaNavigator(
     override fun openSearch(query: String) {
         if (query.isBlank()) return
         beforeNavigate()
-        navController.navigate(searchRoute(query, SearchFilter.DEFAULT, depth = 1))
+        navController.navigate("musicSearch?query=${Uri.encode(query)}")
     }
 
     override fun openEqualizer() {
