@@ -23,7 +23,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
 import io.github.aedev.flow.ui.components.shared.FlowConnectedToggleGroup
 import io.github.aedev.flow.ui.components.shared.FlowToggleOption
-import io.github.aedev.flow.ui.screens.music.MusicCastViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,7 +31,6 @@ fun PlayerTopBar(
     modifier: Modifier = Modifier,
     contentColor: Color = Color.White,
     modeSwitch: (@Composable () -> Unit)? = null,
-    cast: MusicCastViewModel = hiltViewModel(),
 ) {
     val elsewhere: String? = null
     val castTo =
@@ -68,7 +66,6 @@ fun PlayerTopBar(
             }
         },
         actions = {
-            MusicCastButton(cast)
         },
         colors =
             TopAppBarDefaults.centerAlignedTopAppBarColors(

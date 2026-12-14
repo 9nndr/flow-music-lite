@@ -132,7 +132,6 @@ class PlayerPreferences(
         val SUBTITLE_FULLSCREEN_BOTTOM_PADDING = floatPreferencesKey("subtitle_fullscreen_bottom_padding")
         val SUBTITLE_VERTICAL_FULLSCREEN_BOTTOM_PADDING = floatPreferencesKey("subtitle_vertical_fullscreen_bottom_padding")
         val PLAYBACK_SPEED = floatPreferencesKey("playback_speed")
-        val SLEEP_TIMER_CLOSE_APP_ON_EXPIRY = booleanPreferencesKey("sleep_timer_close_app_on_expiry")
         val ORIGINAL_TITLES = booleanPreferencesKey("original_titles")
         val MUSIC_LOUDNESS_NORMALIZATION_ENABLED = booleanPreferencesKey("music_loudness_normalization_enabled")
         val SKIP_SILENCE_ENABLED = booleanPreferencesKey("skip_silence_enabled")
@@ -162,7 +161,6 @@ class PlayerPreferences(
         val MUSIC_ARTWORK_CONTROL_COLORS = booleanPreferencesKey("music_artwork_control_colors")
         val VIDEO_ARTWORK_COLORS = booleanPreferencesKey("video_artwork_colors")
         val MUSIC_PLAIN_CONTROL_COLORS = stringPreferencesKey("music_plain_control_colors")
-        val MUSIC_SLEEP_TIMER_BUTTON = booleanPreferencesKey("music_sleep_timer_button")
         val MINI_COVER_SHAPE = stringPreferencesKey("mini_cover_shape")
         val MINI_COVER_MOTION = stringPreferencesKey("mini_cover_motion")
         val MINI_COVER_SHAPES = stringPreferencesKey("mini_cover_shapes")
@@ -1057,11 +1055,9 @@ class PlayerPreferences(
                 ?: SeekbarPaddingMode.DEFAULT
 
         return PlayerOverlayPreferences(
-            castEnabled = device[DeviceKeys.OVERLAY_CAST_ENABLED] ?: overlayDefaults.castEnabled,
             captionsEnabled = device[DeviceKeys.OVERLAY_CC_ENABLED] ?: overlayDefaults.captionsEnabled,
             pipEnabled = device[DeviceKeys.OVERLAY_PIP_ENABLED] ?: overlayDefaults.pipEnabled,
             autoplayEnabled = device[DeviceKeys.OVERLAY_AUTOPLAY_ENABLED] ?: overlayDefaults.autoplayEnabled,
-            sleepTimerEnabled = device[DeviceKeys.OVERLAY_SLEEPTIMER_ENABLED] ?: overlayDefaults.sleepTimerEnabled,
             speedIndicatorEnabled =
                 device[DeviceKeys.OVERLAY_SPEED_INDICATOR_ENABLED] ?: overlayDefaults.speedIndicatorEnabled,
             commentsEnabled = device[DeviceKeys.OVERLAY_COMMENTS_ENABLED] ?: overlayDefaults.commentsEnabled,
@@ -1229,17 +1225,6 @@ class PlayerPreferences(
     suspend fun setMusicPlayerFollowLightTheme(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.MUSIC_PLAYER_FOLLOW_LIGHT_THEME] = enabled
-        }
-    }
-
-    /** Whether the music player's action row shows a sleep timer button. */
-    val musicSleepTimerButton: Flow<Boolean> =
-        context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.MUSIC_SLEEP_TIMER_BUTTON] ?: false }
-
-    suspend fun setMusicSleepTimerButton(enabled: Boolean) {
-        context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.MUSIC_SLEEP_TIMER_BUTTON] = enabled
         }
     }
 
@@ -3061,15 +3046,6 @@ class PlayerPreferences(
 
     // ========== OVERLAY CONTROLS PREFERENCES ==========
 
-    val overlayCastEnabled: Flow<Boolean> =
-        overlayPreferences.map { it.castEnabled }.distinctUntilChanged()
-
-    suspend fun setOverlayCastEnabled(enabled: Boolean) {
-        context.devicePreferencesDataStore.edit { preferences ->
-            preferences[DeviceKeys.OVERLAY_CAST_ENABLED] = enabled
-        }
-    }
-
     val overlayCommentsEnabled: Flow<Boolean> =
         overlayPreferences.map { it.commentsEnabled }.distinctUntilChanged()
 
@@ -3121,15 +3097,6 @@ class PlayerPreferences(
     suspend fun setOverlayAutoplayEnabled(enabled: Boolean) {
         context.devicePreferencesDataStore.edit { preferences ->
             preferences[DeviceKeys.OVERLAY_AUTOPLAY_ENABLED] = enabled
-        }
-    }
-
-    val overlaySleepTimerEnabled: Flow<Boolean> =
-        overlayPreferences.map { it.sleepTimerEnabled }.distinctUntilChanged()
-
-    suspend fun setOverlaySleepTimerEnabled(enabled: Boolean) {
-        context.devicePreferencesDataStore.edit { preferences ->
-            preferences[DeviceKeys.OVERLAY_SLEEPTIMER_ENABLED] = enabled
         }
     }
 
@@ -3421,17 +3388,6 @@ class PlayerPreferences(
         }
     }
 
-    val sleepTimerCloseAppOnExpiry: Flow<Boolean> =
-        context.playerPreferencesDataStore.data
-            .map { preferences ->
-                preferences[Keys.SLEEP_TIMER_CLOSE_APP_ON_EXPIRY] ?: false
-            }
-
-    suspend fun setSleepTimerCloseAppOnExpiry(enabled: Boolean) {
-        context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.SLEEP_TIMER_CLOSE_APP_ON_EXPIRY] = enabled
-        }
-    }
 
     // Remember playback speed
     val rememberPlaybackSpeed: Flow<Boolean> =

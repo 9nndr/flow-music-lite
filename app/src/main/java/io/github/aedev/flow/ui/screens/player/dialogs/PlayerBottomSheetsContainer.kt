@@ -19,7 +19,6 @@ import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.player.EnhancedPlayerManager
 import io.github.aedev.flow.player.EnhancedPlayerState
-import io.github.aedev.flow.player.SleepTimerManager
 import io.github.aedev.flow.ui.components.shared.CommentSortFilter
 import io.github.aedev.flow.ui.components.shared.FlowAlertDialog
 import io.github.aedev.flow.ui.components.shared.FlowCommentsBottomSheet
@@ -65,14 +64,6 @@ internal fun PlayerBottomSheetsContainer(
         remember {
             { positionMs -> EnhancedPlayerManager.getInstance().seekTo(positionMs, exact = true) }
         }
-
-    LaunchedEffect(Unit) {
-        SleepTimerManager.attachToPlayer(
-            player = EnhancedPlayerManager.getInstance().getPlayer(),
-        ) {
-            EnhancedPlayerManager.getInstance().pause()
-        }
-    }
 
     // Comments Bottom Sheet
     if (screenState.activeSheet == PlayerSheet.Comments() && commentsEnabled && !hostedInSidePanel) {

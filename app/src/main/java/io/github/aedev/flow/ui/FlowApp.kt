@@ -35,7 +35,6 @@ import io.github.aedev.flow.player.DeepFlowManager
 import io.github.aedev.flow.player.EnhancedMusicPlayerManager
 import io.github.aedev.flow.player.EnhancedPlayerManager
 import io.github.aedev.flow.player.GlobalPlayerState
-import io.github.aedev.flow.player.SleepTimerManager
 import io.github.aedev.flow.ui.components.donation.DonationPromptHost
 import io.github.aedev.flow.ui.components.equalizer.LocalEqualizerState
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
@@ -124,9 +123,6 @@ fun FlowApp(
     val searchShowsNavBar by preferences.searchShowsNavBar.collectAsState(initial = false)
     val hideTopSearchWithTab by preferences.hideTopSearchWithTab.collectAsState(initial = false)
     val innerPagesShowNavBar by preferences.innerPagesShowNavBar.collectAsState(initial = false)
-    val sleepTimerCloseAppOnExpiry by preferences.sleepTimerCloseAppOnExpiry.collectAsState(
-        initial = SleepTimerManager.preferredCloseAppOnExpiry,
-    )
     val navigationTabs = remember(navTabOrder, navigationVisibility) { visibleFlowTabs(navTabOrder, navigationVisibility) }
     val defaultTab = resolveDefaultFlowTab(defaultNavTabIndex, navTabOrder, navigationVisibility)
     val defaultStartRoute = defaultTab.route
@@ -182,7 +178,6 @@ fun FlowApp(
 
     FlowAppSideEffects(
         snackbarHostState = snackbarHostState,
-        sleepTimerCloseAppOnExpiry = sleepTimerCloseAppOnExpiry,
         subscriptionRefreshOnStartup = subscriptionRefreshOnStartup,
     )
 

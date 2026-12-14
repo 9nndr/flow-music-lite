@@ -36,7 +36,6 @@ import io.github.aedev.flow.ui.components.shared.FlowNoteEditorDialog
 import io.github.aedev.flow.ui.components.shared.FlowSheetHeader
 import io.github.aedev.flow.ui.components.shared.MediaDownloadPrompt
 import io.github.aedev.flow.ui.components.shared.MediaSheetSlot
-import io.github.aedev.flow.ui.components.shared.MediaSleepTimerSheet
 import io.github.aedev.flow.ui.components.shared.commentTimestampToMs
 import io.github.aedev.flow.ui.components.shared.defaultSheetExpandedHeight
 import io.github.aedev.flow.ui.components.shared.oldestCommentsNote
@@ -292,15 +291,6 @@ internal fun PlayerSleepTimerSheetHost(
     collapsedHeight: Dp = 0.dp,
     onSheetProgressChange: (Float) -> Unit = {},
 ) {
-    MediaSleepTimerSheet(
-        onDismiss = onDismiss,
-        expandedHeight = expandedHeight ?: defaultSheetExpandedHeight(),
-        collapsedHeight = collapsedHeight,
-        enableVerticalDismiss = !asSidePanel,
-        asBottomSheet = !asSidePanel,
-        onSheetProgressChange = onSheetProgressChange,
-        modifier = if (asSidePanel) Modifier.fillMaxSize() else Modifier,
-    )
 }
 
 @Composable

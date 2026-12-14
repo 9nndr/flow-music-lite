@@ -17,7 +17,6 @@ import androidx.media3.common.util.UnstableApi
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.player.EnhancedPlayerManager
 import io.github.aedev.flow.player.GlobalPlayerState
-import io.github.aedev.flow.player.dlna.DlnaCastManager
 import io.github.aedev.flow.player.pipStopOf
 import io.github.aedev.flow.ui.components.layout.flowWindowAdaptiveInfo
 import io.github.aedev.flow.ui.components.videoplayer.DraggablePlayerLayout
@@ -427,10 +426,7 @@ fun VideoPlayerHost(
                         screenState.showControls = false
                         screenState.open(PlayerSheet.SbSubmit)
                     },
-                    onCastClick = {
-                        DlnaCastManager.startDiscovery(context)
-                        screenState.open(PlayerSheet.Dlna)
-                    },
+                    onCastClick = {},
                 )
             },
             bodyContent = { alpha, videoHeightPx, offscreenBottomPx ->

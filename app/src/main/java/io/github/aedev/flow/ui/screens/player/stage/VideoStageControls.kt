@@ -13,8 +13,6 @@ import androidx.media3.common.util.UnstableApi
 import io.github.aedev.flow.R
 import io.github.aedev.flow.player.EnhancedPlayerManager
 import io.github.aedev.flow.player.PictureInPictureHelper
-import io.github.aedev.flow.player.SleepTimerManager
-import io.github.aedev.flow.player.dlna.DlnaCastManager
 import io.github.aedev.flow.ui.components.videoplayer.controls.PlayerControlActions
 import io.github.aedev.flow.ui.components.videoplayer.controls.PlayerControlsOverlay
 import io.github.aedev.flow.ui.components.videoplayer.controls.PlayerControlsUiState
@@ -129,13 +127,13 @@ internal fun VideoStageControls(
             sbSubmitEnabled = prefs.sbSubmitEnabled,
             isSponsorBlockAvailable = prefs.sponsorBlockEnabled && sponsorSegments.any { it.endTime > it.startTime },
             isSponsorBlockOffForVideo = sponsorBlockOffForVideo,
-            isCasting = DlnaCastManager.isCasting,
+            isCasting = false,
             isLive = isLive,
             isSeekLocked = playerState.isSeekLocked,
             isLiveChatAvailable = playerUiState.isLiveChatAvailable,
             isCommentsAvailable = isCommentsAvailable,
             isCommentsPanelOpen = screenState.activeSheet is PlayerSheet.Comments,
-            isSleepTimerActive = SleepTimerManager.isActive,
+            isSleepTimerActive = false,
             showRemainingTime = showRemainingTime,
             isTouchLocked = screenState.isTouchLocked,
             lockModeEnabled = prefs.lockModeEnabled,

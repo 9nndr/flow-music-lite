@@ -1,11 +1,9 @@
 package io.github.aedev.flow.data.local
 
 data class PlayerOverlayPreferences(
-    val castEnabled: Boolean = true,
     val captionsEnabled: Boolean = false,
     val pipEnabled: Boolean = false,
     val autoplayEnabled: Boolean = false,
-    val sleepTimerEnabled: Boolean = true,
     val speedIndicatorEnabled: Boolean = false,
     val commentsEnabled: Boolean = true,
     /** Shows only while SponsorBlock is on and the video has segments, so it costs nothing by default. */

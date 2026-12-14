@@ -32,7 +32,6 @@ fun TvMusicNowPlaying(
             backdrop = appearance.backdrop,
             backgroundStyle = appearance.backgroundStyle,
             hideArtwork = appearance.hideArtwork,
-            sleepTimerButton = appearance.sleepTimerButton,
             controlScheme = appearance.controlScheme,
         )
     }

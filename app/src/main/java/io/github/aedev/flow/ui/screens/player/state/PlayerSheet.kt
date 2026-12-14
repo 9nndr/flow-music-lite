@@ -22,7 +22,6 @@ internal sealed interface PlayerSheet {
 
     data object SleepTimer : PlayerSheet
 
-    data object Dlna : PlayerSheet
 
     /** [fullscreen] picks the landscape side panel over the bottom sheet. */
     data class Comments(

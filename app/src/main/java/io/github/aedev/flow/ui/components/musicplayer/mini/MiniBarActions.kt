@@ -46,7 +46,6 @@ import io.github.aedev.flow.ui.components.musicplayer.sheet.AudioSettingsSheet
 import io.github.aedev.flow.ui.components.musicplayer.sheet.MusicPlayerSheetState
 import io.github.aedev.flow.ui.components.musicplayer.sheet.PlayerPanel
 import io.github.aedev.flow.ui.components.shared.MediaPlayPauseButton
-import io.github.aedev.flow.ui.components.shared.MediaSleepTimerSheet
 import io.github.aedev.flow.ui.screens.music.MusicPlayerViewModel
 import io.github.aedev.flow.ui.screens.music.sharedMusicPlayerViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -115,7 +114,6 @@ internal fun MiniBarActionSheets(
     track: MusicTrack,
 ) {
     if (actions.saveOpen) SaveSongSheet(track = track, onDismiss = { actions.saveOpen = false })
-    if (actions.sleepTimerOpen) MediaSleepTimerSheet(onDismiss = { actions.sleepTimerOpen = false })
     if (actions.audioOpen) AudioSettingsSheet(onDismiss = { actions.audioOpen = false })
     if (actions.optionsOpen) {
         MusicQuickActionsSheet(

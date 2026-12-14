@@ -31,7 +31,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import io.github.aedev.flow.data.local.MusicPlayerBackgroundStyle
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.player.EnhancedMusicPlayerManager
-import io.github.aedev.flow.player.SleepTimerManager
 import io.github.aedev.flow.ui.components.musicplayer.common.PlayerBackdropColors
 import io.github.aedev.flow.ui.components.musicplayer.controls.PlayerProgressSlider
 import io.github.aedev.flow.ui.components.musicplayer.lyrics.DEFAULT_LYRICS_TEXT_SIZE
@@ -46,7 +45,6 @@ import io.github.aedev.flow.ui.components.musicplayer.sheet.PlayerPanel
 import io.github.aedev.flow.ui.components.musicplayer.sheet.PlayerPanelRequestEffect
 import io.github.aedev.flow.ui.components.shared.MediaPalette
 import io.github.aedev.flow.ui.components.shared.MediaPlaybackControls
-import io.github.aedev.flow.ui.components.shared.MediaSleepTimerSheet
 import io.github.aedev.flow.ui.components.shared.SkipDirection
 import io.github.aedev.flow.ui.screens.music.MusicPlayerViewModel
 import io.github.aedev.flow.ui.screens.music.MusicVideoSwitchViewModel
@@ -63,7 +61,6 @@ internal fun FullMusicPlayerContent(
     backdrop: PlayerBackdropColors,
     backgroundStyle: MusicPlayerBackgroundStyle,
     hideArtwork: Boolean,
-    sleepTimerButton: Boolean,
     splitTransport: Boolean = false,
     lyricsOnCover: Boolean = false,
     // The transport, seek bar, like and download and the action row draw with this scheme.
@@ -111,14 +108,6 @@ internal fun FullMusicPlayerContent(
             null -> null
         }
     val backgroundThumbnailUrl = backgroundPreviewTrack?.highResThumbnailUrl ?: thumbnailUrl
-
-    LaunchedEffect(musicPlayer) {
-        SleepTimerManager.attachToPlayer(
-            player = musicPlayer,
-        ) {
-            EnhancedMusicPlayerManager.player?.pause()
-        }
-    }
 
     var showLyricsSheet by remember { mutableStateOf(false) }
     DisposableEffect(showLyricsSheet) {
@@ -322,8 +311,8 @@ internal fun FullMusicPlayerContent(
                             onMoreClick = { sheets.moreOptions = true },
                             modifier = modifier,
                             queueActive = isWide && sidePaneTab == PlayerSidePaneTab.UP_NEXT,
-                            sleepTimerActive = SleepTimerManager.isActive,
-                            onSleepTimerClick = if (sleepTimerButton) ({ sheets.sleepTimer = true }) else null,
+                            sleepTimerActive = false,
+                            onSleepTimerClick = null,
                         )
                     }
                 },
@@ -442,7 +431,6 @@ internal fun FullMusicPlayerContent(
 
         // Hosted here rather than at app level so it picks up the palette-derived scheme.
         if (sheets.sleepTimer) {
-            MediaSleepTimerSheet(onDismiss = { sheets.sleepTimer = false })
         }
     }
 }

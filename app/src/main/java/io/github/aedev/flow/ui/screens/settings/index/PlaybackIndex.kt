@@ -101,15 +101,6 @@ internal object PlaybackIndex {
             section = R.string.eq_settings_section,
             destination = page,
         )
-    val castButton =
-        SettingEntry(
-            key = "playback.cast_button",
-            title = R.string.player_settings_overlay_cast,
-            summary = R.string.player_settings_overlay_cast_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-            availability = SettingAvailability.NotOnTv,
-        )
     val captionsButton =
         SettingEntry(
             key = "playback.captions_button",
@@ -132,14 +123,6 @@ internal object PlaybackIndex {
             key = "playback.autoplay_button",
             title = R.string.player_settings_overlay_autoplay,
             summary = R.string.player_settings_overlay_autoplay_subtitle,
-            section = R.string.settings_section_player_buttons,
-            destination = page,
-        )
-    val sleepTimerButton =
-        SettingEntry(
-            key = "playback.sleep_timer_button",
-            title = R.string.player_settings_overlay_sleep_timer,
-            summary = R.string.player_settings_overlay_sleep_timer_subtitle,
             section = R.string.settings_section_player_buttons,
             destination = page,
         )
@@ -381,11 +364,9 @@ internal object PlaybackIndex {
         ) +
             PlaybackGesturesIndex.all +
             listOf(
-                castButton,
                 captionsButton,
                 pipButton,
                 autoplayButton,
-                sleepTimerButton,
                 lockButton,
                 speedIndicator,
                 commentsButton,

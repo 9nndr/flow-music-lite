@@ -49,11 +49,9 @@ class VideoPlayerTopBarSpacingTest {
                 VideoPlayerTopBar(
                     preferences =
                         PlayerOverlayPreferences(
-                            castEnabled = true,
                             captionsEnabled = true,
                             pipEnabled = true,
                             autoplayEnabled = true,
-                            sleepTimerEnabled = true,
                         ),
                     isFullscreen = true,
                     isPortraitFullscreen = false,

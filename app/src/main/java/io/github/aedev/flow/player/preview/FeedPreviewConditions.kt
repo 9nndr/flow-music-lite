@@ -16,7 +16,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.player.EnhancedMusicPlayerManager
 import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.PlaybackTarget
-import io.github.aedev.flow.player.dlna.DlnaCastManager
 import io.github.aedev.flow.utils.NetworkState
 import io.github.aedev.flow.utils.countsAsWifi
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -149,9 +148,8 @@ internal class FeedPreviewConditions
             ) { videoPlaying, videoLoaded, musicPlaying -> videoPlaying || videoLoaded || musicPlaying }
                 .distinctUntilChanged()
 
-        /** A DLNA renderer, or another device this one drives ("Play on"); the latter has no flow and is read on each change. */
-        fun casting(): Flow<Boolean> =
-            DlnaCastManager.currentDevice.map { it != null || PlaybackTarget.remote != null }.distinctUntilChanged()
+        /** Nothing casts any more: the app plays on this phone only. */
+        fun casting(): Flow<Boolean> = flowOf(false)
 
         private fun NetworkCapabilities?.toPreviewNetwork(): PreviewNetwork {
             val kbps = this?.linkDownstreamBandwidthKbps ?: 0

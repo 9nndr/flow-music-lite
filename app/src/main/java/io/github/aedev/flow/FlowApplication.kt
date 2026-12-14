@@ -39,7 +39,6 @@ import io.github.aedev.flow.platform.memory.DeviceTier
 import io.github.aedev.flow.platform.memory.HeapSampler
 import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.PlaybackShutdown
-import io.github.aedev.flow.player.SleepTimerManager
 import io.github.aedev.flow.player.stream.StreamClientChoice
 import io.github.aedev.flow.ui.screens.home.HomeFeedLanguageReset
 import io.github.aedev.flow.utils.ActivityCreationBreadcrumbs
@@ -198,7 +197,6 @@ class FlowApplication :
             launch { postSwitchWork.runIfSwitched() }
             BackgroundCheckScheduler.follow(this@FlowApplication, playerPreferences)
         }
-        SleepTimerManager.attachExitCallback { PlaybackShutdown.closeApp(this) }
 
         val warmups = StartupWarmups(this)
         warmups.startWithFirstActivity()

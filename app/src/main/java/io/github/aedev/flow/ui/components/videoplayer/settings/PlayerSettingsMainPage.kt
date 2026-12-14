@@ -4,8 +4,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled._360
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.filled.AudioFile
-import androidx.compose.material.icons.filled.Bedtime
-import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.Equalizer
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.PictureInPicture
@@ -54,7 +52,6 @@ internal fun PlayerSettingsMainPage(
     onShowSubtitleStyle: () -> Unit,
     onCastClick: () -> Unit,
     onPipClick: () -> Unit,
-    onSleepTimerClick: () -> Unit,
     onLoopToggle: (Boolean) -> Unit,
     onAutoplayToggle: (Boolean) -> Unit,
     onSkipSilenceToggle: (Boolean) -> Unit,
@@ -184,22 +181,10 @@ internal fun PlayerSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.player_settings_overlay_controls))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.Cast,
-            title = stringResource(R.string.cast_to_tv),
-            shape = flowRowGroupShape(0, OVERLAY_ROWS),
-            onClick = onCastClick,
-        )
-        FlowNavRow(
             leadingIcon = Icons.Filled.PictureInPicture,
             title = stringResource(R.string.pip_mode),
             shape = flowRowGroupShape(1, OVERLAY_ROWS),
             onClick = onPipClick,
-        )
-        FlowNavRow(
-            leadingIcon = Icons.Filled.Bedtime,
-            title = stringResource(R.string.sleep_timer),
-            shape = flowRowGroupShape(2, OVERLAY_ROWS),
-            onClick = onSleepTimerClick,
         )
     }
 

@@ -15,12 +15,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.outlined.Cast
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.ClosedCaption
 import androidx.compose.material.icons.rounded.AspectRatio
 import androidx.compose.material.icons.rounded.Bedtime
-import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -239,17 +237,6 @@ internal fun VideoPlayerTopBar(
                     )
                 }
 
-                if (preferences.castEnabled) {
-                    TopBarToggleIconButton(
-                        checked = isCasting,
-                        onCheckedChange = { actions.onCastClick() },
-                        buttonSize = actionButtonSize,
-                        iconSize = actionIconSize,
-                        icon = if (isCasting) Icons.Rounded.Cast else Icons.Outlined.Cast,
-                        contentDescription = stringResource(R.string.cast_to_tv),
-                    )
-                }
-
                 if (preferences.captionsEnabled) {
                     TopBarToggleIconButton(
                         checked = isSubtitlesEnabled,
@@ -276,17 +263,6 @@ internal fun VideoPlayerTopBar(
                         iconSize = actionIconSize,
                         icon = Icons.Rounded.SlowMotionVideo,
                         contentDescription = stringResource(R.string.autoplay),
-                    )
-                }
-
-                if (preferences.sleepTimerEnabled) {
-                    TopBarToggleIconButton(
-                        checked = isSleepTimerActive,
-                        onCheckedChange = { actions.onSleepTimerClick() },
-                        buttonSize = actionButtonSize,
-                        iconSize = actionIconSize,
-                        icon = Icons.Rounded.Bedtime,
-                        contentDescription = stringResource(R.string.sleep_timer),
                     )
                 }
 

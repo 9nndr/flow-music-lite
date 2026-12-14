@@ -584,7 +584,7 @@ class Media3MusicService : MediaLibraryService() {
             durationMs = player.duration.takeIf { it != C.TIME_UNSET } ?: 0L,
             speed = player.playbackParameters.speed,
             showsVideo = C.TRACK_TYPE_VIDEO !in player.trackSelectionParameters.disabledTrackTypes,
-            pausesAtEndOfSong = io.github.aedev.flow.player.SleepTimerManager.pauseAtEndOfMedia,
+            pausesAtEndOfSong = false,
             nextIsSameAlbum = next != null && sameAlbum(player.currentMediaItem?.mediaId, next.mediaId),
             keepAlbumsGapless = settings.keepAlbumsGapless,
         )
@@ -595,7 +595,7 @@ class Media3MusicService : MediaLibraryService() {
         return TrackGapPolicy.Moment(
             hasNext = next != null,
             repeatsOne = player.repeatMode == Player.REPEAT_MODE_ONE,
-            pausesAtEndOfSong = io.github.aedev.flow.player.SleepTimerManager.pauseAtEndOfMedia,
+            pausesAtEndOfSong = false,
             nextIsSameAlbum = next != null && sameAlbum(player.currentMediaItem?.mediaId, next.mediaId),
         )
     }

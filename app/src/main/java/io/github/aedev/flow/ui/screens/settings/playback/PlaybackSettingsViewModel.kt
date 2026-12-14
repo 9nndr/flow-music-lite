@@ -88,11 +88,9 @@ class PlaybackSettingsViewModel
         val chapterSkipGesture = preferences.chapterSkipGestureEnabled.asState(true)
         val controlsWhileLoading = preferences.showControlsWhileLoading.asState(overlay.showControlsWhileLoading)
 
-        val castButton = preferences.overlayCastEnabled.asState(overlay.castEnabled)
         val captionsButton = preferences.overlayCcEnabled.asState(overlay.captionsEnabled)
         val pipButton = preferences.overlayPipEnabled.asState(overlay.pipEnabled)
         val autoplayButton = preferences.overlayAutoplayEnabled.asState(overlay.autoplayEnabled)
-        val sleepTimerButton = preferences.overlaySleepTimerEnabled.asState(overlay.sleepTimerEnabled)
         val lockButton = preferences.overlayLockModeEnabled.asState(false)
         val speedIndicator = preferences.overlaySpeedIndicatorEnabled.asState(overlay.speedIndicatorEnabled)
         val commentsButton = preferences.overlayCommentsEnabled.asState(overlay.commentsEnabled)

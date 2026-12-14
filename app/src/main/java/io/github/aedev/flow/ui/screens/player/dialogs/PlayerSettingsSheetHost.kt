@@ -22,7 +22,6 @@ import io.github.aedev.flow.data.local.DEFAULT_SPHERICAL_DRAG_SPEED
 import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.player.EnhancedPlayerManager
 import io.github.aedev.flow.player.PictureInPictureHelper
-import io.github.aedev.flow.player.dlna.DlnaCastManager
 import io.github.aedev.flow.player.state.EnhancedPlayerState
 import io.github.aedev.flow.ui.components.videoplayer.settings.SettingsMenuDialog
 import io.github.aedev.flow.ui.screens.player.VideoPlayerViewModel
@@ -153,10 +152,7 @@ internal fun PlayerSettingsSheetHost(
         sphericalDragSpeed = sphericalDragSpeed.takeIf { playerState.showsSpherical },
         onSphericalDragSpeedSelected = { scope.launch { playerPreferences.setSphericalDragSpeed(it) } },
         onStatsForNerds = { screenState.showStatsForNerds = true },
-        onCastClick = {
-            DlnaCastManager.startDiscovery(context)
-            screenState.open(PlayerSheet.Dlna)
-        },
+        onCastClick = {},
         onPipClick = {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
                 PictureInPictureHelper.isPlayerPopupSupported(context)
