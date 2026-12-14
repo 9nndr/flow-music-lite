@@ -220,6 +220,9 @@ else
   echo "long-pressed a card instead" | tee -a "$OUT/checks.txt"
 fi
 sleep 4
+# The sheet opens half way; pull it up so every row is on screen.
+adb shell input swipe $((W * 50 / 100)) $((H * 78 / 100)) $((W * 50 / 100)) $((H * 40 / 100)) 400
+sleep 2
 shot 11-track-menu
 menu_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
 if echo "$menu_tree" | grep -qF "مشاهدة الفيديو"; then
