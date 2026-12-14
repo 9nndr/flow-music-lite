@@ -139,13 +139,22 @@ sleep 2
 say "settings pages carry no video rows"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
 sleep 6
-# The welcome button is a text node; the rest of onboarding offers a skip link and a forward arrow.
 tap_text "لنبدأ" || tap 30 94
 sleep 4
-for step in 1 2 3 4 5 6; do
-  tap_text "تخطي" || tap 5 7
+# The taste step wants three genres before its arrow does anything.
+tap_text "Pop Music" || true
+sleep 1
+tap_text "Hip Hop" || true
+sleep 1
+tap_text "R&amp;B" || true
+sleep 2
+tap 93 94
+sleep 3
+for step in 1 2 3 4 5 6 7 8; do
+  tap_text "تخطي" >/dev/null 2>&1 || true
+  tap 5 7
   sleep 2
-  tap_text "التالي" || tap 93 94
+  tap 93 94
   sleep 2
 done
 shot 02-after-onboarding
@@ -156,7 +165,7 @@ tap 20 7
 sleep 4
 shot 02-settings-home
 settings_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
-echo "settings home text nodes: $(echo "$settings_tree" | grep -o 'text="[^"]*"' | head -30 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+echo "settings home text nodes: $(echo "$settings_tree" | grep -o 'text="[^"]*"' | head -40 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 
 say "start a track by driving the UI: search, open the first result, press play"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
