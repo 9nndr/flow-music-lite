@@ -149,7 +149,7 @@
     <string name="notif_type_general_subtitle">تنبيهات وإعلانات متنوعة من التطبيق</string>
     <string name="notif_system_settings">إعدادات إشعارات النظام</string>
     <string name="notif_check_interval_section_header">جدول فحص التغذية</string>
-    <string name="notif_check_interval">فاصل زمني جديد لفحص الفيديو</string>
+    <string name="notif_check_interval">الفاصل الزمني لفحص الموسيقى الجديدة</string>
     <string name="notif_check_interval_subtitle_template">التحقق كل %s</string>
     <string name="notif_check_interval_dialog_title">التحقق من الفاصل الزمني</string>
     <string name="notif_check_interval_dialog_body">مدى تكرار تحقّق Music Lite من اشتراكاتك بحثًا عن فيديوهات جديدة.</string>
@@ -303,7 +303,7 @@
     <string name="video_quality_title">جودة الفيديو</string>
     <string name="video_quality_warning">الدقة العالية تستخدم بيانات أكثر</string>
     <string name="buffer_settings_title">إعدادات المخزن المؤقت</string>
-    <string name="buffer_settings_desc">اضبط التخزين المؤقت للفيديو بما يناسب اتصالك.</string>
+    <string name="buffer_settings_desc">اضبط التخزين المؤقت للصوت بما يناسب اتصالك</string>
     <string name="buffer_settings_header_custom">الضبط اليدوي</string>
     <string name="buffer_profile_stable">مستقر (افتراضي)</string>
     <string name="buffer_profile_aggressive">بداية سريعة / عدوانية</string>
@@ -332,12 +332,12 @@
     <string name="currently_blocked">محظور حاليا</string>
     <string name="desc_remove_topic">إزالة %1$s</string>
     <string name="desc_unblock_topic">إلغاء حظر %1$s</string>
-    <string name="stats_disclaimer">استنادًا إلى سجل المشاهدة في Music Lite. قد يختلف الاستخدام الفعلي.</string>
+    <string name="stats_disclaimer">استنادًا إلى سجل الاستماع في Music Lite.</string>
     <string name="tools_to_manage_time">أدوات لإدارة وقتك</string>
     <string name="bedtime_notification_note">سيتم إرسال إشعار عندما يحين وقت النوم.</string>
     <string name="reminder_frequency">عدد مرات التذكير</string>
     <string name="frequency_dialog_title">معدل التكرار</string>
-    <string name="no_watch_data">لا يوجد بيانات للمشاهدات حتى الآن</string>
+    <string name="no_watch_data">لا توجد بيانات استماع بعد</string>
     <string name="bedtime_reminder_title">تذكير قبل النوم</string>
     <string name="bedtime_reminder_subtitle">احصل على إشعار عندما يحين وقت النوم</string>
     <string name="break_reminder_title">تذكير بالإستراحة</string>
@@ -913,7 +913,7 @@
     <string name="music_playback_warning_network">فشل بث الموسيقى بسبب مشكلة في الشبكة. تحقق من إتصالك بالإنترنت أو جرب شبكة أخرى.</string>
     <string name="music_playback_warning_final">لم يتم تحميل هذه الأغنية بعد عدة محاولات. جرّب شبكة أخرى أو استخدام VPN إذا استمرت مشكلة تحميل الأغاني.</string>
     <string name="music_playback_warning_generic">فشل تشغيل الموسيقى. حاول مرة أخرى أو غيّر الشبكة إذا استمر هذا الأمر.</string>
-    <string name="video_download_location_label">مجلد تحميل الفيديو</string>
+    <string name="video_download_location_label">مجلد التنزيل</string>
     <string name="music_download_location_label">مجلد تحميل الموسيقي</string>
     <string name="refresh_lyrics">إعادة تحديث الكلمات</string>
     <string name="player_appearance_volume_boost_title">السماح بتعزيز الصوت</string>
@@ -935,7 +935,7 @@
     <string name="download_menu_style_compact">‎مدمج</string>
     <string name="player_appearance_long_press_speed_title">سرعة الضغط المطول علي المشغل</string>
     <string name="player_appearance_long_press_speed_disabled">معطلة</string>
-    <string name="player_settings_video_codec_dialog_title">برنامج ترميز الفيديو الافتراضي</string>
+    <string name="player_settings_video_codec_dialog_title">برنامج ترميز الصوت الافتراضي</string>
     <string name="player_settings_video_codec_dialog_body">برنامج الترميز الذي يختاره Music Lite أولًا. يمكنك أيضًا اختيار أي برنامج ترميز من قائمة الجودة. يعمل H.264 بسلاسة أكبر على معظم الأجهزة. يستهلك AV1 وVP9 بيانات أقل، لكنهما يحتاجان إلى طاقة أكبر.</string>
     <string name="player_settings_video_codec_auto_desc">دع التطبيق يختار (يُفضِل H.264)</string>
     <string name="subscriptions_last_refreshed_time_only_template">آخر تحديث %1$s</string>
@@ -2494,7 +2494,7 @@
     <string name="taste_shape_description">ملفك الشخصي مقارنةً بما تشاهده في هذا الوقت من اليوم</string>
     <string name="taste_interests_header">الاهتمامات</string>
     <string name="taste_interests_footer">‎عزّز موضوعًا لرؤية المزيد منه، أو احظره لعدم رؤية أي محتوى منه.</string>
-    <string name="taste_interests_empty">شاهد بعض الفيديوهات وستظهر اهتماماتك هنا</string>
+    <string name="taste_interests_empty">استمع إلى بعض الأغاني وستظهر اهتماماتك هنا</string>
     <string name="taste_topic_boosted">معزّز</string>
     <string name="taste_topic_boost">اعرض المزيد من هذا</string>
     <string name="taste_topic_unboost">إيقاف التعزيز</string>
@@ -2525,11 +2525,11 @@
     <string name="taste_data_header">بياناتك</string>
     <string name="taste_export_video">تصدير ملف الفيديو</string>
     <string name="taste_import_video">استيراد ملف الفيديو</string>
-    <string name="taste_reset_video">إعادة ضبط ملف الفيديو</string>
+    <string name="taste_reset_video">إعادة ضبط ملف الاستماع</string>
     <string name="taste_export_music">تصدير ملف الموسيقى</string>
     <string name="taste_import_music">استيراد ملف الموسيقى</string>
     <string name="taste_reset_music">إعادة ضبط ملف الموسيقى</string>
-    <string name="taste_reset_video_body">ينسى Music Lite ما تعلّمه من فيديوهاتك وعمليات بحثك. يظل سجل المشاهدة والإعجابات وقوائم التشغيل والعناصر المخفية محفوظة، وتستمر صفحة «المنزل» في استخدامها.</string>
+    <string name="taste_reset_video_body">ينسى Music Lite ما تعلّمه من استماعك.</string>
     <string name="taste_reset_music_title">هل تريد إعادة ضبط ملف الموسيقى؟</string>
     <string name="taste_reset_music_body">‏يمسح هذا ما تعلّمه Music Lite من موسيقاك ويبدأ من الصفر. يبقى ملخصك كما هو.</string>
     <string name="taste_trait_now">الآن %1$s</string>
@@ -2825,7 +2825,7 @@
     <string name="download_retag_result">تمت إضافة العلامة إلى %1$d، وتخطي %2$d</string>
     <string name="lyrics_source_local_file">ملف الكلمات</string>
     <string name="lyrics_source_embedded">‎كلمات الأغنية المضمّنة</string>
-    <string name="settings_section_watch_history">سجل المشاهدة</string>
+    <string name="settings_section_watch_history">سجل الاستماع</string>
     <string name="pause_watch_history_title">إيقاف سجل المشاهدة مؤقتًا</string>
     <string name="pause_watch_history_subtitle">‎إيقاف حفظ ما تشاهده. سيؤدي ذلك أيضًا إلى إيقاف تعلّم Music Lite مؤقتًا</string>
     <string name="subtitle_forced">إجباري</string>
@@ -2876,7 +2876,7 @@
     <string name="music_collection_suggestions">اقتراحات</string>
     <string name="favourite_artists_title">الفنّانون المفضلون</string>
     <string name="home_reason_channel_memory">من قناة تشاهدها</string>
-    <string name="taste_remembered_header">القنوات التي تواصل مشاهدتها</string>
+    <string name="taste_remembered_header">القنوات التي تواصل الاستماع إليها</string>
     <string name="taste_remembered_footer">تظهر الفيديوهات الجديدة من هذه القنوات في الصفحة الرئيسية من حين لآخر. يؤدي الاشتراك في قناة أو إزالتها إلى حذفها من هذه القائمة.</string>
     <string name="taste_remembered_empty">شاهد قناة عدة مرات دون الاشتراك فيها، وستظهر هنا.</string>
     <string name="taste_remembered_remove">إزالة</string>
@@ -2973,7 +2973,7 @@
     <string name="discover_channels_title">اكتشاف القنوات</string>
     <string name="discover_channels_summary">البحث عن القنوات والاشتراك فيها، كما كان في أول إعداد للتطبيق</string>
     <string name="discover_channels_suggested_footer">القنوات التي شاهدت منها عدة مرات دون الاشتراك فيها.</string>
-    <string name="settings_auto_download_opened_title">تنزيل الفيديوهات التي تفتحها</string>
+    <string name="settings_auto_download_opened_title">تنزيل الموسيقى التي تفتحها</string>
     <string name="settings_auto_download_opened_summary">يستخدم الجودة والترميز الافتراضيين لديك</string>
     <string name="auto_download_wifi">عبر Wi-Fi</string>
     <string name="auto_download_always">دائمًا</string>
@@ -3103,7 +3103,7 @@
     <string name="about_notices">إشعارات المصادر المفتوحة</string>
     <string name="about_notices_summary">قوائم الكلمات والأكواد من مشاريع أخرى</string>
     <string name="taste_picks_header">اختياراتك</string>
-    <string name="taste_evidence_often">الأكثر مشاهدة</string>
+    <string name="taste_evidence_often">الأكثر استماعًا</string>
     <string name="taste_evidence_some">شاهدتها عدة مرات</string>
     <string name="taste_evidence_once">شاهدتها مرة أو مرتين</string>
     <string name="taste_evidence_none">لم تشاهدها بعد</string>
@@ -3164,7 +3164,7 @@
     <string name="settings_original_titles">العناوين الأصلية</string>
     <string name="settings_original_titles_summary">عرض العناوين والأوصاف بلغة الفيديو الأصلية</string>
     <string name="settings_keywords_original_titles">غير مترجم، مترجم تلقائيًا، الترجمة، اللغة الأصلية، العناوين، الأوصاف</string>
-    <string name="notif_check_interval_off_new_videos">معطّل طالما أن \"الفيديوهات الجديدة\" معطّلة</string>
+    <string name="notif_check_interval_off_new_videos">معطّل طالما أن "الموسيقى الجديدة" معطّلة</string>
     <string name="shared_link_play_now">تشغيل الآن</string>
     <string name="shared_link_play_now_desc">يستبدل ما يتم تشغيله حاليًا</string>
     <string name="home_load_more_failed">تعذّر تحميل المزيد من الفيديوهات</string>
@@ -3213,12 +3213,12 @@
     <string name="lyrics_provider_better_lyrics_desc">تزامن الكلمات · كلمات أغاني Apple Music</string>
     <string name="lyrics_provider_lrc_red_desc">تزامن الكلمات · مطابقة حسب التسجيل</string>
     <string name="lyrics_provider_lyrics_plus_desc">تزامن الكلمات</string>
-    <string name="lyrics_provider_simpmusic_desc">تزامن الكلمات · مطابقة حسب الفيديو</string>
+    <string name="lyrics_provider_simpmusic_desc">تزامن الكلمات · مطابقة حسب الأغنية</string>
     <string name="lyrics_provider_kugou_desc">تزامن الأسطر · قوي للأغاني الصينية</string>
     <string name="lyrics_provider_paxsenix_desc">تزامن الكلمات</string>
     <string name="lyrics_provider_lrclib_desc">تزامن الأسطر · قاعدة بيانات مفتوحة</string>
     <string name="lyrics_provider_unison_desc">كلمات الأغاني المجتمعية · كتالوج صغير</string>
-    <string name="lyrics_provider_youtube_captions_desc">تزامن الأسطر · ترجمات الفيديو</string>
+    <string name="lyrics_provider_youtube_captions_desc">تزامن الأسطر · من ترجمات الأغنية</string>
     <string name="lyrics_provider_youtube_music_desc">مزامنة الأسطر · علامة تبويب الكلمات</string>
     <string name="queue_move_to_end">نقل إلى النهاية</string>
     <string name="playlist_move_to_music">نقل إلى الموسيقى</string>
@@ -3526,10 +3526,10 @@
     <string name="daily_limit_title">الحد اليومي</string>
     <string name="daily_limit_subtitle">أوقف تشغيل الفيديوهات بعد مدة محددة يوميًا</string>
     <string name="daily_limit_time_title">الحد</string>
-    <string name="daily_limit_time_description">المدة المسموح فيها بتشغيل الفيديوهات يوميًا</string>
+    <string name="daily_limit_time_description">المدة المسموح فيها بتشغيل الموسيقى يوميًا</string>
     <string name="daily_limit_music_title">احتسب الموسيقى أيضًا</string>
     <string name="daily_limit_music_subtitle">تُحتسب الموسيقى ضمن الحد وتتوقف عند بلوغه</string>
-    <string name="daily_limit_footer">يحتسب وقت تشغيل الفيديوهات، بما في ذلك مقاطع Shorts والصورة داخل صورة والتشغيل في الخلفية. لا يتوقف أي شيء أثناء اتصال Android Auto.</string>
+    <string name="daily_limit_footer">يحتسب وقت تشغيل الموسيقى.</string>
     <string name="daily_limit_warning_title">تبقّت 5 دقائق لليوم</string>
     <string name="daily_limit_warning_body">أوشك الحد اليومي على النفاد.</string>
     <string name="daily_limit_reached_title">انتهى الوقت</string>
@@ -3539,9 +3539,9 @@
     <string name="daily_limit_wait_confirm">تغيير</string>
     <string name="daily_limit_wait_countdown">انتظر %1$d ثانية</string>
     <string name="times_up_body">شاهدت %1$s اليوم. الحد اليومي هو %2$s.</string>
-    <string name="times_up_keep_watching">مواصلة المشاهدة</string>
-    <string name="times_up_keep_watching_wait">مواصلة المشاهدة بعد %1$d ثانية</string>
-    <string name="times_up_keep_watching_note">تضيف مواصلة المشاهدة 15 دقيقة.</string>
+    <string name="times_up_keep_watching">مواصلة الاستماع</string>
+    <string name="times_up_keep_watching_wait">مواصلة الاستماع بعد %1$d ثانية</string>
+    <string name="times_up_keep_watching_note">تضيف مواصلة الاستماع 15 دقيقة.</string>
     <string name="lock_screen_player_unlock">اسحب لأعلى لإلغاء القفل</string>
     <string name="more_videos">المزيد من الفيديوهات</string>
     <string name="close_more_videos">إغلاق المزيد من الفيديوهات</string>
@@ -3596,7 +3596,7 @@
     <string name="player_settings_spherical_motion_summary">سحب الفيديو يعمل دائمًا</string>
     <string name="disk_read_ahead_title">التخزين المؤقت المسبق على القرص</string>
     <string name="disk_read_ahead_summary">يحفظ الأجزاء التالية من الفيديو في ذاكرة التخزين المؤقت</string>
-    <string name="disk_read_ahead_footer">يُبقي الفيديو قيد التشغيل عند انقطاع الاتصال. لا يعمل مع البث المباشر.</string>
+    <string name="disk_read_ahead_footer">يُبقي الموسيقى قيد التشغيل عند انقطاع الاتصال</string>
     <plurals name="disk_read_ahead_minutes">
         <item quantity="zero">%1$d دقيقة</item>
         <item quantity="one">%1$d دقيقة</item>
@@ -3605,7 +3605,7 @@
         <item quantity="many">%1$d دقيقة</item>
         <item quantity="other">%1$d دقيقة</item>
     </plurals>
-    <string name="disk_read_ahead_whole_video">الفيديو بالكامل</string>
+    <string name="disk_read_ahead_whole_video">المقطع بالكامل</string>
     <string name="disk_read_ahead_unmetered_only">عبر Wi-Fi فقط</string>
     <string name="disk_read_ahead_unmetered_only_summary">ليس عبر بيانات الهاتف أو الشبكات محدودة الاستخدام</string>
     <string name="lyrics_share">مشاركة كلمات الأغنية</string>

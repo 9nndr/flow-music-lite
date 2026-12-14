@@ -777,10 +777,10 @@
     <string name="notif_master_toggle_subtitle">Let Music Lite check for new videos in the background</string>
     <string name="notif_background_restricted_title">Background checks are restricted</string>
     <string name="notif_background_restricted_subtitle">Android blocks checks while Music Lite is closed. Tap to allow background activity.</string>
-    <string name="notif_check_interval">New Video Check Interval</string>
+    <string name="notif_check_interval">New music check interval</string>
     <string name="notif_check_interval_subtitle_template">Check every %s</string>
     <string name="notif_check_interval_disabled">Background notification checks are disabled</string>
-    <string name="notif_check_interval_off_new_videos">Off while New Videos is off</string>
+    <string name="notif_check_interval_off_new_videos">Off while new music is off</string>
     <string name="notif_check_interval_dialog_title">Check Interval</string>
     <string name="notif_check_interval_dialog_body">How often Music Lite checks your subscriptions for new videos.</string>
     <string name="notif_interval_15m">15 minutes</string>
@@ -921,14 +921,14 @@
     <string name="lyrics_provider_better_lyrics_desc">Word sync · Apple Music lyrics</string>
     <string name="lyrics_provider_lrc_red_desc">Word sync · matched by recording</string>
     <string name="lyrics_provider_lyrics_plus_desc">Word sync</string>
-    <string name="lyrics_provider_simpmusic_desc">Word sync · matched by video</string>
+    <string name="lyrics_provider_simpmusic_desc">Word sync · matched by song</string>
     <string name="lyrics_provider_kugou_desc">Line sync · strong for Chinese songs</string>
     <string name="lyrics_provider_paxsenix_desc">Word sync</string>
     <string name="lyrics_provider_lrclib_desc">Line sync · open database</string>
     <string name="lyrics_provider_unison_desc">Community lyrics · small catalogue</string>
     <string name="lyrics_provider_netease_desc">Line sync · large catalogue</string>
     <string name="lyrics_provider_amll_desc">Word sync · community lyrics</string>
-    <string name="lyrics_provider_youtube_captions_desc">Line sync · the video\'s captions</string>
+    <string name="lyrics_provider_youtube_captions_desc">Line sync · from the song's captions</string>
     <string name="lyrics_provider_youtube_music_desc">Line sync · the Lyrics tab</string>
     <string name="lyrics_provider_better_lyrics_hosts" translatable="false">lyrics-api.boidu.dev</string>
     <string name="lyrics_provider_lrc_red_hosts" translatable="false">lrc.red</string>
@@ -1016,7 +1016,7 @@
     <string name="content_settings_title_lines_2">2 lines</string>
     <string name="content_settings_title_lines_3">3 lines</string>
     <string name="content_settings_title_lines_unlimited">No limit</string>
-    <string name="settings_section_watch_history">Watch history</string>
+    <string name="settings_section_watch_history">Listening history</string>
     <string name="pause_watch_history_title">Pause watch history</string>
     <string name="pause_watch_history_subtitle">Stop saving what you watch. Deep Music Lite also pauses learning</string>
     <string name="content_settings_restored_music_mini_player_title">Show restored music mini player</string>
@@ -1207,7 +1207,7 @@
     <string name="player_settings_subtitle_language_none_desc">Use the first caption track the video offers</string>
     <string name="player_settings_auto_enable_subtitles">Turn Captions On Automatically</string>
     <string name="player_settings_auto_enable_subtitles_subtitle">Turn on captions in your preferred language</string>
-    <string name="player_settings_video_codec_dialog_title">Default Video Codec</string>
+    <string name="player_settings_video_codec_dialog_title">Default audio codec</string>
     <string name="player_settings_video_codec_dialog_body">The codec Music Lite picks first. You can still choose any codec from the quality menu. H.264 plays smoothest on most devices. AV1 and VP9 use less data but need more power.</string>
     <string name="player_settings_video_codec_auto_desc">Let the app choose (prefers H.264)</string>
     <string name="player_settings_video_codec_fallback">Fallback Codec</string>
@@ -1266,7 +1266,7 @@
     <string name="quality_2160p_4k">2160p 4K</string>
     <!-- Buffer Settings -->
     <string name="buffer_settings_title">Buffer Settings</string>
-    <string name="buffer_settings_desc">Tune video buffering for your connection.</string>
+    <string name="buffer_settings_desc">Tune audio buffering for your connection</string>
     <string name="buffer_settings_header_profile">Performance Profile</string>
     <string name="buffer_settings_header_custom">Manual Configuration</string>
     <string name="buffer_profile_stable">Stable (Default)</string>
@@ -1281,12 +1281,12 @@
     <string name="buffer_long_memory_note">Long buffers stop early when memory runs low.</string>
     <string name="disk_read_ahead_title">Buffer ahead on disk</string>
     <string name="disk_read_ahead_summary">Saves what comes next to the video cache</string>
-    <string name="disk_read_ahead_footer">Keeps a video playing when the connection drops. Not used for live streams.</string>
+    <string name="disk_read_ahead_footer">Keeps the music playing when the connection drops</string>
     <plurals name="disk_read_ahead_minutes">
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>
     </plurals>
-    <string name="disk_read_ahead_whole_video">Whole video</string>
+    <string name="disk_read_ahead_whole_video">Whole track</string>
     <string name="disk_read_ahead_unmetered_only">Only on Wi-Fi</string>
     <string name="disk_read_ahead_unmetered_only_summary">Not on mobile data or metered networks</string>
     <!-- Cache Size Settings -->
@@ -1356,7 +1356,7 @@
     <string name="select_all">Select all</string>
     <string name="deselect_all">Deselect all</string>
     <!-- Time Management Screen -->
-    <string name="stats_disclaimer">Based on your watch history in Music Lite. Actual use may differ.</string>
+    <string name="stats_disclaimer">Based on your listening history in Music Lite.</string>
     <string name="tools_to_manage_time">Tools to manage your time</string>
     <string name="bedtime_notification_note">A notification will be sent at start time.</string>
     <string name="reminder_frequency">Reminder frequency</string>
@@ -1369,7 +1369,7 @@
         <item quantity="one">Every %1$d minute</item>
         <item quantity="other">Every %1$d minutes</item>
     </plurals>
-    <string name="no_watch_data">No watch data yet</string>
+    <string name="no_watch_data">No listening data yet</string>
     <string name="bedtime_reminder_title">Bedtime Reminder</string>
     <string name="bedtime_reminder_subtitle">Get notified when it\'s time to sleep</string>
     <string name="break_reminder_title">Break Reminder</string>
@@ -1377,10 +1377,10 @@
     <string name="daily_limit_title">Daily limit</string>
     <string name="daily_limit_subtitle">Pause videos after a set time each day</string>
     <string name="daily_limit_time_title">Limit</string>
-    <string name="daily_limit_time_description">How long videos can play each day</string>
+    <string name="daily_limit_time_description">How long music can play each day</string>
     <string name="daily_limit_music_title">Count music too</string>
     <string name="daily_limit_music_subtitle">Music counts toward the limit and pauses with it</string>
-    <string name="daily_limit_footer">Counts the time videos play, Shorts, picture-in-picture and background play included. Nothing pauses while Android Auto is connected.</string>
+    <string name="daily_limit_footer">Counts the time music plays.</string>
     <string name="daily_limit_warning_title">5 minutes left today</string>
     <string name="daily_limit_warning_body">Your daily limit is almost up.</string>
     <string name="daily_limit_reached_title">Time\'s up</string>
@@ -1390,9 +1390,9 @@
     <string name="daily_limit_wait_confirm">Change</string>
     <string name="daily_limit_wait_countdown">Wait %1$d s</string>
     <string name="times_up_body">You watched %1$s today. Your daily limit is %2$s.</string>
-    <string name="times_up_keep_watching">Keep watching</string>
-    <string name="times_up_keep_watching_wait">Keep watching in %1$d s</string>
-    <string name="times_up_keep_watching_note">Keep watching adds 15 minutes.</string>
+    <string name="times_up_keep_watching">Keep listening</string>
+    <string name="times_up_keep_watching_wait">Keep listening in %1$d s</string>
+    <string name="times_up_keep_watching_note">Keep listening adds 15 minutes.</string>
     <string name="frequency_description">How often to remind you</string>
     <string name="bedtime_start_title">Bedtime Start</string>
     <string name="bedtime_end_title">Wake Up Time</string>
@@ -1540,7 +1540,7 @@
     <string name="audio_access_denied_subtitle">Tap to allow</string>
     <string name="storage_header">Storage</string>
     <string name="internal_storage_label">Internal Storage</string>
-    <string name="video_download_location_label">Video download location</string>
+    <string name="video_download_location_label">Download location</string>
     <string name="music_download_location_label">Music download location</string>
     <string name="default_download_codec_label">Default Download Codec</string>
     <string name="default_download_codec_auto_subtitle">Uses your last choice or the current video\'s codec</string>
@@ -3198,10 +3198,10 @@
     <string name="taste_shape_description">Your profile against what you watch at this time of day</string>
     <string name="taste_interests_header">Interests</string>
     <string name="taste_interests_footer">Boost a topic to see more of it, or block it to see none of it.</string>
-    <string name="taste_interests_empty">Watch a few videos and your interests show up here</string>
+    <string name="taste_interests_empty">Listen to a few songs and your interests show up here</string>
     <string name="taste_topic_boosted">Boosted</string>
     <string name="taste_picks_header">Your picks</string>
-    <string name="taste_evidence_often">Watched often</string>
+    <string name="taste_evidence_often">Listened often</string>
     <string name="taste_evidence_some">Watched a few times</string>
     <string name="taste_evidence_once">Watched once or twice</string>
     <string name="taste_evidence_none">Not watched yet</string>
@@ -3232,11 +3232,11 @@
     <string name="taste_data_header">Your data</string>
     <string name="taste_export_video">Export video profile</string>
     <string name="taste_import_video">Import video profile</string>
-    <string name="taste_reset_video">Reset video profile</string>
+    <string name="taste_reset_video">Reset listening profile</string>
     <string name="taste_export_music">Export music profile</string>
     <string name="taste_import_music">Import music profile</string>
     <string name="taste_reset_music">Reset music profile</string>
-    <string name="taste_reset_video_body">Music Lite forgets what it learned from your videos and searches. History, likes, playlists and hidden items stay, and Home still uses them.</string>
+    <string name="taste_reset_video_body">Music Lite forgets what it learned from your listening.</string>
     <string name="taste_reset_music_title">Reset music profile?</string>
     <string name="taste_reset_music_body">This clears what Music Lite learned from your music and starts again from zero. Your recap stays.</string>
     <string name="taste_trait_now">Now %1$s</string>
@@ -3478,7 +3478,7 @@
     <string name="home_origin_neighbour">A channel like %1$s</string>
     <string name="home_origin_neighbour_unnamed">A channel like the ones you follow</string>
     <string name="home_origin_neighbour_pair">%1$s and %2$s</string>
-    <string name="taste_remembered_header">Channels you keep watching</string>
+    <string name="taste_remembered_header">Channels you keep listening to</string>
     <string name="taste_remembered_footer">New uploads from these channels show up on Home now and then. Subscribing to a channel or removing it takes it off this list.</string>
     <string name="taste_remembered_empty">Watch a channel a few times without subscribing and it shows up here.</string>
     <string name="taste_remembered_remove">Remove</string>
@@ -3534,7 +3534,7 @@
     <string name="settings_auto_download_likes_summary">Songs you like are saved for offline</string>
     <string name="settings_auto_download_playlist_additions_title">Download new items in downloaded playlists</string>
     <string name="settings_auto_download_playlist_additions_summary">Songs and videos you add are saved for offline too</string>
-    <string name="settings_auto_download_opened_title">Download videos you open</string>
+    <string name="settings_auto_download_opened_title">Download music you open</string>
     <string name="settings_auto_download_opened_summary">Uses your default quality and codec</string>
     <string name="auto_download_wifi">On Wi-Fi</string>
     <string name="auto_download_always">Always</string>
@@ -3551,7 +3551,7 @@
     <string name="channel_auto_download_wifi_only">Only on Wi-Fi</string>
     <string name="channel_auto_download_wifi_only_summary">Waits for Wi-Fi before downloading</string>
     <string name="channel_auto_download_interval">Check every</string>
-    <string name="channel_auto_download_interval_summary">%1$s, shared with new video alerts</string>
+    <string name="channel_auto_download_interval_summary">%1$s, shared with new music alerts</string>
     <string name="channel_auto_download_check_now">Check now</string>
     <string name="channel_auto_download_channels">Channels</string>
     <string name="channel_auto_download_channels_count">Channels, %1$d of %2$d</string>
