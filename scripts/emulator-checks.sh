@@ -108,6 +108,32 @@ for target in appearance content backup network security sync; do
 done
 logs settings
 
+say "settings pages carry no video rows"
+for target in playback quality downloads integrations; do
+  adb shell am start -a android.intent.action.VIEW -d "flow://settings?target=$target" "$PKG" >/dev/null 2>&1 || true
+  sleep 3
+  shot "02-settings-$target"
+  page_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
+  if echo "$page_tree" | grep -qE "فيديو|مشاهدة|Shorts"; then
+    echo "FAIL: the $target settings page still shows video wording" | tee -a "$OUT/checks.txt"
+  else
+    echo "ok: the $target settings page shows no video wording" | tee -a "$OUT/checks.txt"
+  fi
+done
+
+say "downloads page has no video row"
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+sleep 5
+tap_desc "التنزيلات" || tap 50 96
+sleep 4
+shot 02-downloads-page
+downloads_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
+if echo "$downloads_tree" | grep -qE "فيديو|مشاهدة"; then
+  echo "FAIL: the downloads page still shows video wording" | tee -a "$OUT/checks.txt"
+else
+  echo "ok: the downloads page shows no video wording" | tee -a "$OUT/checks.txt"
+fi
+
 say "start a track by driving the UI: search, open the first result, press play"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
 wait_frame "back to home" 40
