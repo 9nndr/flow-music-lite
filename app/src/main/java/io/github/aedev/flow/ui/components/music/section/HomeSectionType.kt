@@ -7,8 +7,6 @@ enum class HomeSectionType {
     RECOMMENDED,
     SIMILAR_TO,
     LIVE_PERFORMANCES,
-    MUSIC_VIDEOS_FOR_YOU,
-    MUSIC_VIDEOS,
     GENRES,
     DYNAMIC_HOME,
     TOP_ALBUMS,

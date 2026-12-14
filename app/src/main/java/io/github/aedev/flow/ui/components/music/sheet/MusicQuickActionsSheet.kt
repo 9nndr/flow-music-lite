@@ -229,19 +229,6 @@ private fun playbackRows(
                 onDismiss()
             },
         )
-        if (!LocalMediaIds.isLocal(track.videoId)) {
-            add(
-                actionRow(
-                    "watch_video",
-                    Icons.Outlined.SmartDisplay,
-                    stringResource(R.string.music_watch_video),
-                    stringResource(R.string.music_watch_video_desc),
-                ) {
-                    quickActions.watchVideo(track) { navigator.openLink(YouTubeLink.Video(it, isMusic = false)) }
-                    onDismiss()
-                },
-            )
-        }
         player.onAudioEffectsClick?.let { open ->
             add(
                 actionRow("audio_effects", Icons.Outlined.GraphicEq, stringResource(R.string.audio_effects)) {

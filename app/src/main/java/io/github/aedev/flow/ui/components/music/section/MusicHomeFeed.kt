@@ -223,31 +223,6 @@ fun LazyListScope.musicHomeFeed(
                 )
             }
 
-            HomeSectionType.MUSIC_VIDEOS_FOR_YOU -> {
-                val videos = uiState.musicVideosForYou.ifEmpty { uiState.musicVideos }.take(0)
-                mediaShelf(
-                    id = "music_videos_for_you",
-                    titleRes = R.string.section_music_videos_for_you,
-                    tracks = videos,
-                    downloaded = downloaded,
-                    onTrackClick = onVideoClick,
-                    onPlayAll = { videos.firstOrNull()?.let(onVideoClick) },
-                    onTrackMenu = onTrackMenu,
-                )
-            }
-
-            HomeSectionType.MUSIC_VIDEOS -> {
-                mediaShelf(
-                    id = "music_videos",
-                    titleRes = R.string.section_music_videos,
-                    tracks = emptyList(),
-                    downloaded = downloaded,
-                    onTrackClick = onVideoClick,
-                    onPlayAll = { uiState.musicVideos.firstOrNull()?.let(onVideoClick) },
-                    onTrackMenu = onTrackMenu,
-                )
-            }
-
             HomeSectionType.GENRES -> {
                 genres(uiState.genreTracks, downloaded, onSongClick, onTrackMenu)
             }

@@ -26,8 +26,6 @@ enum class MusicHomeShelf(
     RECOMMENDED(R.string.section_recommended),
     SIMILAR_TO(R.string.music_home_shelf_similar),
     LIVE_PERFORMANCES(R.string.section_live_performances),
-    MUSIC_VIDEOS_FOR_YOU(R.string.section_music_videos_for_you),
-    MUSIC_VIDEOS(R.string.section_music_videos),
     GENRES(R.string.music_home_shelf_genres),
     DYNAMIC_HOME(R.string.music_home_shelf_more),
     TOP_ALBUMS(R.string.section_top_albums),

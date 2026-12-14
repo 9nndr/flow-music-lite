@@ -154,7 +154,6 @@ private fun mediaDetailLines(
     lines += stringResource(R.string.details_why_shown) to subject.whyShown
     lines += stringResource(R.string.artist_label) to (info?.author ?: subject.author)
     lines += stringResource(R.string.album_label) to subject.album?.takeIf { it.isNotBlank() }
-    lines += stringResource(R.string.views) to (info?.viewCount?.toLong() ?: subject.viewCount?.takeIf { it > 0 })?.let(numbers::format)
     lines += stringResource(R.string.likes) to (info?.like?.toLong() ?: subject.likeCount?.takeIf { it > 0 })?.let(numbers::format)
     lines += stringResource(R.string.dislikes) to info?.dislike?.let { numbers.format(it.toLong()) }
     lines += stringResource(R.string.subscribers) to info?.subscribers
@@ -172,7 +171,6 @@ private fun mediaDetailLines(
                     )
                 }
         )
-    lines += stringResource(R.string.video_id_label) to subject.videoId
     lines += stringResource(R.string.channel_id) to (info?.authorId ?: subject.channelId?.takeIf { it.isNotBlank() })
     lines += stringResource(R.string.quality) to info?.qualityLabel
     lines += stringResource(R.string.itag) to info?.videoId_tag?.toString()
