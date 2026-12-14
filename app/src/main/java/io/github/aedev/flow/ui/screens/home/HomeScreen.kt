@@ -77,6 +77,8 @@ fun HomeScreen(
     showSearchAction: Boolean = true,
     titleRes: Int = R.string.app_name_uppercase,
     showLogoIcon: Boolean = true,
+    onBack: (() -> Unit)? = null,
+    arabicOnlyChips: Boolean = false,
     onNavigateToHistory: () -> Unit = {},
     onOpenShortsFeed: () -> Unit = {},
     onPlayMix: (videos: List<Video>, title: String) -> Unit = { _, _ -> },
@@ -161,6 +163,7 @@ fun HomeScreen(
             hideOnScroll = topBarHideOnScroll,
             header = {
                 FlowTopBar(
+                    onBack = onBack,
                     title = {
                         Text(
                             stringResource(titleRes),
@@ -197,6 +200,7 @@ fun HomeScreen(
                 if (homeFeedEnabled && chips.chips.size > 1) {
                     HomeChipRow(
                         state = chips,
+                        arabicOnly = arabicOnlyChips,
                         onSelect = { key ->
                             coroutineScope.launch { headerState.show(headerSpec) }
                             viewModel.selectChip(key)

@@ -27,7 +27,22 @@ internal fun HomeChipRow(
     state: HomeChipsState,
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
+    arabicOnly: Boolean = false,
 ) {
+    // YouTube sends a few interest labels in English whatever the app asks for. Where a label is a
+    // known one it is shown in Arabic; where it is not, the chip is left out, so the row never mixes
+    // scripts. The fixed chips are always Arabic already.
+    val chips =
+        if (arabicOnly) {
+            state.chips.mapNotNull { chip ->
+                when (chip) {
+                    is HomeChip.Interest -> chip.label().takeIf(::isArabic)?.let { chip to it }
+                    else -> chip to chip.label()
+                }
+            }
+        } else {
+            state.chips.map { it to it.label() }
+        }
     LazyRow(
         modifier =
             modifier
@@ -37,8 +52,7 @@ internal fun HomeChipRow(
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        items(state.chips, key = { it.key }) { chip ->
-            val label = chip.label()
+        items(chips, key = { it.first.key }) { (chip, label) ->
             val description = stringResource(R.string.home_chip_description, label)
             FlowFilterChip(
                 label = label,
@@ -69,6 +83,9 @@ private fun themeLabel(category: String): Int? =
         "nonprofits" -> R.string.home_theme_nonprofits
         else -> null
     }
+
+/** True when [text] has Arabic letters, which every label shown in the video section must have. */
+private fun isArabic(text: String): Boolean = text.any { it in '\u0600'..'\u06FF' }
 
 @Composable
 private fun HomeChip.label(): String =

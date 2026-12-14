@@ -247,9 +247,18 @@ fun NavGraphBuilder.flowAppGraph(
                     searchRoute("", io.github.aedev.flow.data.local.SearchFilter(), 1),
                 )
             },
-            // Arabic only: the section's own title instead of the app logo.
+            // Arabic only: the section's own title instead of the app logo, and no chip in another script.
             titleRes = R.string.tab_videos,
             showLogoIcon = false,
+            arabicOnlyChips = true,
+            // Back to music, the page the videos button sits on, so the two work as a pair.
+            onBack = {
+                if (navController.previousBackStackEntry != null) {
+                    navController.popBackStack()
+                } else {
+                    navController.navigateToTab(FlowTab.Music, defaultStartRoute)
+                }
+            },
             onNavigateToHistory = {
                 navController.navigate("history")
             },

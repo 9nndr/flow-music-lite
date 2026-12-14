@@ -36,6 +36,7 @@ private val ROUTE_KEYS: Map<String, String> =
         "notes" to "notes",
         LOCAL_MEDIA_ROUTE to LOCAL_MEDIA_ROUTE,
         "music" to "music",
+        VIDEOS_ROUTE to VIDEOS_ROUTE,
         "moodsAndGenres" to "moodsAndGenres",
         "musicSearch?query={query}" to "musicSearch",
         "musicRecognize" to "musicRecognize",
