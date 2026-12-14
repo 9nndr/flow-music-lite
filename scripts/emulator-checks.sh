@@ -205,6 +205,20 @@ else
 fi
 echo "top bar nodes: $(echo "$dump_tree" | grep -o 'content-desc="[^"]*"' | head -8 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 logs home-topbar
+say "track menu: open a music card's menu and check it offers no video row"
+tap_desc "خيارات إضافية" || tap 85 30
+sleep 4
+shot 11-track-menu
+menu_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
+if echo "$menu_tree" | grep -qF "مشاهدة الفيديو"; then
+  echo "FAIL: the track menu still offers watch video" | tee -a "$OUT/checks.txt"
+else
+  echo "ok: the track menu has no watch-video row" | tee -a "$OUT/checks.txt"
+fi
+echo "track menu nodes: $(echo "$menu_tree" | grep -o 'text="[^"]*"' | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+logs track-menu
+adb shell input keyevent 4
+
 say "music home keeps its own top bar and a feed of music"
 tap 50 40
 sleep 6
