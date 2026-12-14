@@ -150,12 +150,15 @@ tap_text "R&amp;B" || true
 sleep 2
 tap 93 94
 sleep 3
-for step in 1 2 3 4 5 6 7 8; do
-  tap_text "تخطي" >/dev/null 2>&1 || true
-  tap 5 7
-  sleep 2
-  tap 93 94
-  sleep 2
+for step in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  if tap_text "تخطي"; then
+    echo "skipped onboarding step $step" >> "$OUT/checks.txt"
+  elif tap_text "إستمرار"; then
+    echo "continued past onboarding step $step" >> "$OUT/checks.txt"
+  else
+    echo "no onboarding control on step $step" >> "$OUT/checks.txt"
+  fi
+  sleep 3
 done
 shot 02-after-onboarding
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
