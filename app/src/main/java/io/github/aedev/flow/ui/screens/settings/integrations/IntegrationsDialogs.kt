@@ -80,8 +80,6 @@ internal fun IntegrationsDialogs(
     onDismiss: () -> Unit,
 ) {
     when (dialog) {
-        else -> Unit
-
         IntegrationsDialog.USER_ID -> {
             var input by rememberSaveable { mutableStateOf(userId.orEmpty()) }
             FlowAlertDialog(
@@ -155,6 +153,8 @@ internal fun IntegrationsDialogs(
         null -> {
             Unit
         }
+
+        else -> Unit
     }
 }
 
