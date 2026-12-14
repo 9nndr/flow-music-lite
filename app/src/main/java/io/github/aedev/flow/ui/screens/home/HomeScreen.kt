@@ -79,6 +79,7 @@ fun HomeScreen(
     showLogoIcon: Boolean = true,
     onBack: (() -> Unit)? = null,
     arabicOnlyChips: Boolean = false,
+    showShortsShelf: Boolean = true,
     onNavigateToHistory: () -> Unit = {},
     onOpenShortsFeed: () -> Unit = {},
     onPlayMix: (videos: List<Video>, title: String) -> Unit = { _, _ -> },
@@ -232,6 +233,7 @@ fun HomeScreen(
                             onNavigateToHistory = onNavigateToHistory,
                             onOpenShortsFeed = onOpenShortsFeed,
                             onOpenDownloads = onOpenDownloads,
+                            showShorts = showShortsShelf,
                             topPadding = topPadding,
                             headerOffsetPx = { headerState.headerOffsetPx },
                         )

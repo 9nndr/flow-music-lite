@@ -251,6 +251,8 @@ fun NavGraphBuilder.flowAppGraph(
             titleRes = R.string.tab_videos,
             showLogoIcon = false,
             arabicOnlyChips = true,
+            // The video section is videos: the Shorts shelf belongs to Shorts, not here.
+            showShortsShelf = false,
             // Back to music, the page the videos button sits on, so the two work as a pair.
             onBack = {
                 if (navController.previousBackStackEntry != null) {
