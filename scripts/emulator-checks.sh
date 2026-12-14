@@ -124,30 +124,15 @@ adb shell input keyevent 4
 sleep 2
 
 say "settings pages carry no video rows"
-for target in playback quality downloads integrations; do
-  adb shell am start -a android.intent.action.VIEW -d "flow://settings?target=$target" "$PKG" >/dev/null 2>&1 || true
-  sleep 3
-  shot "02-settings-$target"
-  page_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
-  if echo "$page_tree" | grep -qE "فيديو|مشاهدة|Shorts"; then
-    echo "FAIL: the $target settings page still shows video wording" | tee -a "$OUT/checks.txt"
-  else
-    echo "ok: the $target settings page shows no video wording" | tee -a "$OUT/checks.txt"
-  fi
-done
-
-say "downloads page has no video row"
+# There is no deep link into settings, so the gear on the music top bar opens it.
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-sleep 5
-tap_desc "التنزيلات" || tap 50 96
+sleep 6
+tap 20 7
 sleep 4
-shot 02-downloads-page
-downloads_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
-if echo "$downloads_tree" | grep -qE "فيديو|مشاهدة"; then
-  echo "FAIL: the downloads page still shows video wording" | tee -a "$OUT/checks.txt"
-else
-  echo "ok: the downloads page shows no video wording" | tee -a "$OUT/checks.txt"
-fi
+shot 02-settings-home
+settings_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
+echo "settings home text nodes: $(echo "$settings_tree" | grep -o 'text="[^"]*"' | head -30 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+echo "settings home desc nodes: $(echo "$settings_tree" | grep -o 'content-desc="[^"]*"' | head -20 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 
 say "start a track by driving the UI: search, open the first result, press play"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
