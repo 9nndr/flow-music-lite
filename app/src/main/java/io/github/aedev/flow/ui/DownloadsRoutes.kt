@@ -10,13 +10,11 @@ import io.github.aedev.flow.ui.components.layout.navigation.DOWNLOADS_TAB_ROUTE
 import io.github.aedev.flow.ui.components.layout.navigation.MediaNavigator
 import io.github.aedev.flow.ui.screens.library.DownloadsScreen
 import io.github.aedev.flow.ui.screens.music.sharedMusicPlayerViewModel
-import io.github.aedev.flow.ui.screens.player.VideoPlayerViewModel
 
 /** The downloads page, opened over a screen with a back arrow, and as the Downloads tab without one. */
 internal fun NavGraphBuilder.downloadsRoutes(
     navController: NavHostController,
     mediaNavigator: MediaNavigator,
-    playerViewModel: VideoPlayerViewModel,
     onMusicStarted: () -> Unit,
 ) {
     listOf(DOWNLOADS_ROUTE, DOWNLOADS_TAB_ROUTE).forEach { route ->
@@ -25,11 +23,7 @@ internal fun NavGraphBuilder.downloadsRoutes(
             val downloadsTitle = stringResource(R.string.library_downloads_label)
             DownloadsScreen(
                 onBackClick = if (route == DOWNLOADS_ROUTE) ({ navController.popBackStack() }) else null,
-                onVideoClick = { videos, index ->
-                    val videoList = videos.map { it.video }
-                    playerViewModel.playPlaylist(videoList, index, downloadsTitle)
-                    GlobalPlayerState.setCurrentVideo(videoList[index])
-                },
+                onVideoClick = { _, _ -> },
                 onMusicClick = { tracks, index ->
                     val musicTracks = tracks.map { it.track }
                     musicPlayerViewModel.loadAndPlayTrack(musicTracks[index], musicTracks, downloadsTitle)

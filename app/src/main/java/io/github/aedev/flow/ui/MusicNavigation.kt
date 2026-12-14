@@ -16,14 +16,12 @@ import io.github.aedev.flow.ui.components.layout.navigation.MediaNavigator
 import io.github.aedev.flow.ui.screens.music.EnhancedMusicScreen
 import io.github.aedev.flow.ui.screens.music.MusicViewModel
 import io.github.aedev.flow.ui.screens.music.sharedMusicPlayerViewModel
-import io.github.aedev.flow.ui.screens.player.VideoPlayerViewModel
 
 /** The music tab and every page reached from it: search, recognition, browse, artists and collections. */
 internal fun NavGraphBuilder.musicRoutes(
     navController: NavHostController,
     mediaNavigator: MediaNavigator,
     currentRoute: MutableState<String>,
-    playerViewModel: VideoPlayerViewModel,
     defaultStartRoute: String,
     onMusicStarted: () -> Unit,
 ) {

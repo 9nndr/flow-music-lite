@@ -144,9 +144,8 @@ fun NavGraphBuilder.flowAppGraph(
             onManageData = {
                 navController.navigate("settings")
             },
-            onVideoClick = { video ->
-                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
-            },
+            // Music only: the library opens songs, never videos.
+            onVideoClick = {},
             onMusicClick = { track, queue, sourceName ->
                 musicPlayerViewModel.loadAndPlayTrack(track, queue, sourceName)
                 onMusicStarted()
@@ -157,10 +156,7 @@ fun NavGraphBuilder.flowAppGraph(
             onMusicPlaylistClick = { playlistId ->
                 mediaNavigator.openMusicPlaylist(playlistId)
             },
-            onDownloadedVideoClick = { videos, index ->
-                val videoList = videos.map { it.video }
-                playerViewModel.playPlaylist(videoList, index, downloadsSourceName)
-            },
+            onDownloadedVideoClick = { _, _ -> },
             onDownloadedMusicClick = { tracks, index ->
                 val musicTracks = tracks.map { it.track }
                 val selectedTrack = musicTracks[index]
@@ -205,37 +201,6 @@ fun NavGraphBuilder.flowAppGraph(
         )
     }
 
-    page(
-        route = "channel?url={channelUrl}",
-        arguments = listOf(navArgument("channelUrl") { type = NavType.StringType }),
-    ) { backStackEntry ->
-        val channelUrl =
-            backStackEntry.arguments?.getString("channelUrl")?.let {
-                java.net.URLDecoder.decode(it, "UTF-8")
-            } ?: ""
-
-        ChannelScreen(
-            channelUrl = channelUrl,
-            onVideoClick = { video ->
-                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
-            },
-            onChannelClick = { channelId ->
-                mediaNavigator.openChannel(channelId)
-            },
-            onShortClick = { videoId, sortIndex ->
-                navController.openShortsOrPlayer(
-                    ShortsQueueSource.Channel(channelUrl = channelUrl, startVideoId = videoId, sortIndex = sortIndex),
-                    disableShortsPlayer,
-                )
-            },
-            onPlaylistClick = { playlistId ->
-                navController.navigate("playlist/$playlistId")
-            },
-            onBackClick = { navController.popBackStack() },
-        )
-    }
-
-    // History Screen
     page("history") {
         val musicPlayerViewModel = sharedMusicPlayerViewModel()
         HistoryScreen(
@@ -293,23 +258,21 @@ fun NavGraphBuilder.flowAppGraph(
             onNavigateBack = { navController.popBackStack() },
             onPlayPlaylist = { videos, index, shuffle, title, more ->
                 val start = videos[index]
+                // A YouTube Music playlist plays in the music player; a video playlist has nothing to play here.
                 if (start.isMusic) {
-                    // A YouTube Music playlist plays in the music player, like any other song list.
                     val tracks = videos.filter { it.isMusic }.map { it.toMusicTrack() }
                     musicPlayerViewModel.loadAndPlayTrack(start.toMusicTrack(), tracks, title)
                     onMusicStarted()
-                } else {
-                    playerViewModel.playPlaylist(videos, index, title, shuffle, more)
                 }
             },
         )
     }
 
-    downloadsRoutes(navController, mediaNavigator, playerViewModel, onMusicStarted)
+    downloadsRoutes(navController, mediaNavigator, onMusicStarted)
 
-    localMediaRoutes(navController, playerViewModel, onMusicStarted)
+    localMediaRoutes(navController, onMusicStarted)
 
-    musicRoutes(navController, mediaNavigator, currentRoute, playerViewModel, defaultStartRoute, onMusicStarted)
+    musicRoutes(navController, mediaNavigator, currentRoute, defaultStartRoute, onMusicStarted)
 
     linkPlaybackRoutes(
         navController = navController,
