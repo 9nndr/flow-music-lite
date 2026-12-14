@@ -64,13 +64,8 @@ internal fun QualitySettingsScreen(
     val hardwareAv1 by viewModel.hardwareAv1.collectAsStateWithLifecycle()
     val thumbnailsWifi by viewModel.thumbnailsWifi.collectAsStateWithLifecycle()
     val thumbnailsMobile by viewModel.thumbnailsMobile.collectAsStateWithLifecycle()
-    var selectedTab by rememberSaveable { mutableStateOf(SettingsTabs.QUALITY_MUSIC) }
     var picker by rememberSaveable { mutableStateOf<QualityPicker?>(null) }
 
-    val tabs =
-        listOf(
-            FlowToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), Icons.Outlined.MusicNote),
-        )
     val videoWifiLabel = stringResource(videoQualityLabel(videoWifi))
     val videoMobileLabel = stringResource(videoQualityLabel(videoMobile))
     val shortsWifiLabel = stringResource(videoQualityLabel(shortsWifi))
@@ -86,14 +81,6 @@ internal fun QualitySettingsScreen(
         title = stringResource(R.string.quality),
         onBack = onBack,
         highlight = highlight,
-        header = {
-            FlowConnectedToggleGroup(
-                options = tabs,
-                selected = selectedTab,
-                onSelected = { selectedTab = it },
-                modifier = Modifier.padding(bottom = TabsBottomPadding),
-            )
-        },
     ) {
         group(key = QualityIndex.music.key, header = R.string.music_quality_header) {
             MusicQualities.forEach { quality ->
