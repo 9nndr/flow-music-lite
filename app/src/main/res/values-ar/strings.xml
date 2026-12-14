@@ -79,7 +79,6 @@
     <string name="add_to_queue">إضافة لقائمة الإنتظار</string>
     <string name="add_to_queue_desc">إضافة لنهاية قائمة الإنتظار</string>
     <string name="audio_effects">المؤثرات الصوتية</string>
-    <string name="more_header">المزيد</string>
     <string name="view_album">عرض الألبوم</string>
     <string name="album_art">لوحة الألبوم</string>
     <string name="views_template">%1$s مشاهدة</string>
@@ -348,20 +347,6 @@
     <string name="bedtime_end_title">وقت الاستيقاظ</string>
     <string name="confirm">تأكيد</string>
     <string name="sleep_timer">مؤقت النوم</string>
-    <string name="sleep_timer_min_label">5 دقائق</string>
-    <string name="sleep_timer_max_label">120 دقيقة</string>
-    <string name="sleep_timer_custom_label">وقت مخصص</string>
-    <string name="sleep_timer_unit">دقيقة</string>
-    <string name="sleep_timer_input_error">أدخل قيمة بين 1 و 1440</string>
-    <string name="sleep_timer_end_of_song">نهاية الأغنية / الفيديو</string>
-    <string name="sleep_timer_start">بدء</string>
-    <string name="sleep_timer_stops_in">يتوقف عند</string>
-    <string name="sleep_timer_end_of_media">نهاية الأغنية الحالية</string>
-    <string name="sleep_timer_reset">إعادة الضبط</string>
-    <string name="sleep_timer_cancel_timer">إلغاء المؤقت</string>
-    <string name="sleep_timer_close_app">أغلق التطبيق عند انتهاء المؤقت</string>
-    <string name="sleep_timer_close_app_desc">أغلق التطبيق للحفاظ على البطارية</string>
-    <string name="sleep_timer_will_close_app">سيتم إغلاق التطبيق عند انتهاء المؤقت</string>
     <string name="search_history_title">البحث و السجل</string>
     <string name="save_search_history_title">حفظ سجل البحث</string>
     <string name="save_searches_subtitle">احفظ عمليات البحث للوصول السريع إليها</string>
@@ -556,7 +541,6 @@
     <string name="playlist_queue">قائمة إنتظار قائمة التشغيل</string>
     <string name="next_up">التالي</string>
     <string name="cast_to_tv">بث علي التلفاز</string>
-    <string name="cast_connected">يبث</string>
     <string name="check_for_updates">التحقق من وجود تحديثات</string>
     <string name="check_for_updates_subtitle">انقر للتحقق من أحدث إصدار</string>
     <string name="checking_for_updates">جارٍ التحقق من وجود تحديثات…</string>
@@ -602,8 +586,6 @@
     <string name="error_playback_failed_hint">‍حدث خطأ غير متوقع في المشغل. يرجى المحاولة مرة أخرى.</string>
     <string name="error_generic">فشل تحميل الفيديو</string>
     <string name="error_generic_hint">حدث خطأ غير معروف. يرجى المحاولة مرة أخرى.</string>
-    <string name="player_settings_overlay_cast">زر البث</string>
-    <string name="player_settings_overlay_cast_subtitle">إظهار زر البث على طبقة مشغل الفيديو</string>
     <string name="player_settings_overlay_cc">زر الترجمة المصاحبة</string>
     <string name="player_settings_overlay_cc_subtitle">إظهار زر CC على طبقة مشغل الفيديو</string>
     <string name="player_settings_overlay_pip">زر صورة داخل صورة</string>
@@ -612,8 +594,6 @@
     <string name="player_settings_auto_pip_subtitle">التبديل إلى وضع الصورة داخل الصورة عند مغادرة التطبيق</string>
     <string name="player_settings_overlay_autoplay">زر التشغيل التلقائي</string>
     <string name="player_settings_overlay_autoplay_subtitle">إظهار زر التشغيل التلقائي في نافذة مشغل الفيديو</string>
-    <string name="player_settings_overlay_sleep_timer">زر مؤقت النوم</string>
-    <string name="player_settings_overlay_sleep_timer_subtitle">أظهر زر مؤقت النوم على طبقة مشغل الفيديو</string>
     <string name="player_action_background">‪في الخلفية</string>
     <string name="player_action_copy_link">نسخ الرابط</string>
     <string name="player_action_copy_link_at_time">‏نسخ وقت محدد</string>
@@ -1094,10 +1074,6 @@
     <string name="audio_track_number_template">%1$s %2$d</string>
     <string name="subtitle_auto_generated_template">%1$s (%2$s)</string>
     <string name="dlna_cast_to_device">البث إلى جهاز</string>
-    <string name="dlna_no_devices">لم يتم العثور على أي مُشغّلات DLNA/UPnP على هذه الشبكة.\n\nتأكد من أن جهاز التلفاز أو مشغل الوسائط (VLC، Kodi، إلخ) متصل بنفس شبكة Wi-Fi وأن وضع مُشغّل الوسائط مُفعّل.</string>
-    <string name="dlna_searching">البحث عن أجهزة DLNA…</string>
-    <string name="dlna_now_casting">يتم الأن بث: %1$s</string>
-    <string name="dlna_stop_casting">إيقاف البث</string>
     <string name="subtitle_customization_title">تخصيص الترجمة</string>
     <string name="subtitle_preview_text">معاينة نص الترجمة</string>
     <string name="subtitle_font_size_template">حجم الخط: %1$d</string>
@@ -1902,7 +1878,6 @@
     <string name="category_learning">التعلّم</string>
     <string name="category_fashion">الموضة</string>
     <string name="start_radio">بدء الراديو</string>
-    <string name="start_radio_desc">تشغيل محطة استنادًا إلى هذه الأغنية</string>
     <plurals name="playlists_count_template">
         <item quantity="zero">لا توجد قوائم تشغيل</item>
         <item quantity="one">قائمة تشغيل واحدة</item>
@@ -3691,7 +3666,6 @@
     <string name="player_settings_spherical_view">منظور 360°</string>
     <string name="player_settings_spherical_view_summary">اسحب لاستكشاف الفيديو من حولك</string>
     <string name="player_settings_spherical_drag_speed">سرعة الاستكشاف</string>
-    <string name="dlna_google_cast_unsupported">أجهزة Chromecast وأجهزة Google Cast الأخرى غير مدعومة.</string>
     <string name="player_chapter_number">الفصل %1$d</string>
     <plurals name="songs_removed_from_queue">
         <item quantity="zero">لم تتم إزالة أي أغنية من قائمة الانتظار</item>
@@ -3848,10 +3822,6 @@
     <string name="downloads_folder_lost_choose">اختر مجلدًا</string>
     <string name="dearrow_thumbnails_only">الصور المصغّرة من DeArrow فقط</string>
     <string name="dearrow_thumbnails_only_subtitle">عدم عرض الصورة المصغّرة التي رفعها صاحب الفيديو مطلقًا</string>
-    <string name="dlna_cast_no_stream">لا يمكن بث هذا الفيديو</string>
-    <string name="cast_to_tv_desc">تشغيل قائمة الانتظار على التلفاز أو مكبر الصوت</string>
-    <string name="cast_song_unavailable">تعذّر بث %1$s، تم تخطيه</string>
-    <string name="cast_connection_lost">فُقد الاتصال بـ %1$s</string>
     <string name="profiles_action_settings_description">الملف الشخصي: %1$s. تبديل الملف الشخصي أو فتح الإعدادات</string>
     <string name="export_playlists_title">قوائم التشغيل</string>
     <string name="export_playlists_desc">قوائم التشغيل الخاصة بك، والمشاهدة لاحقًا، والإعجابات، ومقاطع Shorts المحفوظة في ملف واحد يمكن لـ Music Lite استيراده</string>
