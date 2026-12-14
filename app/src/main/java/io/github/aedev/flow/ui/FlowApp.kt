@@ -268,15 +268,6 @@ fun FlowApp(
 
         val activeVideo = playerUiState.cachedVideo
 
-        FlowPlayerSessionEffects(
-            playerSheetState = playerSheetState,
-            playerViewModel = playerViewModel,
-            playerUiStateResult = playerUiStateResult,
-            playerVisibleState = playerVisibleState,
-            isInPipMode = isInPipMode,
-            openOrigins = mediaOpenOrigins,
-        )
-
         val currentMusicTrack by EnhancedMusicPlayerManager.currentTrack.collectAsStateWithLifecycle()
         var suppressMusicMiniAfterVideo by remember { mutableStateOf(false) }
         val openMusicPlayerOnPlay = preferences.openMusicPlayerOnPlay.collectAsState(initial = false)
@@ -532,23 +523,8 @@ fun FlowApp(
                 with(density) { navBarBottomInset.toDp() }
             }
         FlowPlayerOverlays(
-            navController = navController,
             mediaNavigator = mediaNavigator,
-            playerViewModel = playerViewModel,
-            playerUiStateResult = playerUiStateResult,
-            playerVisibleState = playerVisibleState,
-            playerSheetState = playerSheetState,
-            activeVideo = activeVideo,
-            isShortsPlayerRoute = isShortsPlayerRoute,
-            bottomPadding = bottomPaddingTarget,
-            startInset = if (usesNavigationRail && isNavigationRailVisible) navigationRailWidth else 0.dp,
-            miniDock = miniPlayerDock,
-            miniPlayerScale = miniPlayerScale,
-            miniPlayerShowSkipControls = miniPlayerShowSkipControls,
-            miniPlayerShowNextPrevControls = miniPlayerShowNextPrevControls,
             showMusicSheet = isMusicSheetShown,
-            showVideoBar = showVideoBar,
-            showRemoteBar = showRemoteBar,
             musicPlayerSheetState = musicPlayerSheetState,
             containerWidth = maxWidth,
             containerHeight = with(density) { screenHeightPx.toDp() },
