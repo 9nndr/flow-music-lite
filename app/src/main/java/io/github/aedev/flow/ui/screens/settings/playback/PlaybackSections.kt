@@ -178,11 +178,6 @@ private fun SettingsListScope.watchPageSection(
             shape = shape,
         )
     }
-    choice(PlaybackIndex.watchActions, onClick = { openDialog(PlaybackDialog.WATCH_ACTIONS) }) {
-        val actions by viewModel.watchActions.collectAsStateWithLifecycle()
-        val names = actions.filter { it.visible }.map { stringResource(it.action.label) }
-        names.joinToString().ifEmpty { stringResource(R.string.settings_watch_actions_all_hidden) }
-    }
     switch(PlaybackIndex.comments, viewModel.comments, viewModel::setComments)
     switch(PlaybackIndex.commentsPreview, viewModel.commentsPreview, viewModel::setCommentsPreview, enabled = state.comments)
     switch(PlaybackIndex.commentGifs, viewModel.commentGifs, viewModel::setCommentGifs, enabled = state.comments)
