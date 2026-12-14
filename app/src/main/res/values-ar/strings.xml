@@ -437,7 +437,7 @@
     <string name="playlist_empty_title">قائمة التشغيل هذه فارغة</string>
     <string name="playlist_empty_desc">أضف أغاني من مكتبتك\nلإنشاء قائمة التشغيل الخاصة بك</string>
     <string name="delete_playlist_dialog_title">هل تريد حذف قائمة التشغيل؟</string>
-    <string name="delete_playlist_dialog_text">سيؤدي هذا إلى حذف \'%1$s\' وجميع مقاطع الفيديو فيه بشكل دائم.</string>
+    <string name="delete_playlist_dialog_text">سيؤدي هذا إلى حذف \'%1$s\' وجميع أغانيه بشكل دائم.</string>
     <string name="onboarding_btn_continue">إستمرار</string>
     <string name="category_gaming">الألعاب</string>
     <string name="category_music">موسيقى</string>
@@ -2059,7 +2059,7 @@
     <string name="settings_appearance_summary">السمة وأيقونة التطبيق والتخطيط وشريط التنقل</string>
     <string name="settings_language_region_summary">لغة التطبيق ولغة المحتوى والبلد</string>
     <string name="recap_title">ملخص Music Lite</string>
-    <string name="recap_summary">ما قمت بمشاهدته واستمعت إليه، شهرًا بعد شهر</string>
+    <string name="recap_summary">ما استمعت إليه، شهرًا بعد شهر</string>
     <string name="recap_keywords">مغلف، الإحصائيات، الإحصاءات، الملخص، مراجعة العام، وقت المشاهدة، وقت الاستماع، الأكثر مشاهدة، أفضل الفنانين</string>
     <string name="recap_period_month">الشهر</string>
     <string name="recap_period_year">السنة</string>
@@ -3295,7 +3295,7 @@
     <string name="download_ask_every_time_title">اسأل في كل مرة</string>
     <string name="download_ask_every_time_summary">عند إيقاف هذا الخيار، يستخدم التنزيل جودة التنزيل الخاصة بك</string>
     <string name="share_download_with_flow">التنزيل باستخدام Music Lite</string>
-    <string name="share_download_not_a_video">لا يمكن تنزيل سوى الفيديوهات من الروابط المشتركة</string>
+    <string name="share_download_not_a_video">لا يوجد ما يمكن تنزيله في هذا الرابط</string>
     <string name="downloads_storage_card_title">ملخص مساحة التخزين</string>
     <string name="downloads_storage_card_summary">عرض المساحة المستخدمة والمتاحة أعلى قسم التنزيلات</string>
     <string name="downloads_confirm_delete_title">اسأل قبل الحذف</string>
@@ -3332,7 +3332,7 @@
     <string name="profiles_show_others">عرض ملفات التعريف الأخرى</string>
     <string name="profiles_hide_others">إخفاء ملفات التعريف الأخرى</string>
     <string name="profiles_action_description">ملف التعريف: %1$s. تبديل ملف التعريف</string>
-    <string name="profiles_sheet_footer">تحتفظ ملفات التعريف بالتوصيات وسجل المشاهدة والإعدادات بشكل منفصل. لكنها غير محمية بقفل، لذا يمكن لأي شخص يستخدم هذا الجهاز التبديل بينها.</string>
+    <string name="profiles_sheet_footer">تحتفظ ملفات التعريف بالتوصيات وسجل الاستماع والإعدادات بشكل منفصل. لكنها غير محمية بقفل، لذا يمكن لأي شخص يستخدم هذا الجهاز التبديل بينها.</string>
     <string name="profiles_add_summary">لكل ملف تعريف موجزه وسجل مشاهداته وإعداداته الخاصة</string>
     <string name="profiles_limit">يمكنك إنشاء ما يصل إلى %1$d ملفات تعريف</string>
     <string name="profiles_count">%1$d من %2$d ملفات تعريفية</string>
@@ -3391,7 +3391,7 @@
     <string name="settings_keywords_tilt_fullscreen">تدوير، قفل التدوير، التدوير التلقائي، الوضع الأفقي، جانبي</string>
     <string name="description_premiered">عُرض لأول مرة</string>
     <string name="description_streamed">تم البثّ</string>
-    <string name="subscription_bell_alerts_off">‍تنبيهات الفيديوهات الجديدة متوقفة</string>
+    <string name="subscription_bell_alerts_off">التنبيهات متوقفة</string>
     <string name="subscription_bell_alerts_turn_on">تفعيل</string>
     <string name="player_settings_keep_playing_after_swipe">مواصلة التشغيل بعد إغلاق Music Lite</string>
     <string name="player_settings_keep_playing_after_swipe_subtitle">يستمر التشغيل عند سحب Music Lite بعيدًا عن التطبيقات الحديثة</string>
@@ -3478,7 +3478,7 @@
     <string name="sb_color_custom_value">لون مخصص: %1$s</string>
     <string name="comments_load_more">تحميل المزيد من التعليقات</string>
     <string name="comments_timed_follow">تابع الفيديو</string>
-    <string name="download_already_running">هذا الفيديو قيد التنزيل بالفعل</string>
+    <string name="download_already_running">هذا المقطع قيد التنزيل بالفعل</string>
     <string name="download_replaces_existing">يستبدل النسخة التي نزّلتها بالفعل</string>
     <string name="notification_download_other_audio_track">لم يكن المسار الصوتي الخاص بك متاحاً. تم حفظ %1$s بدلًا منه</string>
     <string name="lyrics_background">الخلفية</string>
