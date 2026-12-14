@@ -64,14 +64,10 @@ import kotlinx.coroutines.launch
 
 private const val MILLIS_PER_SECOND = 1000L
 
-// Below this a preview has shown too little to be worth resuming from; the video opens as any other.
-private const val MIN_HANDOFF_POSITION_MS = 1_000L
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onVideoClick: (Video) -> Unit,
-    onOpenPreview: (Video, positionMs: Long) -> Unit,
     onShortClick: (ShortsQueueSource) -> Unit,
     onSearchClick: () -> Unit,
     showSearchAction: Boolean = true,
@@ -123,22 +119,6 @@ fun HomeScreen(
         homeFeedEnabled = homeFeedEnabled,
         refreshHomeOnReselect = refreshHomeOnReselect,
     )
-
-    val previewViewModel: HomePreviewViewModel = hiltViewModel()
-    HomePreviewEffects(
-        viewModel = previewViewModel,
-        gridState = gridStates.feed,
-        videos = uiState.videos,
-        enabled = homeFeedEnabled && chips.isAll && homeViewMode != HomeViewMode.LIST,
-    )
-    val openVideo: (Video) -> Unit = { video ->
-        val previewedTo = previewViewModel.openAt(video.id)
-        if (previewedTo != null && previewedTo >= MIN_HANDOFF_POSITION_MS) onOpenPreview(video, previewedTo) else onVideoClick(video)
-    }
-    val previewOverlay =
-        rememberHomePreviewOverlay(previewViewModel) { videoId ->
-            uiState.videos.firstOrNull { it.id == videoId }?.let(openVideo)
-        }
 
     val haptic = LocalHapticFeedback.current
     val homeLabel = stringResource(R.string.nav_home)
@@ -217,7 +197,7 @@ fun HomeScreen(
                 indicatorTopPadding = topPadding,
                 modifier = Modifier.fillMaxSize(),
             ) {
-                CompositionLocalProvider(LocalVideoCardThumbnailOverlay provides previewOverlay) {
+                CompositionLocalProvider(LocalVideoCardThumbnailOverlay provides null) {
                     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                         HomeFeedBody(
                             viewModel = viewModel,
@@ -227,7 +207,7 @@ fun HomeScreen(
                             feedLayout = rememberFeedGridLayout(maxWidth, homeFeedColumns),
                             isListView = homeViewMode == HomeViewMode.LIST,
                             homeFeedEnabled = homeFeedEnabled,
-                            onVideoClick = openVideo,
+                            onVideoClick = onVideoClick,
                             onPlayMix = onPlayMix,
                             onShortClick = onShortClick,
                             onNavigateToHistory = onNavigateToHistory,
