@@ -269,7 +269,6 @@ fun FlowApp(
         val activeVideo = playerUiState.cachedVideo
 
         val currentMusicTrack by EnhancedMusicPlayerManager.currentTrack.collectAsStateWithLifecycle()
-        var suppressMusicMiniAfterVideo by remember { mutableStateOf(false) }
         val openMusicPlayerOnPlay = preferences.openMusicPlayerOnPlay.collectAsState(initial = false)
         // Shows the player for a song that just started, without a route: a navigation here used to
         // swap the page out and back for a frame, which the mini player now leaves in view.
@@ -278,11 +277,6 @@ fun FlowApp(
                 {
                     // One player at a time: a video still cached, even one playing in the
                     // background, would keep the music from showing its own mini player.
-                    if (playerViewModel.uiState.value.cachedVideo != null) {
-                        playerVisible = false
-                        playerViewModel.clearVideo()
-                    }
-                    suppressMusicMiniAfterVideo = false
                     if (openMusicPlayerOnPlay.value) {
                         musicPlayerSheetState.expand()
                     } else if (musicPlayerSheetState.isDismissed) {
@@ -293,13 +287,9 @@ fun FlowApp(
         FlowMusicSheetEffects(
             musicPlayerSheetState = musicPlayerSheetState,
             currentMusicTrack = currentMusicTrack,
-            activeVideoId = activeVideo?.id,
             currentRoute = currentRoute.value,
             showRestoredMusicMiniPlayer = showRestoredMusicMiniPlayer,
             openMusicPlayerRequest = openMusicPlayerRequest,
-            suppressMusicMiniAfterVideo = { suppressMusicMiniAfterVideo = it },
-            playerVisible = { playerVisible },
-            collapseVideoPlayer = { playerSheetState.collapse() },
         )
 
         ApplyStatusBarStyle(
@@ -310,8 +300,6 @@ fun FlowApp(
             isFullscreen = false,
             preferences = preferences,
             musicPlayer = musicPlayerSheetState.takeIf { currentMusicTrack != null },
-            isShortsPlayer = isShortsPlayerRoute,
-            videoPlayerExpanded = playerVisible && playerSheetState.currentValue == PlayerSheetValue.Expanded,
             heroUnderStatusBar =
                 statusBarHero.heroUnderStatusBar &&
                     !musicPlayerSheetState.isExpanded &&
@@ -331,20 +319,11 @@ fun FlowApp(
 
         val activeMiniPlayer =
             resolveActiveMiniPlayer(
-                hasVideo = playerUiState.cachedVideo != null,
-                videoVisible = playerVisible,
-                videoInBackground = playerUiState.isBackgroundPlaybackMode,
-                onShortsPlayer = isShortsPlayerRoute,
                 hasMusic = currentMusicTrack != null,
-                // Settings pages keep the mini player now: it is the real bar, in its usual place, and the
-                // page's own bottom padding clears it.
-                musicSuppressed = suppressMusicMiniAfterVideo,
-                remoteSession = false,
+                musicSuppressed = false,
             )
         val isMusicSheetShown = activeMiniPlayer == ActiveMiniPlayer.Music
-        val isPlayerCoveringContent =
-            (playerVisible && playerSheetState.currentValue == PlayerSheetValue.Expanded) ||
-                (isMusicSheetShown && musicPlayerSheetState.isExpanded)
+        val isPlayerCoveringContent = isMusicSheetShown && musicPlayerSheetState.isExpanded
         val barOnScreen = navigationBarShown(currentTab, currentEntry?.destination?.route, searchShowsNavBar, innerPagesShowNavBar)
         val showBottomNav = !isInPipMode && barOnScreen && !isPlayerCoveringContent
         // The video player covers the bar rather than removing it, so the bar can ride the collapse.
@@ -359,10 +338,8 @@ fun FlowApp(
                 needsOnboarding != null &&
                 currentDestinationRoute != "onboarding" &&
                 !(currentDestinationRoute == SHORTS_ROUTE_PATTERN && currentTab == null)
-        val showVideoBar = activeMiniPlayer == ActiveMiniPlayer.VideoBar && !isInPipMode
-        val showRemoteBar = false
         val isMiniBarObscuringContent =
-            (isMusicSheetShown && !musicPlayerSheetState.isDismissed && !musicPlayerSheetState.isExpanded) || showVideoBar || showRemoteBar
+            isMusicSheetShown && !musicPlayerSheetState.isDismissed && !musicPlayerSheetState.isExpanded
         val (bottomInsets, miniPlayerBounds, miniPlayerDock) =
             rememberFlowBottomChrome(
                 barPresent = isBottomNavPresent,

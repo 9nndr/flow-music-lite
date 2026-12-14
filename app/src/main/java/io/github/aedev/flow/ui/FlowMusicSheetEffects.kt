@@ -19,33 +19,11 @@ import io.github.aedev.flow.ui.components.musicplayer.sheet.MusicPlayerSheetStat
 internal fun FlowMusicSheetEffects(
     musicPlayerSheetState: MusicPlayerSheetState,
     currentMusicTrack: MusicTrack?,
-    activeVideoId: String?,
     currentRoute: String,
     showRestoredMusicMiniPlayer: Boolean?,
     openMusicPlayerRequest: Int,
-    suppressMusicMiniAfterVideo: (Boolean) -> Unit,
-    playerVisible: () -> Boolean,
-    collapseVideoPlayer: () -> Unit,
 ) {
     var handledMusicPlayerRequest by remember { mutableIntStateOf(0) }
-
-    LaunchedEffect(activeVideoId) {
-        if (activeVideoId != null) {
-            suppressMusicMiniAfterVideo(true)
-        }
-    }
-
-    LaunchedEffect(currentMusicTrack?.videoId) {
-        if (currentMusicTrack == null) {
-            suppressMusicMiniAfterVideo(false)
-        }
-    }
-
-    LaunchedEffect(currentRoute) {
-        if (currentRoute == "musicPlayer") {
-            suppressMusicMiniAfterVideo(false)
-        }
-    }
 
     val isRestoredMusicQueue by EnhancedMusicPlayerManager.isRestoredQueue.collectAsStateWithLifecycle()
     val hidesRestoredMusic = hidesRestoredMusicMiniPlayer(showRestoredMusicMiniPlayer, isRestoredMusicQueue)
@@ -70,10 +48,6 @@ internal fun FlowMusicSheetEffects(
     LaunchedEffect(openMusicPlayerRequest, currentMusicTrack?.videoId) {
         if (openMusicPlayerRequest > handledMusicPlayerRequest && currentMusicTrack != null) {
             handledMusicPlayerRequest = openMusicPlayerRequest
-            suppressMusicMiniAfterVideo(false)
-            if (playerVisible()) {
-                collapseVideoPlayer()
-            }
             musicPlayerSheetState.expand()
         }
     }
