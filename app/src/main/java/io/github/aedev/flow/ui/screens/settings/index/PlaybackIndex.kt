@@ -232,79 +232,6 @@ internal object PlaybackIndex {
             section = R.string.settings_section_language_captions,
             destination = page,
         )
-    val relatedVideos =
-        SettingEntry(
-            key = "playback.related_videos",
-            title = R.string.settings_show_related_videos_title,
-            summary = R.string.settings_show_related_videos_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val relatedCollections =
-        SettingEntry(
-            key = "playback.related_collections",
-            title = R.string.settings_related_collections_title,
-            summary = R.string.settings_related_collections_subtitle,
-            keywords = R.string.settings_keywords_related_collections,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val relatedCardStyle =
-        SettingEntry(
-            key = "playback.related_card_style",
-            title = R.string.content_settings_related_card_style_title,
-            summary = R.string.content_settings_related_card_style_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val titleLines =
-        SettingEntry(
-            key = "playback.title_lines",
-            title = R.string.content_settings_video_title_lines_title,
-            summary = R.string.content_settings_video_title_lines_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val comments =
-        SettingEntry(
-            key = "playback.comments",
-            title = R.string.content_settings_comments_enabled_title,
-            summary = R.string.content_settings_comments_enabled_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val commentsPreview =
-        SettingEntry(
-            key = "playback.comments_preview",
-            title = R.string.content_settings_comments_preview_title,
-            summary = R.string.content_settings_comments_preview_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val commentGifs =
-        SettingEntry(
-            key = "playback.comment_gifs",
-            title = R.string.content_settings_comment_gifs_title,
-            summary = R.string.content_settings_comment_gifs_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val commentGifsWifiOnly =
-        SettingEntry(
-            key = "playback.comment_gifs_wifi_only",
-            title = R.string.content_settings_comment_gifs_wifi_title,
-            summary = R.string.content_settings_comment_gifs_wifi_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
-    val liveChat =
-        SettingEntry(
-            key = "playback.live_chat",
-            title = R.string.content_settings_live_chat_enabled_title,
-            summary = R.string.content_settings_live_chat_enabled_subtitle,
-            section = R.string.settings_section_watch_page,
-            destination = page,
-        )
     val musicNormalizeVolume =
         SettingEntry(
             key = "playback.music_normalize_volume",
@@ -362,17 +289,7 @@ internal object PlaybackIndex {
                 audioLanguage,
                 subtitleLanguage,
                 autoCaptions,
-                relatedVideos,
-                relatedCollections,
-                relatedCardStyle,
-                titleLines,
-                comments,
-                commentsPreview,
-                commentGifs,
-                commentGifsWifiOnly,
-                liveChat,
             ) +
-            PlaybackShortsIndex.all +
             listOf(
                 musicNormalizeVolume,
             ) +
