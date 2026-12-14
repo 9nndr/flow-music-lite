@@ -14,11 +14,7 @@ import androidx.navigation.navArgument
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.innertube.pages.isMix
 import io.github.aedev.flow.player.GlobalPlayerState
-import io.github.aedev.flow.ui.components.videoplayer.PlayerDraggableState
 import io.github.aedev.flow.ui.screens.music.sharedMusicPlayerViewModel
-import io.github.aedev.flow.ui.screens.player.VideoPlayerViewModel
-import io.github.aedev.flow.ui.screens.player.state.VideoPlayerUiState
-import io.github.aedev.flow.ui.screens.player.state.shouldExpandInsteadOfPlaying
 import io.github.aedev.flow.ui.screens.playlists.LinkedPlaylistViewModel
 
 /** Routes a link from another app opens to start playback; each plays, then leaves at once. */

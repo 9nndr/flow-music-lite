@@ -25,8 +25,6 @@ import io.github.aedev.flow.network.AppProxyConfig
 import io.github.aedev.flow.network.AppProxyType
 import io.github.aedev.flow.notification.UpcomingReminder
 import io.github.aedev.flow.player.stream.CaptionTrackResolver
-import io.github.aedev.flow.ui.components.videoplayer.subtitle.SubtitleEdgeType
-import io.github.aedev.flow.ui.components.videoplayer.subtitle.SubtitleStyle
 import io.github.aedev.flow.utils.AppLanguageManager
 import io.github.aedev.flow.utils.DateContextMode
 import io.github.aedev.flow.utils.DateDisplayMode
@@ -3231,50 +3229,6 @@ class PlayerPreferences(
     suspend fun setFrameStepButtonsEnabled(enabled: Boolean) {
         context.devicePreferencesDataStore.edit { preferences ->
             preferences[DeviceKeys.FRAME_STEP_BUTTONS_ENABLED] = enabled
-        }
-    }
-
-    // Subtitles
-    val subtitleStyle: Flow<SubtitleStyle> =
-        context.playerPreferencesDataStore.data
-            .map { preferences ->
-                val bottomPadding = preferences[Keys.SUBTITLE_BOTTOM_PADDING] ?: SubtitleStyle.DEFAULT_BOTTOM_PADDING
-                val fullscreenBottomPadding = preferences[Keys.SUBTITLE_FULLSCREEN_BOTTOM_PADDING] ?: bottomPadding
-                SubtitleStyle(
-                    fontSize = preferences[Keys.SUBTITLE_FONT_SIZE] ?: 14f,
-                    textColor = Color(preferences[Keys.SUBTITLE_TEXT_COLOR] ?: Color.White.toArgb()),
-                    backgroundColor =
-                        Color(
-                            preferences[Keys.SUBTITLE_BACKGROUND_COLOR]
-                                ?: Color.Black.copy(alpha = 0.6f).toArgb(),
-                        ),
-                    windowColor = preferences[Keys.SUBTITLE_WINDOW_COLOR]?.let(::Color) ?: Color.Transparent,
-                    edgeType =
-                        preferences[Keys.SUBTITLE_EDGE_TYPE]
-                            ?.let { stored -> SubtitleEdgeType.entries.firstOrNull { it.name == stored } }
-                            ?: SubtitleEdgeType.NONE,
-                    edgeColor = preferences[Keys.SUBTITLE_EDGE_COLOR]?.let(::Color) ?: Color.Black,
-                    isBold = preferences[Keys.SUBTITLE_BOLD] ?: true,
-                    bottomPadding = bottomPadding,
-                    // Each starts at the value it would have used, so nobody's captions move until they set it.
-                    fullscreenBottomPadding = fullscreenBottomPadding,
-                    verticalFullscreenBottomPadding =
-                        preferences[Keys.SUBTITLE_VERTICAL_FULLSCREEN_BOTTOM_PADDING] ?: fullscreenBottomPadding,
-                )
-            }
-
-    suspend fun setSubtitleStyle(style: SubtitleStyle) {
-        context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.SUBTITLE_FONT_SIZE] = style.fontSize
-            preferences[Keys.SUBTITLE_TEXT_COLOR] = style.textColor.toArgb()
-            preferences[Keys.SUBTITLE_BACKGROUND_COLOR] = style.backgroundColor.toArgb()
-            preferences[Keys.SUBTITLE_BOLD] = style.isBold
-            preferences[Keys.SUBTITLE_WINDOW_COLOR] = style.windowColor.toArgb()
-            preferences[Keys.SUBTITLE_EDGE_TYPE] = style.edgeType.name
-            preferences[Keys.SUBTITLE_EDGE_COLOR] = style.edgeColor.toArgb()
-            preferences[Keys.SUBTITLE_BOTTOM_PADDING] = style.bottomPadding
-            preferences[Keys.SUBTITLE_FULLSCREEN_BOTTOM_PADDING] = style.fullscreenBottomPadding
-            preferences[Keys.SUBTITLE_VERTICAL_FULLSCREEN_BOTTOM_PADDING] = style.verticalFullscreenBottomPadding
         }
     }
 
