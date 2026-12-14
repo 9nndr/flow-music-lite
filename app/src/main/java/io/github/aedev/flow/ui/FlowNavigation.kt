@@ -229,6 +229,32 @@ fun NavGraphBuilder.flowAppGraph(
         )
     }
 
+    page(VIDEOS_ROUTE) {
+        // The video section: the app's own video home, opened from the music top bar.
+        HomeScreen(
+            onVideoClick = { video ->
+                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
+            },
+            onOpenPreview = { video, _ ->
+                navController.openVideoOrShorts(video, disableShortsPlayer) { playerViewModel.playVideo(it) }
+            },
+            onShortClick = { source ->
+                navController.openShortsOrPlayer(source, disableShortsPlayer)
+            },
+            onSearchClick = {
+                navController.navigate(
+                    searchRoute("", io.github.aedev.flow.data.local.SearchFilter(), 1),
+                )
+            },
+            onNavigateToHistory = {
+                navController.navigate("history")
+            },
+            onOpenShortsFeed = {
+                navController.openShortsOrPlayer(ShortsQueueSource.Feed, disableShortsPlayer)
+            },
+        )
+    }
+
     page(EQUALIZER_ROUTE) {
         CompositionLocalProvider(LocalNewSettings provides rememberNewSettings()) {
             EqualizerScreen(onBack = { navController.popBackStack() })

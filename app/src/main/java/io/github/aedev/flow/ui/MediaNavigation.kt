@@ -17,6 +17,9 @@ internal const val MUSIC_PLAYER_ROUTE_ARG = "videoId"
 internal const val MUSIC_PLAYER_LIST_ARG = "list"
 internal const val EQUALIZER_ROUTE = "equalizer"
 
+/** The video section opened from the music top bar. */
+internal const val VIDEOS_ROUTE = "videos"
+
 internal fun musicArtistRoute(artistId: String): String? = artistId.trim().takeIf(String::isNotEmpty)?.let { "artist/${Uri.encode(it)}" }
 
 /**
