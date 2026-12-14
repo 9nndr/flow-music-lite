@@ -301,7 +301,6 @@
     <string name="quality_auto_with_resolution">Auto (%1$s)</string>
     <string name="play_mode_suggestion_title">Play Mode Suggestion</string>
     <string name="play_mode_suggestion_body">This video is less than 2 minutes long. Would you like to switch to a specialized player?</string>
-    <string name="shorts_player">Shorts Player</string>
     <string name="music_service_disabled">Music can\'t play. Music Lite\'s music service is turned off on this device.</string>
     <plurals name="channels_count">
         <item quantity="one">%d channel</item>
@@ -360,9 +359,6 @@
     <string name="live_in_prefix">Live %1$s</string>
     <string name="upcoming_label">Upcoming</string>
     <string name="upcoming_waiting_count">%1$s waiting</string>
-    <string name="upcoming_video_starts_in">Starts in</string>
-    <string name="upcoming_video_reminder_action">Remind me</string>
-    <string name="upcoming_video_reminder_enabled">Reminder set</string>
     <string name="upcoming_video_reminder_badge">Reminder enabled</string>
     <string name="file_size">File Size</string>
     <string name="quality">Quality</string>
@@ -658,7 +654,6 @@
         <item quantity="other">%d notes deleted</item>
     </plurals>
     <string name="note_channel_title">Note about this channel</string>
-    <string name="note_video_title">Note about this video</string>
     <string name="channel_about_more_info">More info</string>
     <string name="channel_post_image_count">%1$d / %2$d</string>
     <string name="channel_avatar">Channel avatar</string>
@@ -1006,29 +1001,17 @@
     <string name="theme_desc_caffeine">Coffee tones balanced with cream and espresso.</string>
     <string name="theme_desc_claude">Warm clay accents on paper-like surfaces.</string>
     <!-- Content Settings -->
-    <string name="settings_show_related_videos_title">Show related videos</string>
-    <string name="settings_show_related_videos_subtitle">Display related videos below the video player</string>
     <string name="settings_related_collections_title">Playlists and Shorts in related</string>
-    <string name="settings_related_collections_subtitle">Show playlists, Mixes and Shorts among related videos</string>
     <string name="settings_keywords_related_collections">mix, mixes, playlist, shorts, shelf, up next</string>
     <!-- Home Feed -->
     <string name="home_preview_mute">Mute preview</string>
     <string name="home_preview_unmute">Unmute preview</string>
-    <string name="home_preview_captions_on">Show captions</string>
-    <string name="home_preview_captions_off">Hide captions</string>
     <string name="content_settings_home_feed_disabled_title">Home Feed Disabled</string>
     <string name="content_settings_home_feed_disabled_body">Personalized recommendations are turned off. You can re-enable this in Content Settings.</string>
     <!-- Video Player Related Card Style -->
     <string name="content_settings_related_card_style_title">Related Video Card Style</string>
-    <string name="content_settings_related_card_style_subtitle">Choose how related videos appear in the player panel</string>
     <string name="content_settings_related_card_compact">Compact</string>
     <string name="content_settings_related_card_full_width">Full Width</string>
-    <string name="content_settings_video_title_lines_title">Video Title Lines</string>
-    <string name="content_settings_video_title_lines_subtitle">How many lines to show for video titles in the player</string>
-    <string name="settings_watch_actions_title">Action buttons</string>
-    <string name="settings_watch_actions_summary">Choose and order the buttons under a video</string>
-    <string name="settings_watch_actions_all_hidden">All buttons hidden</string>
-    <string name="watch_action_like_dislike">Like and dislike</string>
     <string name="content_settings_title_lines_1">1 line</string>
     <string name="content_settings_title_lines_2">2 lines</string>
     <string name="content_settings_title_lines_3">3 lines</string>
@@ -1040,23 +1023,14 @@
     <string name="content_settings_restored_music_mini_player_subtitle">Show your last music session after it\'s restored</string>
     <string name="settings_open_music_player_on_play_title">Open the full player for new songs</string>
     <string name="settings_open_music_player_on_play_summary">Off keeps a new song in the mini player</string>
-    <string name="content_settings_disable_shorts_player_title">Disable Shorts Player</string>
-    <string name="content_settings_disable_shorts_player_subtitle">Play Shorts in the regular video player</string>
-    <string name="content_settings_shorts_player_prompt_title">Shorts player suggestion</string>
-    <string name="content_settings_shorts_player_prompt_subtitle">Ask before opening videos under 2 minutes as Shorts</string>
     <string name="categories_region_picker_desc">Change trending region (current: %1$s)</string>
     <string name="content_settings_comments_enabled_title">Comments</string>
-    <string name="content_settings_comments_enabled_subtitle">Show comments under videos</string>
     <string name="content_settings_comments_preview_title">Comments preview</string>
-    <string name="content_settings_comments_preview_subtitle">Show the latest comment inside the comments card</string>
     <string name="content_settings_comment_gifs_title">GIFs in comments</string>
-    <string name="content_settings_comment_gifs_subtitle">Show GIFs people attach to comments</string>
     <string name="content_settings_comment_gifs_wifi_title">GIFs on Wi-Fi only</string>
-    <string name="content_settings_comment_gifs_wifi_subtitle">Tap to load them on mobile data</string>
     <string name="comment_gif_description">GIF in comment</string>
     <string name="comment_gif_show">Show GIF</string>
     <string name="content_settings_live_chat_enabled_title">Live chat</string>
-    <string name="content_settings_live_chat_enabled_subtitle">Show chat on live streams and their replays</string>
     <string name="nav_search">Search</string>
     <string name="nav_explore">Explore</string>
     <string name="nav_downloads">Downloads</string>
@@ -1088,13 +1062,6 @@
     <string name="player_settings_background_play_subtitle">Continue playing when app is in background</string>
     <string name="player_settings_keep_playing_after_swipe">Keep playing after closing Music Lite</string>
     <string name="player_settings_keep_playing_after_swipe_subtitle">Playback continues when you swipe Music Lite away from recent apps</string>
-    <string name="player_settings_shorts_background_play">Shorts Background Play</string>
-    <string name="player_settings_shorts_background_play_subtitle">Continue playing Shorts when app is in background</string>
-    <string name="player_settings_shorts_pip">Shorts Picture-in-Picture</string>
-    <string name="player_settings_shorts_pip_subtitle">Keep the Short in a floating window when you leave</string>
-    <string name="player_settings_shorts_continue_into_feed">Continue with recommendations</string>
-    <string name="player_settings_shorts_continue_into_feed_subtitle">Keep playing recommended Shorts when a queue ends</string>
-    <string name="player_settings_shorts_playback_mode_title">Shorts Playback Mode</string>
     <string name="player_settings_shorts_playback_mode_loop">Loop (repeat current short)</string>
     <string name="player_settings_shorts_playback_mode_auto_next">Auto Play Next (advance to next short)</string>
     <string name="player_settings_shorts_playback_mode_auto_interval">Auto-scroll after custom time</string>
@@ -1124,7 +1091,6 @@
     </plurals>
     <string name="player_settings_autoplay_countdown_dialog_body">Count down before the next video starts. You can replay, cancel or skip ahead while it runs.</string>
     <string name="autoplay_countdown_up_next">Up next</string>
-    <string name="autoplay_countdown_next_video">Next video</string>
     <string name="autoplay_countdown_cancel">Cancel</string>
     <string name="autoplay_countdown_restart">Restart</string>
     <string name="autoplay_countdown_play_now">Play now</string>
@@ -1151,11 +1117,7 @@
     <string name="player_settings_spherical_motion">Move phone to look around</string>
     <string name="player_settings_spherical_motion_summary">Dragging the video always works</string>
     <string name="player_settings_spherical_drag_speed">Look-around speed</string>
-    <string name="player_settings_ambient_mode_subtitle">Fills black bars with the video\'s colors</string>
     <string name="player_settings_ambient_glow">Ambient glow</string>
-    <string name="player_settings_ambient_glow_subtitle">The video\'s colors glow around the player</string>
-    <string name="player_settings_sponsorblock_video">SponsorBlock for this video</string>
-    <string name="loop_video">Loop video</string>
     <string name="player_settings_sponsorblock">SponsorBlock</string>
     <string name="player_settings_sponsorblock_subtitle">Skip sponsored segments</string>
     <string name="player_settings_dearrow">DeArrow</string>
@@ -1287,8 +1249,6 @@
     <string name="player_settings_seek_zone_forward">+%1$d s</string>
     <string name="player_settings_seek_zone_play_pause">Play / pause</string>
     <!-- Video and Music Quality Settings -->
-    <string name="video_quality_title">Video Quality</string>
-    <string name="video_quality_warning">Higher quality uses more data</string>
     <string name="music_quality_header">Music Audio Quality</string>
     <string name="music_quality_auto">Auto</string>
     <string name="music_quality_high">High</string>
@@ -2049,11 +2009,8 @@
     <!-- Player Controls -->
     <string name="btn_minimize">Minimize</string>
     <string name="captions">Captions</string>
-    <string name="pip_mode">Picture-in-Picture</string>
     <string name="previous_frame">Previous frame</string>
     <string name="next_frame">Next frame</string>
-    <string name="previous_video">Previous Video</string>
-    <string name="next_video">Next Video</string>
     <string name="fullscreen">Fullscreen</string>
     <string name="resize_to">Resize: %1$s</string>
     <string name="resize_fit">Fit</string>
@@ -2063,7 +2020,6 @@
     <string name="player_seek_release_to_cancel">Release to cancel</string>
     <!-- Shorts Player Features -->
     <!-- Shorts Quality Settings -->
-    <string name="shorts_quality_warning">Higher quality uses more data.</string>
     <!-- Video Queue / Play Next -->
     <string name="play_next_video">Play next</string>
     <string name="play_next_video_desc">Plays after the current video</string>
@@ -2140,25 +2096,13 @@
     <string name="audio_track_number_template">%1$s %2$d</string>
     <string name="subtitle_auto_generated_template">%1$s (%2$s)</string>
     <string name="subtitle_translated">translated</string>
-    <string name="subtitle_forced">forced</string>
-    <string name="subtitle_track_number">Track %1$d</string>
-    <string name="subtitle_origin_file">Subtitle file</string>
-    <string name="subtitle_origin_embedded">In the video file</string>
-    <string name="subtitle_add_file">Add subtitle file</string>
-    <string name="subtitle_timing">Timing</string>
-    <string name="subtitle_timing_in_sync">In sync with the video</string>
-    <string name="subtitle_timing_later_template">%1$s s later</string>
-    <string name="subtitle_timing_earlier_template">%1$s s earlier</string>
-    <string name="subtitle_timing_step_template">%1$s s</string>
     <string name="download_subtitle_file">Subtitle file</string>
     <string name="download_subtitle_file_subtitle">Save captions in your subtitle language beside videos downloaded without the menu</string>
-    <string name="subtitle_add_file_failed">Music Lite can’t read that file as subtitles</string>
     <string name="off">Off</string>
     <string name="on">On</string>
     <string name="player_settings">Player Settings</string>
     <string name="playback_speed">Playback Speed</string>
     <string name="autoplay_next">Auto-play Next Video</string>
-    <string name="subtitle_style">Subtitle Style</string>
     <string name="normal">Normal</string>
     <string name="done">Done</string>
     <string name="playlist_queue">Playlist queue</string>
@@ -2167,28 +2111,6 @@
     <string name="cast_to_tv">Cast to TV</string>
     <string name="dlna_cast_to_device">Cast to Device</string>
     <!-- Subtitle customization -->
-    <string name="subtitle_customization_title">Subtitle Customization</string>
-    <string name="subtitle_preview_text">Preview Subtitle Text</string>
-    <string name="subtitle_font_size_template">Font Size: %1$d</string>
-    <string name="subtitle_position_template">Position: %1$d</string>
-    <string name="subtitle_fullscreen_position_template">Position in fullscreen: %1$d</string>
-    <string name="subtitle_fullscreen_landscape">Landscape</string>
-    <string name="subtitle_fullscreen_vertical">Vertical</string>
-    <string name="subtitle_text_color">Text Color</string>
-    <string name="subtitle_background_color">Background Color</string>
-    <string name="subtitle_background_opacity_template">Background Opacity: %1$d%%</string>
-    <string name="subtitle_bold_text">Bold Text</string>
-    <string name="subtitle_window_color">Window Color</string>
-    <string name="subtitle_window_opacity_template">Window Opacity: %1$d%%</string>
-    <string name="subtitle_edge_style">Edge Style</string>
-    <string name="subtitle_edge_none">None</string>
-    <string name="subtitle_edge_outline">Outline</string>
-    <string name="subtitle_edge_drop_shadow">Drop shadow</string>
-    <string name="subtitle_edge_raised">Raised</string>
-    <string name="subtitle_edge_depressed">Depressed</string>
-    <string name="subtitle_edge_color">Edge Color</string>
-    <string name="subtitle_custom_color">Custom color</string>
-    <string name="subtitle_reset_default">Reset to Default</string>
     <!-- Check for Updates -->
     <string name="check_for_updates">Check for Updates</string>
     <string name="check_for_updates_subtitle">Tap to check for the latest version</string>
@@ -2534,8 +2456,6 @@
     <string name="recognition_clear_history">Clear history?</string>
     <string name="recognition_clear_history_body">This removes all recognized songs. This cannot be undone.</string>
     <string name="close_popup_player">Close popup player</string>
-    <string name="more_videos">More videos</string>
-    <string name="close_more_videos">Close more videos</string>
     <!-- Discord Rich Presence -->
     <string name="discord_presence_title">Discord Rich Presence</string>
     <string name="discord_presence_enable">Share playback activity</string>
@@ -2673,13 +2593,8 @@
     <string name="ui_playlist_removed_from_library">Playlist removed from library</string>
     <string name="audio_track_original">Original</string>
     <string name="audio_track_dubbed">Dubbed</string>
-    <string name="subtitle_load_failed">Couldn’t load %1$s subtitles — try again</string>
-    <string name="subtitle_unavailable_for_video">%1$s subtitles aren’t available for this video</string>
-    <string name="subtitle_translation_unavailable">Translation unavailable — showing %1$s</string>
     <string name="ui_skipped_segment">Skipped %1$s</string>
     <string name="sb_segment_notice">%1$s segment</string>
-    <string name="sb_off_for_video">SponsorBlock off for this video</string>
-    <string name="sb_on_for_video">SponsorBlock on for this video</string>
     <plurals name="sb_video_segments">
         <item quantity="one">%d segment in this video</item>
         <item quantity="other">%d segments in this video</item>
@@ -2929,8 +2844,6 @@
     <string name="error_failed_to_load_media">Failed to load media: %1$s</string>
     <string name="error_failed_to_load_media_invalid_streams">Failed to load media: Invalid streams</string>
     <string name="error_playback_retry_hint">Try again later or check your network connection.</string>
-    <string name="error_video_decoder_failed">The video decoder stopped working</string>
-    <string name="error_video_decoder_failed_hint">Tap Retry to load the video again.</string>
     <string name="download_waiting_network">Waiting for network</string>
     <string name="notification_download_waiting_network">Waiting for network. It resumes on its own.</string>
     <string name="download_waiting_storage">Waiting for storage</string>
@@ -3070,13 +2983,10 @@
     <string name="settings_section_player_buttons">Player buttons</string>
     <string name="settings_section_pip">Picture-in-picture and mini player</string>
     <string name="settings_section_language_captions">Language and captions</string>
-    <string name="settings_section_watch_page">Watch page</string>
-    <string name="settings_section_shorts_player">Shorts player</string>
     <string name="settings_section_music">Music</string>
     <string name="settings_section_advanced">Advanced</string>
     <string name="settings_keywords_autoplay">next video, up next, continuous play</string>
     <string name="settings_keywords_captions">subtitles, cc, closed captions</string>
-    <string name="settings_keywords_watch_actions">reorder, hide, like, save, download, share, copy link</string>
     <string name="settings_keywords_next_prev">skip, previous video, next video, double tap</string>
     <string name="settings_keywords_gestures">swipe, double tap, touch</string>
     <string name="settings_keywords_tilt_fullscreen">rotate, rotation lock, auto-rotate, landscape, sideways</string>
