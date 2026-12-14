@@ -49,8 +49,6 @@ import io.github.aedev.flow.ui.components.shared.ProvideDateDisplaySettings
 import io.github.aedev.flow.ui.components.shared.card.ProvideVideoCardState
 import io.github.aedev.flow.ui.screens.crash.CrashReportScreen
 import io.github.aedev.flow.ui.theme.FlowFontFamily
-import io.github.aedev.flow.ui.tv.FlowTvApp
-import io.github.aedev.flow.ui.tv.screens.TvProfileGate
 import io.github.aedev.flow.ui.utils.ProvideWindowSizeClass
 import io.github.aedev.flow.utils.FlowCrashHandler
 import kotlinx.coroutines.flow.StateFlow
@@ -160,17 +158,7 @@ internal fun FlowRoot(
 
                                 ProvideChannelGroupLabels {
                                     // One "Play on" for every player and both shells.
-                                        if (appUiRoot == AppUiRoot.TV) {
-                                            SideEffect { splashController.contentReady = true }
-                                            TvProfileGate(hasLink = deeplinkVideoId != null) { startSettings ->
-                                                FlowTvApp(
-                                                    deeplinkVideoId = deeplinkVideoId,
-                                                    isShort = isDeeplinkShort,
-                                                    onDeeplinkConsumed = links::consumeVideo,
-                                                    startSettings = startSettings,
-                                                )
-                                            }
-                                        } else {
+                                        run {
                                             ProvideChannelOrganizer {
                                                 FlowApp(
                                                     currentTheme = theme.themeMode,
