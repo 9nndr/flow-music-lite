@@ -37,8 +37,6 @@ import io.github.aedev.flow.ui.components.layout.navigation.LocalMediaNavigator
 import io.github.aedev.flow.ui.components.shared.ArtworkThumbnail
 import io.github.aedev.flow.ui.components.shared.ChannelAvatarStack
 import io.github.aedev.flow.ui.components.shared.FlowNavRow
-import io.github.aedev.flow.ui.components.shared.quickactions.MediaDetailsPage
-import io.github.aedev.flow.ui.components.shared.quickactions.MediaDetailsSubject
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionRow
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionsDefaults
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionsGroup
@@ -56,7 +54,7 @@ import io.github.aedev.flow.utils.YouTubeLink
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-private enum class SongMenuPage { Actions, Artists, Details, Save }
+private enum class SongMenuPage { Actions, Artists, Save }
 
 /** The player's "Pause crossfade" row; [paused] while crossfade is off until the app restarts. */
 @Immutable
@@ -99,22 +97,6 @@ fun MusicQuickActionsSheet(
     ) { sheet ->
         val close = sheet::close
         when (page) {
-            SongMenuPage.Details -> {
-                QuickActionsPageHeader(title = stringResource(R.string.details_metadata), onBack = toActions, onClose = close)
-                MediaDetailsPage(
-                    subject =
-                        MediaDetailsSubject(
-                            videoId = track.videoId,
-                            title = track.title,
-                            author = track.artist,
-                            album = track.album,
-                            channelId = track.channelId,
-                            viewCount = track.views,
-                            durationSeconds = track.duration,
-                        ),
-                )
-            }
-
             SongMenuPage.Artists -> {
                 MusicArtistsPage(artists = artists, avatars = avatars, onBack = toActions, onClose = close)
             }
@@ -158,20 +140,6 @@ fun MusicQuickActionsSheet(
                 QuickActionsGroup(
                     title = stringResource(R.string.recommendations_header),
                     rows = feedbackRows(track, viewModel, quickActions, close),
-                )
-                QuickActionsGroup(
-                    title = stringResource(R.string.more_header),
-                    rows =
-                        listOf(
-                            QuickActionRow("details") { shape ->
-                                FlowNavRow(
-                                    title = stringResource(R.string.details_metadata),
-                                    leadingIcon = Icons.Outlined.Info,
-                                    onClick = { page = SongMenuPage.Details },
-                                    shape = shape,
-                                )
-                            },
-                        ),
                 )
             }
         }
@@ -239,14 +207,6 @@ private fun playbackRows(
 ): List<QuickActionRow> {
     val navigator = LocalMediaNavigator.current
     return buildList {
-        if (viewModel.canStartRadio(track)) {
-            add(
-                actionRow("radio", Icons.Outlined.Radio, stringResource(R.string.start_radio), stringResource(R.string.start_radio_desc)) {
-                    viewModel.startRadio(track)
-                    onDismiss()
-                },
-            )
-        }
         add(
             actionRow(
                 "play_next",
@@ -282,25 +242,9 @@ private fun playbackRows(
                 },
             )
         }
-        player.onCastClick?.let { open ->
-            add(
-                actionRow("cast", Icons.Outlined.Cast, stringResource(R.string.cast_to_tv), stringResource(R.string.cast_to_tv_desc)) {
-                    open()
-                    onDismiss()
-                },
-            )
-        }
         player.onAudioEffectsClick?.let { open ->
             add(
                 actionRow("audio_effects", Icons.Outlined.GraphicEq, stringResource(R.string.audio_effects)) {
-                    open()
-                    onDismiss()
-                },
-            )
-        }
-        player.onSleepTimerClick?.let { open ->
-            add(
-                actionRow("sleep_timer", Icons.Outlined.Bedtime, stringResource(R.string.sleep_timer)) {
                     open()
                     onDismiss()
                 },
