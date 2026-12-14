@@ -210,6 +210,7 @@ fun FlowApp(
             // A screen reader exploring by touch would otherwise land on a bar that has moved off screen.
             hideOnScroll = bottomNavHideOnScroll && !usesNavigationRail && !rememberTouchExplorationEnabled(),
             routeKey = currentEntry?.id ?: currentRoute.value,
+            locked = false,
         )
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
