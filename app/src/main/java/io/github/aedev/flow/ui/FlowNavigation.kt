@@ -58,12 +58,8 @@ fun NavGraphBuilder.flowAppGraph(
     navController: NavHostController,
     mediaNavigator: MediaNavigator,
     currentRoute: MutableState<String>,
-    playerSheetState: PlayerDraggableState,
     musicPlayerSheetState: MusicPlayerSheetState,
     homeViewModel: HomeViewModel,
-    playerViewModel: VideoPlayerViewModel,
-    playerUiStateResult: State<VideoPlayerUiState>,
-    playerVisibleState: MutableState<Boolean>,
     disableShortsPlayer: Boolean = false,
     defaultStartRoute: String = "music",
     onMusicStarted: () -> Unit = {},
@@ -276,10 +272,6 @@ fun NavGraphBuilder.flowAppGraph(
 
     linkPlaybackRoutes(
         navController = navController,
-        playerViewModel = playerViewModel,
-        playerUiStateResult = playerUiStateResult,
-        playerSheetState = playerSheetState,
-        playerVisibleState = playerVisibleState,
         defaultStartRoute = defaultStartRoute,
         onMusicStarted = onMusicStarted,
     )

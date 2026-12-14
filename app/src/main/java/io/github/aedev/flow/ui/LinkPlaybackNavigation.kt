@@ -24,10 +24,6 @@ import io.github.aedev.flow.ui.screens.playlists.LinkedPlaylistViewModel
 /** Routes a link from another app opens to start playback; each plays, then leaves at once. */
 internal fun NavGraphBuilder.linkPlaybackRoutes(
     navController: NavHostController,
-    playerViewModel: VideoPlayerViewModel,
-    playerUiStateResult: State<VideoPlayerUiState>,
-    playerSheetState: PlayerDraggableState,
-    playerVisibleState: MutableState<Boolean>,
     defaultStartRoute: String,
     onMusicStarted: () -> Unit,
 ) {
@@ -50,8 +46,6 @@ internal fun NavGraphBuilder.linkPlaybackRoutes(
         val playlistId = backStackEntry.arguments?.getString(MUSIC_PLAYER_LIST_ARG)
 
         LaunchedEffect(videoId, playlistId) {
-            // The music player stays hidden while a video is loaded, so a music link closes it first.
-            if (playerViewModel.uiState.value.cachedVideo != null) GlobalPlayerState.requestDismiss()
             val queue = playlistId?.takeUnless(::isMix)?.let { links.musicQueue(videoId, it) }
             if (queue != null) {
                 musicPlayerViewModel.loadAndPlayTrack(queue.items[queue.startIndex], queue.items)
@@ -64,61 +58,6 @@ internal fun NavGraphBuilder.linkPlaybackRoutes(
         }
     }
 
-    // A video linked from inside a playlist: it plays with the playlist as its queue, then this route leaves.
-    composable(
-        route = LINKED_PLAYLIST_ROUTE_PATTERN,
-        arguments =
-            listOf(
-                navArgument(LINKED_PLAYLIST_ARG) { type = NavType.StringType },
-                navArgument(LINKED_VIDEO_ARG) { type = NavType.StringType },
-            ),
-    ) { backStackEntry ->
-        val playlistId = backStackEntry.arguments?.getString(LINKED_PLAYLIST_ARG).orEmpty()
-        val videoId = backStackEntry.arguments?.getString(LINKED_VIDEO_ARG).orEmpty()
-        val links: LinkedPlaylistViewModel = hiltViewModel()
-
-        LaunchedEffect(playlistId, videoId) {
-            val queue = links.videoQueue(playlistId, videoId)
-            if (queue != null) {
-                playerViewModel.playPlaylist(queue.items, queue.startIndex, queue.title, more = queue.more)
-            } else {
-                playerViewModel.playVideo(linkedVideo(videoId))
-            }
-            withFrameNanos { }
-            navController.popTransientRouteOrNavigateStart(defaultStartRoute)
-        }
-    }
-
-    composable(
-        route = PLAYER_ROUTE_PATTERN,
-        arguments = listOf(navArgument("videoId") { type = NavType.StringType }),
-    ) { backStackEntry ->
-        val videoId = backStackEntry.arguments?.getString("videoId")
-        val effectiveVideoId =
-            when {
-                !videoId.isNullOrEmpty() && videoId != "sample" -> videoId
-                else -> "jNQXAC9IVRw"
-            }
-
-        // Use passed state
-        val playerUiState = playerUiStateResult.value
-        LaunchedEffect(effectiveVideoId) {
-            if (!playerUiState.shouldExpandInsteadOfPlaying(effectiveVideoId, GlobalPlayerState.playerState.value.currentVideoId)) {
-                val video =
-                    playerUiState.cachedVideo?.takeIf { it.id == effectiveVideoId }
-                        ?: linkedVideo(effectiveVideoId)
-                playerViewModel.playVideo(video)
-            } else {
-                playerViewModel.showVideoPlayer()
-                playerVisibleState.value = true
-                playerSheetState.expand()
-            }
-            withFrameNanos { }
-            navController.popTransientRouteOrNavigateStart(defaultStartRoute)
-        }
-
-        Box(modifier = Modifier.fillMaxSize())
-    }
 }
 
 private const val LINKED_PLAYLIST_ARG = "playlistId"

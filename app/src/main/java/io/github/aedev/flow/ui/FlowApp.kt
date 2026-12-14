@@ -63,8 +63,6 @@ import io.github.aedev.flow.ui.components.shared.LocalMediaOpenOrigins
 import io.github.aedev.flow.ui.components.shared.LocalNetworkOnline
 import io.github.aedev.flow.ui.components.shared.MediaOpenOrigins
 import io.github.aedev.flow.ui.components.shared.SubscriptionBellAlerts
-import io.github.aedev.flow.ui.components.videoplayer.PlayerSheetValue
-import io.github.aedev.flow.ui.components.videoplayer.rememberPlayerDraggableState
 import io.github.aedev.flow.ui.screens.equalizer.EqualizerViewModel
 import io.github.aedev.flow.ui.screens.home.HomeViewModel
 import io.github.aedev.flow.ui.screens.notifications.NotificationViewModel
@@ -103,14 +101,11 @@ fun FlowApp(
     val navController = rememberNavController()
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
 
-    val playerViewModel: VideoPlayerViewModel = hiltViewModel(activity!!)
     // Activity-scoped so the unread badge has exactly one collector for the whole shell.
     val notificationViewModel: NotificationViewModel = hiltViewModel(activity)
     val equalizerViewModel: EqualizerViewModel = hiltViewModel(activity)
     // One for every root top bar's profile avatar, rather than one per back stack entry.
     val profileSwitchViewModel: ProfileSwitchViewModel = hiltViewModel(activity)
-    val playerUiStateResult = playerViewModel.uiState.collectAsStateWithLifecycle()
-    val playerUiState by playerUiStateResult
 
     val preferences = remember { PlayerPreferences(context) }
     val navigationVisibility = preferences.rememberNavigationVisibility()
@@ -218,34 +213,19 @@ fun FlowApp(
             locked = currentRoute.value == SHORTS_ROUTE_KEY,
         )
 
-    val isInPipMode by GlobalPlayerState.isInPipMode.collectAsState()
-    val currentVideo by GlobalPlayerState.currentVideo.collectAsState()
-    val isShortsPlayerRoute = currentRoute.value == SHORTS_ROUTE_KEY
-
-    LaunchedEffect(isShortsPlayerRoute) {
-        if (isShortsPlayerRoute) {
-            EnhancedPlayerManager.getInstance().pause()
-            GlobalPlayerState.hideMiniPlayer()
-        }
-    }
-
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val screenHeightPx = constraints.maxHeight.toFloat()
 
         val navBarBottomInset = WindowInsets.navigationBars.getBottom(density)
 
-        val playerSheetState = rememberPlayerDraggableState()
         val mediaOpenOrigins = remember { MediaOpenOrigins() }
-        val playerVisibleState = remember { mutableStateOf(false) }
-        var playerVisible by playerVisibleState
 
         val musicPlayerSheetState = rememberMusicPlayerSheetState()
         val musicMenus = rememberMusicMenus()
         val collapseExpandedPlayers: () -> Unit =
-            remember(playerSheetState, musicPlayerSheetState) {
+            remember(musicPlayerSheetState) {
                 {
-                    if (playerSheetState.currentValue == PlayerSheetValue.Expanded) playerSheetState.collapse()
                     if (musicPlayerSheetState.isExpanded) musicPlayerSheetState.collapse()
                 }
             }
@@ -266,14 +246,12 @@ fun FlowApp(
             onBeforeNavigate = collapseExpandedPlayers,
         )
 
-        val activeVideo = playerUiState.cachedVideo
-
         val currentMusicTrack by EnhancedMusicPlayerManager.currentTrack.collectAsStateWithLifecycle()
         val openMusicPlayerOnPlay = preferences.openMusicPlayerOnPlay.collectAsState(initial = false)
         // Shows the player for a song that just started, without a route: a navigation here used to
         // swap the page out and back for a frame, which the mini player now leaves in view.
         val onMusicStarted: () -> Unit =
-            remember(musicPlayerSheetState, playerViewModel) {
+            remember(musicPlayerSheetState) {
                 {
                     // One player at a time: a video still cached, even one playing in the
                     // background, would keep the music from showing its own mini player.
@@ -300,22 +278,9 @@ fun FlowApp(
             isFullscreen = false,
             preferences = preferences,
             musicPlayer = musicPlayerSheetState.takeIf { currentMusicTrack != null },
-            heroUnderStatusBar =
-                statusBarHero.heroUnderStatusBar &&
-                    !musicPlayerSheetState.isExpanded &&
-                    playerSheetState.currentValue != PlayerSheetValue.Expanded,
+            heroUnderStatusBar = statusBarHero.heroUnderStatusBar && !musicPlayerSheetState.isExpanded,
             pageUnderStatusBar = statusBarHero.pageUnderStatusBar,
         )
-
-        LaunchedEffect(isInPipMode) {
-            if (!isInPipMode) return@LaunchedEffect
-            navController.awaitGraph()
-            val video = currentVideo
-            val route = currentRoute.value
-            if (route != SHORTS_ROUTE_KEY && !route.startsWith("player") && video != null) {
-                navController.navigate("player/${video.id}")
-            }
-        }
 
         val activeMiniPlayer =
             resolveActiveMiniPlayer(
@@ -325,17 +290,15 @@ fun FlowApp(
         val isMusicSheetShown = activeMiniPlayer == ActiveMiniPlayer.Music
         val isPlayerCoveringContent = isMusicSheetShown && musicPlayerSheetState.isExpanded
         val barOnScreen = navigationBarShown(currentTab, currentEntry?.destination?.route, searchShowsNavBar, innerPagesShowNavBar)
-        val showBottomNav = !isInPipMode && barOnScreen && !isPlayerCoveringContent
-        // The video player covers the bar rather than removing it, so the bar can ride the collapse.
-        val barComposed = !isInPipMode && barOnScreen && !(isMusicSheetShown && musicPlayerSheetState.isExpanded)
+        val showBottomNav = barOnScreen && !isPlayerCoveringContent
+        val barComposed = barOnScreen && !(isMusicSheetShown && musicPlayerSheetState.isExpanded)
         val isBottomNavPresent = !usesNavigationRail && showBottomNav
         val isBottomNavShown = isBottomNavPresent && navScrollState.isBarVisible
         // The rail is hidden only where content goes truly full screen; the expanded players cover
         // it instead, so opening them never re-lays out the page beneath.
         val currentDestinationRoute = currentEntry?.destination?.route
         val isNavigationRailVisible =
-            !isInPipMode &&
-                needsOnboarding != null &&
+            needsOnboarding != null &&
                 currentDestinationRoute != "onboarding" &&
                 !(currentDestinationRoute == SHORTS_ROUTE_PATTERN && currentTab == null)
         val isMiniBarObscuringContent =
@@ -375,7 +338,7 @@ fun FlowApp(
             },
             barVisible = barComposed,
             barCovered = isPlayerCoveringContent,
-            barCoveredFraction = { if (playerVisible) 1f - playerSheetState.fraction else 0f },
+            barCoveredFraction = { 0f },
             barScrollState = navScrollState,
             barLook = bottomNavLook,
             railVisible = isNavigationRailVisible,
@@ -383,37 +346,20 @@ fun FlowApp(
             onRailWidthChanged = { navigationRailWidth = it },
         ) {
             ProvideMusicPlaybackState(
-                surfacesVisible = !musicPlayerSheetState.isExpanded && playerSheetState.currentValue != PlayerSheetValue.Expanded,
+                surfacesVisible = !musicPlayerSheetState.isExpanded,
             ) {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
-                    containerColor =
-                        if (isInPipMode) {
-                            androidx.compose.ui.graphics.Color.Black
-                        } else {
-                            androidx.compose.material3.MaterialTheme.colorScheme.background
-                        },
+                    containerColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
                     // Pages run under the bottom chrome and clear it themselves through LocalFlowBottomInsets.
                     contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 ) { paddingValues ->
                     val layoutDirection = LocalLayoutDirection.current
-                    val contentPadding =
-                        if (
-                            isShortsPlayerRoute
-                        ) {
-                            PaddingValues(
-                                start = paddingValues.calculateStartPadding(layoutDirection),
-                                top = 0.dp,
-                                end = paddingValues.calculateEndPadding(layoutDirection),
-                                bottom = bottomInsets.systemBottom,
-                            )
-                        } else {
-                            paddingValues
-                        }
+                    val contentPadding = paddingValues
                     Box(
                         modifier =
                             Modifier
-                                .padding(if (isInPipMode) PaddingValues(0.dp) else contentPadding)
+                                .padding(contentPadding)
                                 .nestedScroll(navScrollState.nestedScrollConnection),
                     ) {
                         if (needsOnboarding != null) {
@@ -466,12 +412,8 @@ fun FlowApp(
                                                 navController = navController,
                                                 mediaNavigator = mediaNavigator,
                                                 currentRoute = currentRoute,
-                                                playerSheetState = playerSheetState,
                                                 musicPlayerSheetState = musicPlayerSheetState,
                                                 homeViewModel = homeViewModel,
-                                                playerViewModel = playerViewModel,
-                                                playerUiStateResult = playerUiStateResult,
-                                                playerVisibleState = playerVisibleState,
                                                 disableShortsPlayer = disableShortsPlayer,
                                                 defaultStartRoute = defaultStartRoute,
                                                 onMusicStarted = onMusicStarted,
@@ -528,7 +470,7 @@ fun FlowApp(
         UpdateLaunchEffect(needsOnboarding = needsOnboarding) {
             navController.navigate(UPDATE_ROUTE) { launchSingleTop = true }
         }
-        TimesUpLaunchEffect(enabled = needsOnboarding == false && !isInPipMode) {
+        TimesUpLaunchEffect(enabled = needsOnboarding == false) {
             collapseExpandedPlayers()
             navController.navigate(TIMES_UP_ROUTE) { launchSingleTop = true }
         }
