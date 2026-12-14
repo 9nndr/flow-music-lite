@@ -40,7 +40,7 @@ internal fun LibraryKindHeader(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val focusManager = LocalFocusManager.current
-    val options = MediaKind.entries.map { FlowToggleOption(it, stringResource(it.labelRes), it.icon) }
+    val options = listOf(MediaKind.Music).map { FlowToggleOption(it, stringResource(it.labelRes), it.icon) }
     val search: @Composable (Modifier) -> Unit = { fieldModifier ->
         FlowSearchField(
             query = query,
