@@ -28,9 +28,6 @@ internal fun rememberPlayerQueueActions(
             onRemoveFromQueue = { index ->
                 viewModel.removeFromQueue(index)?.let { quickActions.announce(removedFromQueue, QuickActionUndo.MusicQueueRemoval(it)) }
             },
-            onRadioTrackClick = { viewModel.playRadioTrack(it) },
-            onPlayNextRadio = { viewModel.playNextFromRadio(it) },
-            onAddRadioToQueue = { viewModel.addRadioTrackToQueue(it) },
             onShuffleQueue = { viewModel.toggleShuffle() },
             onCycleRepeat = { viewModel.toggleRepeat() },
             onRemoveTracks = { indices ->

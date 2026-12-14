@@ -121,7 +121,6 @@ class MusicPlayerViewModel
                     _uiState.update { it.copy(lyricsTextAlign = align) }
                 }
             }
-            radioSwitch.observe()
         }
 
         private fun initializeObservers() {

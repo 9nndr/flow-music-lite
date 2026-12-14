@@ -11,23 +11,19 @@ internal enum class QueueRowMenuAction {
     SELECT,
 }
 
-/** A radio suggestion can only join the queue; a queued row moves within it or leaves it. */
+/** What a queued row can do: move within the queue, leave it, or be selected. */
 internal fun queueRowMenuActions(
-    isRadioItem: Boolean,
     index: Int,
     lastIndex: Int,
 ): List<QueueRowMenuAction> =
-    if (isRadioItem) {
-        listOf(QueueRowMenuAction.PLAY_NEXT, QueueRowMenuAction.ADD_TO_QUEUE)
-    } else {
-        buildList {
-            add(QueueRowMenuAction.PLAY_NEXT)
-            if (index > 0) add(QueueRowMenuAction.MOVE_UP)
-            if (index < lastIndex) {
-                add(QueueRowMenuAction.MOVE_DOWN)
-                add(QueueRowMenuAction.MOVE_TO_END)
-            }
-            add(QueueRowMenuAction.REMOVE)
-            add(QueueRowMenuAction.SELECT)
+    buildList {
+        add(QueueRowMenuAction.PLAY_NEXT)
+        if (index > 0) add(QueueRowMenuAction.MOVE_UP)
+        if (index < lastIndex) {
+            add(QueueRowMenuAction.MOVE_DOWN)
+            add(QueueRowMenuAction.MOVE_TO_END)
         }
+        add(QueueRowMenuAction.REMOVE)
+        add(QueueRowMenuAction.SELECT)
+    }
     }

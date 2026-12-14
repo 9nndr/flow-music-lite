@@ -250,7 +250,7 @@ internal fun QueueList(
                             rowKey = localKeys.getOrNull(index) ?: track.videoId,
                             onClick = { if (selecting) selection.toggle(key) else actions.onTrackClick(index) },
                             onSwipe = { swipe -> onQueueSwipe(swipe, index) },
-                            onMenu = if (isCurrent || selecting) null else ({ menuTarget = QueueMenuTarget(track, index, false) }),
+                            onMenu = if (isCurrent || selecting) null else ({ menuTarget = QueueMenuTarget(track, index) }),
                             selected = if (selecting) key in picked else null,
                             modifier =
                                 Modifier
@@ -342,7 +342,7 @@ internal fun QueueList(
 /** Room under the last row so the selection toolbar never covers it. */
 private val SelectionToolbarRoom = 96.dp
 
-/** The row a queue menu is open for; a radio row has no queue index. */
+/** The row a queue menu is open for. */
 private class QueueMenuTarget(
     val track: MusicTrack,
     val index: Int,
