@@ -205,17 +205,29 @@ else
 fi
 echo "top bar nodes: $(echo "$dump_tree" | grep -o 'content-desc="[^"]*"' | head -8 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 logs home-topbar
-say "track menu: open a music card's menu and check it offers no video row"
-tap_desc "خيارات إضافية" || tap 85 30
+say "track menu: open a song's menu and check it offers no video row"
+# The first screen of the music home is collections; scroll to a shelf of songs, then open a menu.
+adb shell input swipe $((W * 50 / 100)) $((H * 80 / 100)) $((W * 50 / 100)) $((H * 30 / 100)) 300
+sleep 2
+adb shell input swipe $((W * 50 / 100)) $((H * 80 / 100)) $((W * 50 / 100)) $((H * 30 / 100)) 300
+sleep 3
+shot 10b-music-songs
+if tap_desc "خيارات إضافية"; then
+  echo "ok: tapped a song's overflow button" | tee -a "$OUT/checks.txt"
+else
+  # Long-pressing a card opens the same menu.
+  adb shell input swipe $((W * 20 / 100)) $((H * 55 / 100)) $((W * 20 / 100)) $((H * 55 / 100)) 900
+  echo "long-pressed a card instead" | tee -a "$OUT/checks.txt"
+fi
 sleep 4
 shot 11-track-menu
 menu_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
 if echo "$menu_tree" | grep -qF "مشاهدة الفيديو"; then
   echo "FAIL: the track menu still offers watch video" | tee -a "$OUT/checks.txt"
 else
-  echo "ok: the track menu has no watch-video row" | tee -a "$OUT/checks.txt"
+  echo "ok: the open menu has no watch-video row" | tee -a "$OUT/checks.txt"
 fi
-echo "track menu nodes: $(echo "$menu_tree" | grep -o 'text="[^"]*"' | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+echo "track menu nodes: $(echo "$menu_tree" | grep -o 'text="[^"]*"' | head -16 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 logs track-menu
 adb shell input keyevent 4
 
