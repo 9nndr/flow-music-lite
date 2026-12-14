@@ -102,10 +102,10 @@ fun FlowApp(
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
 
     // Activity-scoped so the unread badge has exactly one collector for the whole shell.
-    val notificationViewModel: NotificationViewModel = hiltViewModel(activity)
-    val equalizerViewModel: EqualizerViewModel = hiltViewModel(activity)
+    val notificationViewModel: NotificationViewModel = hiltViewModel(activity!!)
+    val equalizerViewModel: EqualizerViewModel = hiltViewModel(activity!!)
     // One for every root top bar's profile avatar, rather than one per back stack entry.
-    val profileSwitchViewModel: ProfileSwitchViewModel = hiltViewModel(activity)
+    val profileSwitchViewModel: ProfileSwitchViewModel = hiltViewModel(activity!!)
 
     val preferences = remember { PlayerPreferences(context) }
     val navigationVisibility = preferences.rememberNavigationVisibility()
