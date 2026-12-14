@@ -26,4 +26,3 @@ internal fun queueRowMenuActions(
         add(QueueRowMenuAction.REMOVE)
         add(QueueRowMenuAction.SELECT)
     }
-    }
