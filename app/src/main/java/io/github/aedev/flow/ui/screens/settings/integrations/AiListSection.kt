@@ -65,10 +65,6 @@ internal fun SettingsListScope.aiListSection(
             )
         }
     }
-    group(key = "integrations.ai_report.group", header = R.string.ai_report_header, footer = R.string.ai_report_footer) {
-        switch(IntegrationsIndex.aiReport, viewModel.aiReport, viewModel::setAiReport, icon = Icons.Outlined.Flag)
-        nav(IntegrationsIndex.aiReportName, onClick = onEditReportName, value = reportName, enabled = reportEnabled)
-    }
 }
 
 /**

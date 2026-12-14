@@ -222,7 +222,6 @@
     <string name="repeat">Repeat</string>
     <string name="repeat_mode_off">Repeat off</string>
     <string name="repeat_mode_all">Repeat all</string>
-    <string name="repeat_mode_one">Repeat one</string>
     <string name="error_occurred">An error occurred</string>
     <string name="autoplay">Autoplay</string>
     <string name="move_up">Move up</string>
@@ -283,7 +282,6 @@
     <string name="title_label">Title</string>
     <string name="artist_label">Artist</string>
     <string name="album_label">Album</string>
-    <string name="video_id_label">Video ID</string>
     <string name="codec_label">Codec</string>
     <string name="sample_rate_label">Sample Rate</string>
     <string name="bitrate_label">Bitrate</string>
@@ -300,7 +298,6 @@
     <string name="quality_auto_template">Auto (%1$dp)</string>
     <string name="quality_auto_with_resolution">Auto (%1$s)</string>
     <string name="play_mode_suggestion_title">Play Mode Suggestion</string>
-    <string name="play_mode_suggestion_body">This video is less than 2 minutes long. Would you like to switch to a specialized player?</string>
     <string name="music_service_disabled">Music can\'t play. Music Lite\'s music service is turned off on this device.</string>
     <plurals name="channels_count">
         <item quantity="one">%d channel</item>
@@ -475,7 +472,6 @@
     <string name="chapters">Chapters</string>
     <string name="transcript">Transcript</string>
     <string name="transcript_subtitle">Follow along using the transcript.</string>
-    <string name="transcript_unavailable">No transcript is available for this video</string>
     <string name="transcript_search_hint">Search transcript</string>
     <string name="transcript_no_matches">No lines match your search</string>
     <string name="transcript_resync">Sync to video</string>
@@ -672,7 +668,6 @@
     <string name="share_community_post">Share community post</string>
     <string name="no_playlists_found">No playlists found</string>
     <string name="subscribers_count_template">%1$s subscribers</string>
-    <string name="views_count_short_template">%1$s views</string>
     <!-- Channel Search -->
     <string name="channel_search_hint">Search in channel</string>
     <string name="channel_search_open">Search in channel</string>
@@ -1001,15 +996,12 @@
     <string name="theme_desc_caffeine">Coffee tones balanced with cream and espresso.</string>
     <string name="theme_desc_claude">Warm clay accents on paper-like surfaces.</string>
     <!-- Content Settings -->
-    <string name="settings_related_collections_title">Playlists and Shorts in related</string>
-    <string name="settings_keywords_related_collections">mix, mixes, playlist, shorts, shelf, up next</string>
     <!-- Home Feed -->
     <string name="home_preview_mute">Mute preview</string>
     <string name="home_preview_unmute">Unmute preview</string>
     <string name="content_settings_home_feed_disabled_title">Home Feed Disabled</string>
     <string name="content_settings_home_feed_disabled_body">Personalized recommendations are turned off. You can re-enable this in Content Settings.</string>
     <!-- Video Player Related Card Style -->
-    <string name="content_settings_related_card_style_title">Related Video Card Style</string>
     <string name="content_settings_related_card_compact">Compact</string>
     <string name="content_settings_related_card_full_width">Full Width</string>
     <string name="content_settings_title_lines_1">1 line</string>
@@ -1055,7 +1047,6 @@
     <string name="player_settings_mini_player_continue_watching_subtitle">Automatically pop up the last watched video</string>
     <string name="player_settings_minimize_to_audio_bar_title">Minimize to audio bar</string>
     <string name="player_settings_minimize_to_audio_bar_subtitle">Collapsed videos keep playing as sound only</string>
-    <string name="player_mini_player_continue_watching_label">Continue watching</string>
     <!-- Player Settings -->
     <string name="player_settings_background_play">Background Play</string>
     <string name="pip_listen_in_background">Listen in background</string>
@@ -1109,13 +1100,10 @@
     <string name="player_settings_normalize_volume">Normalize volume</string>
     <string name="player_settings_normalize_volume_summary">Turn loud videos down to the same level, like youtube.com</string>
     <string name="player_settings_stable_volume">Stable volume</string>
-    <string name="player_settings_stable_volume_unavailable">Not available for this video</string>
     <string name="player_settings_display">Display</string>
     <string name="player_settings_ambient_mode">Ambient mode</string>
     <string name="player_settings_spherical_view">360° view</string>
-    <string name="player_settings_spherical_view_summary">Drag to look around this video</string>
     <string name="player_settings_spherical_motion">Move phone to look around</string>
-    <string name="player_settings_spherical_motion_summary">Dragging the video always works</string>
     <string name="player_settings_spherical_drag_speed">Look-around speed</string>
     <string name="player_settings_ambient_glow">Ambient glow</string>
     <string name="player_settings_sponsorblock">SponsorBlock</string>
@@ -1161,11 +1149,8 @@
     <string name="sb_action_seek_bar_only">Show in seek bar</string>
     <string name="sb_action_disable">Disable</string>
     <string name="sb_action_jump_button">Show a jump button</string>
-    <string name="sb_action_jump_button_detail">Offers the jump for 10 seconds as the video starts</string>
-    <string name="sb_jump_to_highlight">Jump to highlight</string>
     <string name="sb_jump">Jump</string>
     <string name="sb_skip_notice_title">Show skip message</string>
-    <string name="sb_skip_notice_summary">Shows a message when a segment is skipped</string>
     <string name="sb_skip_style_title">Skip button style</string>
     <string name="sb_skip_style_full">Full</string>
     <string name="sb_skip_style_full_detail">Names the segment</string>
@@ -1182,8 +1167,6 @@
     <string name="sb_submit_category">Category</string>
     <string name="sb_submit_swap">Swap timestamps</string>
     <string name="sb_submit_create">Create Segment</string>
-    <string name="sb_submit_success">✓ Segment submitted successfully</string>
-    <string name="sb_submit_error">Failed to submit segment. Please try again.</string>
     <!-- Bottom sheet section labels -->
     <string name="section_channel">Channel</string>
     <string name="section_algorithm">Your feed</string>
@@ -1207,13 +1190,8 @@
     <string name="player_settings_subtitle_language_none_desc">Use the first caption track the video offers</string>
     <string name="player_settings_auto_enable_subtitles">Turn Captions On Automatically</string>
     <string name="player_settings_auto_enable_subtitles_subtitle">Turn on captions in your preferred language</string>
-    <string name="player_settings_video_codec_dialog_title">Default audio codec</string>
-    <string name="player_settings_video_codec_dialog_body">The codec Music Lite picks first. You can still choose any codec from the quality menu. H.264 plays smoothest on most devices. AV1 and VP9 use less data but need more power.</string>
-    <string name="player_settings_video_codec_auto_desc">Let the app choose (prefers H.264)</string>
     <string name="player_settings_video_codec_fallback">Fallback Codec</string>
     <string name="player_settings_video_codec_fallback_auto">Automatic</string>
-    <string name="player_settings_video_codec_fallback_dialog_body">Used when a video isn\'t available in your preferred codec. Automatic usually picks H.264.</string>
-    <string name="player_settings_video_codec_fallback_auto_desc">Let the app choose (prefers H.264)</string>
     <!-- Player Gestures -->
     <string name="player_settings_double_tap_seek">Double-Tap Seek Duration</string>
     <plurals name="player_settings_double_tap_seek_subtitle">
@@ -1809,7 +1787,6 @@
     <string name="music_player_mode_video">Video</string>
     <string name="music_video_unavailable">This song has no music video</string>
     <string name="music_video_failed">Couldn\'t load the music video</string>
-    <string name="music_watch_video">Watch video</string>
     <string name="settings_pause_video_muted_title">Pause video when muted</string>
     <string name="settings_pause_music_muted_summary">Resume when the volume comes back</string>
     <string name="home_new_videos">New videos</string>
@@ -1817,7 +1794,6 @@
     <string name="settings_resume_from_headphones_summary">A Play button on headphones restarts your last songs</string>
     <string name="playback_background_restricted_title">Background activity is restricted</string>
     <string name="playback_background_restricted_subtitle">Your phone may stop Music Lite when you swipe it away. Tap to allow it.</string>
-    <string name="music_watch_video_desc">Open the music video in the video player</string>
     <string name="music_content_language_title">Content language</string>
     <string name="music_content_language_follow_app">Follow app language</string>
     <string name="music_content_language_dialog_title">Select content language</string>
@@ -2594,7 +2570,6 @@
     <string name="audio_track_original">Original</string>
     <string name="audio_track_dubbed">Dubbed</string>
     <string name="ui_skipped_segment">Skipped %1$s</string>
-    <string name="sb_segment_notice">%1$s segment</string>
     <plurals name="sb_video_segments">
         <item quantity="one">%d segment in this video</item>
         <item quantity="other">%d segments in this video</item>
@@ -2623,7 +2598,6 @@
     <string name="toast_failed_to_add_track">Failed to add track</string>
     <string name="toast_saved_playlist_to_music_library">Playlist saved to your music library</string>
     <string name="playlist_move_to_music">Move to Music</string>
-    <string name="playlist_move_to_videos">Move to Videos</string>
     <string name="playlist_moved_to_music">Moved to Music</string>
     <string name="playlist_moved_to_videos">Moved to Videos</string>
     <string name="toast_failed_to_save_playlist">Failed to save playlist</string>
@@ -2823,7 +2797,6 @@
     <string name="downloads_sort_channel">Channel</string>
     <string name="downloads_storage_used">%1$s in Music Lite</string>
     <string name="downloads_storage_free">%1$s free</string>
-    <string name="downloads_storage_videos">Videos %1$s</string>
     <string name="downloads_storage_music">Music %1$s</string>
     <string name="downloads_section_in_progress">In progress</string>
     <string name="downloads_section_downloaded">Downloaded</string>
@@ -3041,7 +3014,6 @@
     <string name="thumbnail_quality_low_desc">Least data, softer on large cards</string>
     <string name="thumbnail_quality_off">Off</string>
     <string name="thumbnail_quality_off_desc">Loads none, except for downloads and device files</string>
-    <string name="thumbnail_quality_notice">Lower quality or Off saves data on every feed and on Shorts. Downloads and device files keep their covers.</string>
     <string name="settings_keywords_thumbnails">thumbnail, images, data saver, data usage, hide thumbnails, no images</string>
     <string name="settings_quality_wifi">On Wi-Fi</string>
     <string name="settings_quality_mobile">On mobile data</string>
@@ -3054,7 +3026,6 @@
     <string name="settings_quality_remember">Remember video quality</string>
     <string name="settings_quality_remember_summary">A quality picked in the player becomes the default</string>
     <string name="settings_quality_lower_when_small">Lower quality in mini player and PiP</string>
-    <string name="settings_quality_lower_when_small_summary">Auto uses up to 480p while the video is small</string>
     <string name="settings_quality_limit_frame_rate">Limit to 30 fps</string>
     <string name="settings_quality_metered_wifi">Metered Wi-Fi uses mobile data quality</string>
     <string name="settings_quality_metered_wifi_summary">Hotspots and networks marked metered in Android</string>
@@ -3664,13 +3635,10 @@
     <string name="ai_hidden_artists_header">Artists</string>
     <string name="ai_hidden_show">Show</string>
     <string name="ai_report_header">Report AI channels</string>
-    <string name="ai_report_enabled_title">Report from the video menu</string>
-    <string name="ai_report_enabled_summary">Adds Report AI channel to video menus and the video page</string>
     <string name="ai_report_name_title">Submitter name</string>
     <string name="ai_report_name_unset">Not set</string>
     <string name="ai_report_name_dialog_body">AiSList shows this name next to your reports on its public leaderboard.</string>
     <string name="ai_report_name_hint">Name</string>
-    <string name="ai_report_footer">A report sends the channel, the video and your submitter name to AiSList. Their reviewers check it before the channel is added.</string>
     <string name="ai_report_action">Report AI channel</string>
     <string name="player_action_report_ai">Report AI</string>
     <string name="ai_report_looking_up">Looking up the channel…</string>

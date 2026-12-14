@@ -1,52 +1,17 @@
 package io.github.aedev.flow.ui.screens.settings.quality
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DataUsage
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.SmartDisplay
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.local.MusicAudioQuality
-import io.github.aedev.flow.data.local.ThumbnailQuality
-import io.github.aedev.flow.data.local.VideoCodec
-import io.github.aedev.flow.data.local.VideoQuality
 import io.github.aedev.flow.ui.components.settings.SettingsPage
-import io.github.aedev.flow.ui.components.settings.SettingsTabs
-import io.github.aedev.flow.ui.components.settings.nav
-import io.github.aedev.flow.ui.components.settings.notice
 import io.github.aedev.flow.ui.components.settings.option
-import io.github.aedev.flow.ui.components.settings.switch
-import io.github.aedev.flow.ui.components.shared.FlowChoice
-import io.github.aedev.flow.ui.components.shared.FlowChoiceDialog
-import io.github.aedev.flow.ui.components.shared.FlowConnectedToggleGroup
-import io.github.aedev.flow.ui.components.shared.FlowToggleOption
 import io.github.aedev.flow.ui.screens.settings.index.QualityIndex
 
-private val TabsBottomPadding = 8.dp
-
-private enum class QualityPicker {
-    VIDEO_WIFI,
-    VIDEO_MOBILE,
-    SHORTS_WIFI,
-    SHORTS_MOBILE,
-    CODEC,
-    FALLBACK_CODEC,
-    THUMBNAILS_WIFI,
-    THUMBNAILS_MOBILE,
-}
-
-/** Default quality for regular videos, Shorts and music, one media kind at a time. */
+/** The quality music is fetched at. */
 @Composable
 internal fun QualitySettingsScreen(
     onBack: (() -> Unit)?,
@@ -54,26 +19,7 @@ internal fun QualitySettingsScreen(
     tab: String?,
     viewModel: QualitySettingsViewModel = hiltViewModel(),
 ) {
-    val videoWifi by viewModel.videoWifi.collectAsStateWithLifecycle()
-    val videoMobile by viewModel.videoMobile.collectAsStateWithLifecycle()
-    val shortsWifi by viewModel.shortsWifi.collectAsStateWithLifecycle()
-    val shortsMobile by viewModel.shortsMobile.collectAsStateWithLifecycle()
     val music by viewModel.music.collectAsStateWithLifecycle()
-    val codec by viewModel.codec.collectAsStateWithLifecycle()
-    val fallbackCodec by viewModel.fallbackCodec.collectAsStateWithLifecycle()
-    val hardwareAv1 by viewModel.hardwareAv1.collectAsStateWithLifecycle()
-    val thumbnailsWifi by viewModel.thumbnailsWifi.collectAsStateWithLifecycle()
-    val thumbnailsMobile by viewModel.thumbnailsMobile.collectAsStateWithLifecycle()
-    var picker by rememberSaveable { mutableStateOf<QualityPicker?>(null) }
-
-    val videoWifiLabel = stringResource(videoQualityLabel(videoWifi))
-    val videoMobileLabel = stringResource(videoQualityLabel(videoMobile))
-    val shortsWifiLabel = stringResource(videoQualityLabel(shortsWifi))
-    val shortsMobileLabel = stringResource(videoQualityLabel(shortsMobile))
-    val codecLabel = codecLabel(codec)
-    val fallbackLabel = codecLabel(fallbackCodec)
-    val thumbnailsWifiLabel = stringResource(thumbnailQualityLabel(thumbnailsWifi))
-    val thumbnailsMobileLabel = stringResource(thumbnailQualityLabel(thumbnailsMobile))
     val musicLabels = MusicQualities.associateWith { stringResource(musicQualityLabel(it)) }
     val musicAutoSummary = stringResource(R.string.settings_music_quality_auto_summary)
 
@@ -92,139 +38,6 @@ internal fun QualitySettingsScreen(
                     onClick = { viewModel.setMusic(quality) },
                 )
             }
-        }
-    }
-
-    picker?.let { open ->
-        QualityPickerDialog(
-            picker = open,
-            state =
-                QualityPickerState(
-                    videoWifi,
-                    videoMobile,
-                    shortsWifi,
-                    shortsMobile,
-                    codec,
-                    fallbackCodec,
-                    thumbnailsWifi,
-                    thumbnailsMobile,
-                    hardwareAv1,
-                ),
-            viewModel = viewModel,
-            onDismiss = { picker = null },
-        )
-    }
-}
-
-private data class QualityPickerState(
-    val videoWifi: VideoQuality,
-    val videoMobile: VideoQuality,
-    val shortsWifi: VideoQuality,
-    val shortsMobile: VideoQuality,
-    val codec: VideoCodec,
-    val fallbackCodec: VideoCodec,
-    val thumbnailsWifi: ThumbnailQuality,
-    val thumbnailsMobile: ThumbnailQuality,
-    val hardwareAv1: Boolean,
-)
-
-@Composable
-private fun QualityPickerDialog(
-    picker: QualityPicker,
-    state: QualityPickerState,
-    viewModel: QualitySettingsViewModel,
-    onDismiss: () -> Unit,
-) {
-    @Composable
-    fun resolution(
-        title: Int,
-        options: List<VideoQuality>,
-        selected: VideoQuality,
-        onSelect: (VideoQuality) -> Unit,
-    ) = FlowChoiceDialog(
-        title = stringResource(title),
-        options = options.map { FlowChoice(it, stringResource(videoQualityLabel(it))) },
-        selected = selected,
-        onSelect = onSelect,
-        onDismiss = onDismiss,
-    )
-
-    @Composable
-    fun thumbnails(
-        title: Int,
-        selected: ThumbnailQuality,
-        onSelect: (ThumbnailQuality) -> Unit,
-    ) = FlowChoiceDialog(
-        title = stringResource(title),
-        options =
-            ThumbnailQualities.map {
-                FlowChoice(it, stringResource(thumbnailQualityLabel(it)), stringResource(thumbnailQualityDescription(it)))
-            },
-        selected = selected,
-        onSelect = onSelect,
-        onDismiss = onDismiss,
-    )
-
-    when (picker) {
-        QualityPicker.VIDEO_WIFI -> {
-            resolution(R.string.settings_quality_wifi, VideoQualities, state.videoWifi, viewModel::setVideoWifi)
-        }
-
-        QualityPicker.VIDEO_MOBILE -> {
-            resolution(R.string.settings_quality_mobile, VideoQualities, state.videoMobile, viewModel::setVideoMobile)
-        }
-
-        QualityPicker.SHORTS_WIFI -> {
-            resolution(R.string.settings_quality_wifi, VideoQualities, state.shortsWifi, viewModel::setShortsWifi)
-        }
-
-        QualityPicker.SHORTS_MOBILE -> {
-            resolution(R.string.settings_quality_mobile, VideoQualities, state.shortsMobile, viewModel::setShortsMobile)
-        }
-
-        QualityPicker.THUMBNAILS_WIFI -> {
-            thumbnails(R.string.settings_quality_wifi, state.thumbnailsWifi, viewModel::setThumbnailsWifi)
-        }
-
-        QualityPicker.THUMBNAILS_MOBILE -> {
-            thumbnails(R.string.settings_quality_mobile, state.thumbnailsMobile, viewModel::setThumbnailsMobile)
-        }
-
-        QualityPicker.CODEC -> {
-            val autoDescription = stringResource(R.string.player_settings_video_codec_auto_desc)
-            FlowChoiceDialog(
-                title = stringResource(R.string.player_settings_video_codec_dialog_title),
-                description = stringResource(R.string.player_settings_video_codec_dialog_body),
-                options =
-                    codecChoices(state.hardwareAv1, state.codec).map {
-                        FlowChoice(it, codecLabel(it), autoDescription.takeIf { _ -> it == VideoCodec.AUTO })
-                    },
-                selected = state.codec,
-                onSelect = viewModel::setCodec,
-                onDismiss = onDismiss,
-            )
-        }
-
-        QualityPicker.FALLBACK_CODEC -> {
-            val autoDescription = stringResource(R.string.player_settings_video_codec_fallback_auto_desc)
-            FlowChoiceDialog(
-                title = stringResource(R.string.player_settings_video_codec_fallback),
-                description = stringResource(R.string.player_settings_video_codec_fallback_dialog_body),
-                options =
-                    fallbackCodecs(state.codec, codecChoices(state.hardwareAv1, state.fallbackCodec)).map {
-                        FlowChoice(
-                            it,
-                            codecLabel(it),
-                            autoDescription.takeIf { _ ->
-                                it ==
-                                    VideoCodec.AUTO
-                            },
-                        )
-                    },
-                selected = state.fallbackCodec,
-                onSelect = viewModel::setFallbackCodec,
-                onDismiss = onDismiss,
-            )
         }
     }
 }
