@@ -89,7 +89,6 @@ internal fun QueueTrackRow(
     track: MusicTrack,
     isCurrent: Boolean,
     isPlaying: Boolean,
-    isRadioItem: Boolean,
     isDragging: Boolean,
     swipeEnabled: Boolean,
     isDownloaded: Boolean,
@@ -120,10 +119,7 @@ internal fun QueueTrackRow(
                 density = density.density,
                 itemWidthPx = { rowSizePx.width.toFloat() },
                 haptics = haptics,
-                // A radio row joins the queue on either swipe, so it leaves the radio list too.
-                flyOffOnCommit = { towardsLeft ->
-                    isRadioItem || (if (towardsLeft) currentLeftSwipe else currentRightSwipe).leavesList
-                },
+                flyOffOnCommit = { towardsLeft -> (if (towardsLeft) currentLeftSwipe else currentRightSwipe).leavesList },
                 onCommit = { towardsLeft -> currentOnSwipe(if (towardsLeft) currentLeftSwipe else currentRightSwipe) },
             )
         }
@@ -299,17 +295,6 @@ internal fun QueueTrackRow(
                         contentDescription = stringResource(R.string.downloaded),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp),
-                    )
-                }
-                if (isRadioItem) {
-                    Icon(
-                        imageVector = Icons.Rounded.Sensors,
-                        contentDescription = stringResource(R.string.music_endless_radio_title),
-                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
-                        modifier =
-                            Modifier
-                                .padding(end = 4.dp)
-                                .size(18.dp),
                     )
                 }
             }
