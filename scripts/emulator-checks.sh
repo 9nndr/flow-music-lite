@@ -108,6 +108,21 @@ for target in appearance content backup network security sync; do
 done
 logs settings
 
+say "make sure the app is past onboarding before the settings pages"
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+sleep 5
+# The welcome button, then each step's skip link and forward arrow, until the app's own pages show.
+tap 30 94
+sleep 3
+for step in 1 2 3 4 5 6; do
+  tap 5 7
+  sleep 1
+  tap 93 94
+  sleep 2
+done
+adb shell input keyevent 4
+sleep 2
+
 say "settings pages carry no video rows"
 for target in playback quality downloads integrations; do
   adb shell am start -a android.intent.action.VIEW -d "flow://settings?target=$target" "$PKG" >/dev/null 2>&1 || true
