@@ -75,6 +75,8 @@ fun HomeScreen(
     onShortClick: (ShortsQueueSource) -> Unit,
     onSearchClick: () -> Unit,
     showSearchAction: Boolean = true,
+    titleRes: Int = R.string.app_name_uppercase,
+    showLogoIcon: Boolean = true,
     onNavigateToHistory: () -> Unit = {},
     onOpenShortsFeed: () -> Unit = {},
     onPlayMix: (videos: List<Video>, title: String) -> Unit = { _, _ -> },
@@ -91,6 +93,7 @@ fun HomeScreen(
     val homeFeedEnabled by preferences.homeFeedEnabled.collectAsStateWithLifecycle(initialValue = true)
     val refreshHomeOnReselect by preferences.refreshHomeOnReselect.collectAsStateWithLifecycle(initialValue = true)
     val showAppLogoIcon by preferences.showAppLogoIcon.collectAsStateWithLifecycle(initialValue = true)
+    val logoVisible = showLogoIcon && showAppLogoIcon
     val deepFlowActive by preferences.deepFlowActive.collectAsStateWithLifecycle(initialValue = false)
 
     val gridStates = rememberHomeGridStates()
@@ -160,7 +163,7 @@ fun HomeScreen(
                 FlowTopBar(
                     title = {
                         Text(
-                            stringResource(R.string.app_name_uppercase),
+                            stringResource(titleRes),
                             modifier = logoClicks,
                             style =
                                 MaterialTheme.typography.titleLarge.copy(
@@ -170,7 +173,7 @@ fun HomeScreen(
                         )
                     },
                     leading =
-                        if (showAppLogoIcon) {
+                        if (logoVisible) {
                             {
                                 FlowHeaderLogoIcon(
                                     isDeepFlowActive = deepFlowActive,

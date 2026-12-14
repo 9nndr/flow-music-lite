@@ -14,6 +14,7 @@ import io.github.aedev.flow.data.localmedia.LocalMediaIds
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.music.model.toMusicTrack
 import io.github.aedev.flow.data.music.model.toVideo
+import io.github.aedev.flow.R
 import io.github.aedev.flow.data.shorts.queue.ShortsQueueSource
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
 import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
@@ -246,6 +247,9 @@ fun NavGraphBuilder.flowAppGraph(
                     searchRoute("", io.github.aedev.flow.data.local.SearchFilter(), 1),
                 )
             },
+            // Arabic only: the section's own title instead of the app logo.
+            titleRes = R.string.tab_videos,
+            showLogoIcon = false,
             onNavigateToHistory = {
                 navController.navigate("history")
             },

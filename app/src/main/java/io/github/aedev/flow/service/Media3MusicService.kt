@@ -140,6 +140,9 @@ class Media3MusicService : MediaLibraryService() {
         private const val FAILED_SONGS_CACHE_SIZE = 50
         private const val RECOVERY_SUCCESS_GRACE_MS = 2 * 60 * 1000L
 
+        /** How long the player gets to settle after a track change before the card is rebuilt. */
+        private const val SETTLE_BEFORE_NOTIFICATION_MS = 250L
+
         private const val MUSIC_URI_SCHEME = "music"
 
         private val CommandToggleShuffle = SessionCommand(ACTION_TOGGLE_SHUFFLE, Bundle.EMPTY)
@@ -207,6 +210,7 @@ class Media3MusicService : MediaLibraryService() {
             .build()
     private var handlesAudioFocus = true
     private var shakeThreshold = 2.7
+    private var notificationRefreshJob: Job? = null
     private var sleepAfterSongsLimit = 0
     private var songsSinceStart = 0
     private var sessionPlayerRef: SessionPlayer? = null
@@ -348,7 +352,9 @@ class Media3MusicService : MediaLibraryService() {
         observeEqualizer()
         // The service, not a saved queue, owns repeat: it outlives the app's process and is saved
         // the moment it changes, so a restart or a new song keeps it.
-        lifecycleScope.launch { player.repeatMode = prefs.musicRepeatMode.first() }
+        lifecycleScope.launch {
+            player.repeatMode = withContext(Dispatchers.IO) { prefs.musicRepeatMode.first() }
+        }
         videoSwitch.attach(lifecycleScope, prefs.musicVideoSwitch)
         lockScreenPlayer.attach(lifecycleScope, prefs.lockScreenPlayer)
 
@@ -421,16 +427,17 @@ class Media3MusicService : MediaLibraryService() {
                     mediaItem: androidx.media3.common.MediaItem?,
                     reason: Int,
                 ) {
-                    // A card can be built from the item the player had a moment before the change;
-                    // republishing at once and again shortly after settles it on the song that is
-                    // actually playing, so a Next never leaves the old title, artwork or position.
+                    // One publish per transition. The card gets the new track's text at once, so it
+                    // never sits on the old song, and the notification is rebuilt once the player has
+                    // settled instead of twice: rebuilding it on the spot read the previous item's
+                    // artwork and cost the card a second redraw 350ms later.
                     sessionPlayerRef?.refreshState()
-                    updateNotification()
-                    lifecycleScope.launch {
-                        kotlinx.coroutines.delay(350)
-                        sessionPlayerRef?.refreshState()
-                        updateNotification()
-                    }
+                    notificationRefreshJob?.cancel()
+                    notificationRefreshJob =
+                        lifecycleScope.launch {
+                            kotlinx.coroutines.delay(SETTLE_BEFORE_NOTIFICATION_MS)
+                            updateNotification()
+                        }
                     if (sleepAfterSongsLimit > 0 && reason == androidx.media3.common.Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
                         songsSinceStart++
                         if (songsSinceStart >= sleepAfterSongsLimit) {
@@ -872,7 +879,8 @@ class Media3MusicService : MediaLibraryService() {
                     onPlaybackActivityChanged(isPlaybackActive())
                     if (isPlaying) {
                         lifecycleScope.launch {
-                            HeadphoneResume.set(this@Media3MusicService, prefs.resumeFromHeadphones.first())
+                            val resume = withContext(Dispatchers.IO) { prefs.resumeFromHeadphones.first() }
+                            HeadphoneResume.set(this@Media3MusicService, resume)
                         }
                         val playingId = player.currentMediaItem?.mediaId
                         if (learnMediaId == null) learnMediaId = playingId?.let(videoSwitch::listenId)
@@ -1543,7 +1551,13 @@ class Media3MusicService : MediaLibraryService() {
                     prefs.lyricsOnLockScreenDelayMs,
                     prefs.lyricsOnDemand,
                     videoLyricsTiming,
-                    isSavingData = { NetworkState.isDataSaverOn(this) || prefs.bufferProfile.first() == BufferProfile.DATASAVER },
+                    // A store read, so it never runs on the service's main thread.
+                    isSavingData = {
+                        withContext(Dispatchers.IO) {
+                            NetworkState.isDataSaverOn(this@Media3MusicService) ||
+                                prefs.bufferProfile.first() == BufferProfile.DATASAVER
+                        }
+                    },
                 )
         }
 
