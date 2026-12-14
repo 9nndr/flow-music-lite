@@ -95,7 +95,16 @@ internal object QualityIndex {
     val all =
         listOf(
             videoWifi,
+            videoMobile,
+            meteredWifi,
+            rememberVideo,
+            limitFrameRate,
+            codec,
+            fallbackCodec,
+            thumbnailsWifi,
+            thumbnailsMobile,
             shortsWifi,
+            shortsMobile,
             music,
         )
 }

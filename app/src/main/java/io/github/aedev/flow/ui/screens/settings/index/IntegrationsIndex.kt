@@ -8,6 +8,38 @@ import io.github.aedev.flow.ui.components.settings.SettingsDestination
 internal object IntegrationsIndex {
     private val page = SettingsDestination.INTEGRATIONS
 
+    val deArrow =
+        SettingEntry(
+            key = "integrations.dearrow",
+            title = R.string.player_settings_dearrow,
+            summary = R.string.player_settings_dearrow_subtitle,
+            keywords = R.string.settings_keywords_dearrow,
+            destination = page,
+        )
+    val deArrowRandomFrame =
+        SettingEntry(
+            key = "integrations.dearrow.random_frame",
+            title = R.string.dearrow_random_frame,
+            summary = R.string.dearrow_random_frame_subtitle,
+            section = R.string.player_settings_dearrow,
+            destination = page,
+        )
+    val deArrowThumbnailsOnly =
+        SettingEntry(
+            key = "integrations.dearrow.thumbnails_only",
+            title = R.string.dearrow_thumbnails_only,
+            summary = R.string.dearrow_thumbnails_only_subtitle,
+            section = R.string.player_settings_dearrow,
+            destination = page,
+        )
+    val deArrowBadge =
+        SettingEntry(
+            key = "integrations.dearrow.badge",
+            title = R.string.dearrow_badge_toggle,
+            summary = R.string.dearrow_badge_toggle_subtitle,
+            section = R.string.player_settings_dearrow,
+            destination = page,
+        )
     val aiListBlock =
         SettingEntry(
             key = "integrations.ai_list.block",
@@ -79,6 +111,13 @@ internal object IntegrationsIndex {
             section = R.string.ai_list_title,
             destination = page,
         )
+    val dislikes =
+        SettingEntry(
+            key = "integrations.dislikes",
+            title = R.string.player_settings_rytd_title,
+            summary = R.string.player_settings_rytd_subtitle,
+            destination = page,
+        )
     val discord =
         SettingEntry(
             key = "integrations.discord",
@@ -101,6 +140,10 @@ internal object IntegrationsIndex {
 
     val all =
         listOf(
+            deArrow,
+            deArrowRandomFrame,
+            deArrowThumbnailsOnly,
+            deArrowBadge,
             aiListBlock,
             aiListWarn,
             aiMusicBlock,
@@ -109,6 +152,7 @@ internal object IntegrationsIndex {
             aiListSource,
             aiMusicSoulSource,
             aiMusicBlockerSource,
+            dislikes,
             discord,
             discordAccount,
         )

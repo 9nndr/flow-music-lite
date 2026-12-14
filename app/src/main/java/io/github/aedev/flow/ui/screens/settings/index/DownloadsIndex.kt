@@ -159,6 +159,7 @@ internal object DownloadsIndex {
             songCache,
             artworkCache,
             otherCache,
+            quickQuality,
             codec,
             musicQuality,
             menuStyle,
@@ -167,6 +168,7 @@ internal object DownloadsIndex {
             autoDownloadPlaylistAdditions,
             autoDownloadOpened,
             wifiOnly,
+            subtitleFile,
             storageCard,
             confirmDelete,
             retag,
@@ -174,6 +176,7 @@ internal object DownloadsIndex {
             concurrentDownloads,
             threads,
             allFilesAccess,
+            videoAccess,
             audioAccess,
         )
 }
