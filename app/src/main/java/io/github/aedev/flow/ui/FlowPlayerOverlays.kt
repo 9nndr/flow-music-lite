@@ -82,8 +82,8 @@ internal fun FlowPlayerOverlays(
     val currentMusicTrack by EnhancedMusicPlayerManager.currentTrack.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val playerPreferences = remember(context) { PlayerPreferences(context) }
-    val swipeLeftAction by playerPreferences.miniBarSwipeLeftAction.collectAsState(initial: MiniBarSwipeAction.CLOSE)
-    val swipeRightAction by playerPreferences.miniBarSwipeRightAction.collectAsState(initial: MiniBarSwipeAction.CLOSE)
+    val swipeLeftAction by playerPreferences.miniBarSwipeLeftAction.collectAsState(initial = MiniBarSwipeAction.CLOSE)
+    val swipeRightAction by playerPreferences.miniBarSwipeRightAction.collectAsState(initial = MiniBarSwipeAction.CLOSE)
     val lyricsInMiniPlayer by playerPreferences.lyricsInMiniPlayer.collectAsState(initial = false)
 
     CompositionLocalProvider(
