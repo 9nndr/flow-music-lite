@@ -108,31 +108,12 @@ internal class FlowMediaNavigator(
      */
     override fun openLink(link: YouTubeLink): Boolean {
         val destination = linkDestination(link) ?: return false
-        when {
-            destination is LinkDestination.Video -> {
-                openPlayer { navController.navigateToPlayer(destination.videoId) }
-            }
-
-            destination is LinkDestination.Page && destination.playsVideo -> {
-                openPlayer { navController.navigate(destination.route) }
-            }
-
-            destination is LinkDestination.Short -> {
-                beforeNavigate()
-                navController.openShorts(ShortsQueueSource.SeededFeed(destination.videoId))
-            }
-
-            destination is LinkDestination.Page -> {
-                beforeNavigate()
-                navController.openPage(destination.route)
-            }
+        // Music only: a link to a video or a short has nothing to open; a page link still opens.
+        if (destination is LinkDestination.Page && !destination.playsVideo) {
+            beforeNavigate()
+            navController.openPage(destination.route)
         }
         return true
-    }
-
-    private fun openPlayer(navigate: () -> Unit) {
-        navController.leaveShortsForPlayer(shortsExitRoute())
-        navigate()
     }
 
     private fun openCollection(id: String) = open(musicCollectionRoute(id))

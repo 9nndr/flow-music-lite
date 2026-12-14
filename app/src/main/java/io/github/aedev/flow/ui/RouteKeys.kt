@@ -18,7 +18,6 @@ private val ROUTE_KEYS: Map<String, String> =
         UPDATE_ROUTE to UPDATE_ROUTE,
         TIMES_UP_ROUTE to TIMES_UP_ROUTE,
         "notifications" to "notifications",
-        SHORTS_ROUTE_PATTERN to SHORTS_ROUTE_KEY,
         "subscriptions" to "subscriptions",
         "library" to "library",
         SEARCH_ROUTE_PATTERN to "search",

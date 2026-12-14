@@ -95,16 +95,7 @@ fun HandleDeepLinks(
             return@LaunchedEffect
         }
         navController.awaitGraph()
-        if (isShort) {
-            // Every Shorts queue shares one route, so single-top would reuse whichever Shorts screen
-            // is on top and keep its old queue instead of opening the linked short.
-            navController.openShorts(ShortsQueueSource.SeededFeed(videoId))
-        } else {
-            navController.leaveShortsForPlayer(shortsExitRoute())
-            navController.navigate("player/$videoId") {
-                launchSingleTop = true
-            }
-        }
+        // Music only: a link to a video has nothing to open here.
         onDeeplinkConsumed()
     }
 }

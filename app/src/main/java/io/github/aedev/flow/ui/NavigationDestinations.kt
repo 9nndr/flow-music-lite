@@ -2,7 +2,6 @@ package io.github.aedev.flow.ui
 
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
-import io.github.aedev.flow.data.shorts.queue.ShortsQueueSource
 import io.github.aedev.flow.ui.components.layout.navigation.DOWNLOADS_ROUTE
 import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
 import io.github.aedev.flow.ui.components.layout.navigation.LOCAL_MEDIA_ROUTE
@@ -11,18 +10,14 @@ import java.net.URI
 import java.net.URLEncoder
 
 /** The tab whose root screen [route] is, or null for every screen that is not a tab root. */
-internal fun flowTabForDestination(
-    route: String?,
-    shortsSourceArg: String?,
-): FlowTab? =
+internal fun flowTabForDestination(route: String?): FlowTab? =
     when (route) {
         null -> null
-        SHORTS_ROUTE_PATTERN -> FlowTab.Shorts.takeIf { ShortsQueueSource.decode(shortsSourceArg) == ShortsQueueSource.Feed }
         SEARCH_ROUTE_PATTERN -> FlowTab.Search
         else -> FlowTab.entries.firstOrNull { it.route == route }
     }
 
-internal fun NavBackStackEntry.flowTab(): FlowTab? = flowTabForDestination(destination.route, arguments?.getString(SHORTS_ROUTE_ARG))
+internal fun NavBackStackEntry.flowTab(): FlowTab? = flowTabForDestination(destination.route)
 
 /** The tab a route handed in from outside the graph (a widget, a shortcut) names, if any. */
 internal fun flowTabForRoute(

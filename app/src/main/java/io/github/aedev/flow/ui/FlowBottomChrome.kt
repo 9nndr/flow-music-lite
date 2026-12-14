@@ -20,7 +20,6 @@ import io.github.aedev.flow.ui.components.layout.navigation.FlowNavigationScroll
 import io.github.aedev.flow.ui.components.shared.MediaMiniBarBounds
 import io.github.aedev.flow.ui.components.shared.MediaMiniBarDefaults
 import io.github.aedev.flow.ui.components.shared.mediaMiniBarBounds
-import io.github.aedev.flow.ui.components.videoplayer.MiniPlayerDock
 import io.github.aedev.flow.ui.utils.LocalWindowSizeClass
 import io.github.aedev.flow.ui.utils.isMediumWidth
 import kotlinx.coroutines.flow.collectLatest
@@ -131,3 +130,9 @@ internal fun rememberFlowBottomChrome(
         }
     return FlowBottomChrome(insets, miniBarBounds, miniPlayerDock)
 }
+
+/** Where the mini player rests when it sits beside a shrunk bar rather than above a full one. */
+data class MiniPlayerDock(
+    val restBottom: Dp,
+    val sideClearance: Dp,
+)

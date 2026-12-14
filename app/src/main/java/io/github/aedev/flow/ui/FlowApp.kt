@@ -210,7 +210,6 @@ fun FlowApp(
             // A screen reader exploring by touch would otherwise land on a bar that has moved off screen.
             hideOnScroll = bottomNavHideOnScroll && !usesNavigationRail && !rememberTouchExplorationEnabled(),
             routeKey = currentEntry?.id ?: currentRoute.value,
-            locked = currentRoute.value == SHORTS_ROUTE_KEY,
         )
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -300,7 +299,7 @@ fun FlowApp(
         val isNavigationRailVisible =
             needsOnboarding != null &&
                 currentDestinationRoute != "onboarding" &&
-                !(currentDestinationRoute == SHORTS_ROUTE_PATTERN && currentTab == null)
+                true
         val isMiniBarObscuringContent =
             isMusicSheetShown && !musicPlayerSheetState.isDismissed && !musicPlayerSheetState.isExpanded
         val (bottomInsets, miniPlayerBounds, miniPlayerDock) =

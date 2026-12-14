@@ -98,9 +98,7 @@ fun NavGraphBuilder.flowAppGraph(
     page("notifications") {
         NotificationScreen(
             onBackClick = { navController.popBackStack() },
-            onNotificationClick = { videoId ->
-                navController.navigateToPlayer(videoId)
-            },
+            onNotificationClick = {},
             onOpenSettings = {
                 navController.navigate("settings?target=${SettingsTarget(SettingsDestination.NOTIFICATIONS).encode()}")
             },
@@ -159,9 +157,7 @@ fun NavGraphBuilder.flowAppGraph(
                 musicPlayerViewModel.loadAndPlayTrack(selectedTrack, musicTracks, downloadsSourceName)
                 onMusicStarted()
             },
-            onSavedShortClick = { video ->
-                navController.openShortsOrPlayer(ShortsQueueSource.Saved(video.id), disableShortsPlayer)
-            },
+            onSavedShortClick = {},
         )
     }
 
@@ -204,9 +200,7 @@ fun NavGraphBuilder.flowAppGraph(
             onVideoClick = { track ->
                 musicPlayerViewModel.loadAndPlayTrack(track, listOf(track), "History")
             },
-            onShortsQueue = { source ->
-                navController.openShortsOrPlayer(source, disableShortsPlayer)
-            },
+            onShortsQueue = {},
             onMusicClick = { track, queue ->
                 musicPlayerViewModel.loadAndPlayTrack(track, queue, "History")
                 onMusicStarted()

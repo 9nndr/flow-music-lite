@@ -63,13 +63,8 @@ internal fun HandleIncomingVideo(
     sharedVideoId?.let { id ->
         SharedLinkSheet(
             videoId = id,
-            onPlayNow = {
-                scope.launch {
-                    navController.awaitGraph()
-                    navController.leaveShortsForPlayer(shortsExitRoute())
-                    navController.navigate("player/$id") { launchSingleTop = true }
-                }
-            },
+            // Music only: a shared video has no player to open.
+            onPlayNow = { sharedVideoId = null },
             onDismiss = { sharedVideoId = null },
         )
     }
