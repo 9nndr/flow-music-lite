@@ -80,19 +80,6 @@ internal fun IntegrationsDialogs(
     onDismiss: () -> Unit,
 ) {
     when (dialog) {
-        IntegrationsDialog.SKIP_BUTTON_STYLE -> {
-            FlowChoiceDialog(
-                title = stringResource(R.string.sb_skip_style_title),
-                options =
-                    SponsorBlockSkipButtonStyle.entries.map {
-                        FlowChoice(it, stringResource(skipButtonStyleLabel(it)), stringResource(skipButtonStyleDetail(it)))
-                    },
-                selected = skipButtonStyle,
-                onSelect = viewModel::setSkipButtonStyle,
-                onDismiss = onDismiss,
-            )
-        }
-
         IntegrationsDialog.USER_ID -> {
             var input by rememberSaveable { mutableStateOf(userId.orEmpty()) }
             FlowAlertDialog(
