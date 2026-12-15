@@ -60,6 +60,32 @@ object EnhancedMusicPlayerManager {
     @Volatile
     var playContextGenre: String? = null
 
+    /**
+     * Video id of a radio the user asked for by name. The seed is usually already in the playing
+     * queue, which the service reads as the same session, so the request has to travel as its own
+     * signal. Consumed by the service on the next queue context change.
+     */
+    @Volatile
+    var pendingRadioSeedId: String? = null
+
+    private val _radioLoading = MutableStateFlow(false)
+
+    /** True while the service is seeding or topping up the station, for the queue sheet's spinner. */
+    val radioLoading: StateFlow<Boolean> = _radioLoading.asStateFlow()
+
+    fun setRadioLoading(loading: Boolean) {
+        _radioLoading.value = loading
+    }
+
+    private val _radioStationActive = MutableStateFlow(false)
+
+    /** A radio the user started by name: it outruns the endless-radio setting, for this session only. */
+    val radioStationActive: StateFlow<Boolean> = _radioStationActive.asStateFlow()
+
+    fun setRadioStationActive(active: Boolean) {
+        _radioStationActive.value = active
+    }
+
     private var appContext: Context? = null
 
     private val _playerInstance = MutableStateFlow<Player?>(null)
@@ -683,6 +709,10 @@ object EnhancedMusicPlayerManager {
             player?.clearMediaItems()
         }
         clearPendingPlayNext()
+        // A new queue ends a named station even when it shares tracks with it, which the service
+        // would read as the same session. Start radio re-marks it from its pending seed.
+        _radioStationActive.value = false
+
         _playerState.value = _playerState.value.copy(isPreparing = false)
 
         val activeQueue = if (queue.isNotEmpty()) queue else listOf(track)
@@ -777,7 +807,31 @@ object EnhancedMusicPlayerManager {
         }
     }
 
+    fun updateAutomixItems(items: List<MusicTrack>) {
+        _automixItems.value =
+            MusicRadioPlanner.seedPool(
+                candidates = items,
+                currentId = _currentTrack.value?.videoId,
+                queueIds = _queue.value.mapTo(HashSet()) { it.videoId },
+            )
+        triggerQueueSave()
+    }
 
+    /** Radio top-up path: grows the suggestion pool without disturbing what's already in it. */
+    fun appendAutomixItems(items: List<MusicTrack>) {
+        if (items.isEmpty()) return
+        val existing = _automixItems.value
+        val grown =
+            MusicRadioPlanner.growPool(
+                existing = existing,
+                incoming = items,
+                currentId = _currentTrack.value?.videoId,
+                queueIds = _queue.value.mapTo(HashSet()) { it.videoId },
+            )
+        if (grown === existing) return
+        _automixItems.value = grown
+        triggerQueueSave()
+    }
 
     fun removeAutomixItem(videoId: String) {
         val updated = _automixItems.value.filterNot { it.videoId == videoId }
@@ -1430,6 +1484,9 @@ object EnhancedMusicPlayerManager {
         _queue.value = emptyList()
         _automixItems.value = emptyList()
         playContextGenre = null
+        pendingRadioSeedId = null
+        _radioLoading.value = false
+        _radioStationActive.value = false
         _currentQueueIndex.value = 0
         clearPendingPlayNext()
         skipJob?.cancel()
