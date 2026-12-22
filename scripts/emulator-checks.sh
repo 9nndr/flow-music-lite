@@ -405,17 +405,28 @@ shot 27-artist-page
 artist_tree=$(dump_tree)
 echo "artist page texts: $(echo "$artist_tree" | grep -o 'text="[^"]*"' | head -16 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 echo "artist page descs: $(echo "$artist_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+# The hero photo fills the first screen; scroll so the popular list's rows are under the thumb.
+adb shell input swipe $((W * 50 / 100)) $((H * 75 / 100)) $((W * 50 / 100)) $((H * 30 / 100)) 400
+sleep 4
+shot 27b-artist-scrolled
 adb logcat -c 2>/dev/null || true
-# The popular list under the hero: its first row starts that artist's queue.
-tap 50 62
+tap 50 45
 sleep 16
 shot 28-artist-play
+if ! adb logcat -d | grep -q "Artist radio seeded"; then
+  # One more row, lower on the list, before calling it a miss.
+  adb shell input keyevent 4
+  sleep 2
+  tap 50 60
+  sleep 16
+  shot 28b-artist-play-second
+fi
 echo "artist station lines:" | tee -a "$OUT/checks.txt"
 adb logcat -d -v time | grep -E "Artist radio seeded|Artist radio topped up|Artist radio loops|Radio seeded from" | tail -8 | tee -a "$OUT/checks.txt"
 if adb logcat -d | grep -q "Artist radio seeded"; then
   echo "ok: playback from the artist page seeded that artist's station" | tee -a "$OUT/checks.txt"
 else
-  echo "not seen: no artist station line (the artist page may not have opened)" | tee -a "$OUT/checks.txt"
+  echo "not seen: no artist station line (the artist page may not have started a song)" | tee -a "$OUT/checks.txt"
 fi
 logs artist-radio
 
