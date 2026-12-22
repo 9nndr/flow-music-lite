@@ -69,22 +69,22 @@ object EnhancedMusicPlayerManager {
     var pendingRadioSeedId: String? = null
 
     /**
-     * The artist page a queue is being started from. Set right before playback begins there and
-     * consumed by the service on the next queue change, so only a station that starts on an
-     * artist's page is held to that artist.
+     * The artist's list a queue is being started from. Set right before playback begins on an
+     * artist's page and consumed by the service on the next queue change, so that queue plays the
+     * artist's own list in order and loops it instead of growing a radio of other artists.
      */
     @Volatile
-    var pendingRadioArtistScope: RadioArtistScope? = null
+    var pendingArtistQueue: ArtistQueueScope? = null
 
-    /** The artist the running station is scoped to, or null for the ordinary endless radio. */
+    /** The artist list the running queue loops, or null when the queue is an ordinary one. */
     @Volatile
-    var radioArtistScope: RadioArtistScope? = null
+    var artistQueue: ArtistQueueScope? = null
 
-    /** Takes the pending artist page for the service and clears it, so the next queue starts clean. */
-    fun consumePendingRadioArtistScope(): RadioArtistScope? {
-        val scope = pendingRadioArtistScope
-        pendingRadioArtistScope = null
-        return scope
+    /** Takes the pending artist list for the service and clears it, so the next queue starts clean. */
+    fun consumePendingArtistQueue(): ArtistQueueScope? {
+        val queue = pendingArtistQueue
+        pendingArtistQueue = null
+        return queue
     }
 
     private val _radioLoading = MutableStateFlow(false)

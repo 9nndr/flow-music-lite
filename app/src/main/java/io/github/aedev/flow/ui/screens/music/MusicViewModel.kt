@@ -71,6 +71,9 @@ import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import kotlin.random.Random
 
+/** How many pages of an artist's list one queue reads before it is long enough. */
+private const val MAX_ARTIST_LIST_PAGES = 12
+
 @HiltViewModel
 class MusicViewModel
     @Inject
@@ -1188,6 +1191,32 @@ class MusicViewModel
                     }
             }
         }
+
+        /**
+         * The artist's whole song list in the order their page shows it: the first page plus its
+         * continuations, de-duplicated. This is what an artist's queue plays and then loops.
+         */
+        suspend fun artistTrackList(
+            browseId: String?,
+            params: String?,
+        ): List<MusicTrack> =
+            withContext(PerformanceDispatcher.networkIO) {
+                if (browseId == null) return@withContext emptyList()
+                val first =
+                    YouTube.artistItems(BrowseEndpoint(browseId, params)).getOrNull()
+                        ?: return@withContext emptyList()
+                val tracks = mutableListOf<MusicTrack>()
+                first.items.mapNotNullTo(tracks) { InnertubeMusicService.convertToMusicTrack(it) }
+                var continuation = first.continuation
+                var pages = 1
+                while (continuation != null && pages < MAX_ARTIST_LIST_PAGES) {
+                    val more = YouTube.artistItemsContinuation(continuation).getOrNull() ?: break
+                    more.items.mapNotNullTo(tracks) { InnertubeMusicService.convertToMusicTrack(it) }
+                    continuation = more.continuation
+                    pages++
+                }
+                tracks.distinctBy { it.videoId }
+            }
 
         fun loadMoreArtistItems() {
             val continuation = _uiState.value.artistItemsPage?.continuation ?: return

@@ -390,7 +390,7 @@ logs radio
 adb shell dumpsys media_session > "$OUT/dumpsys-media-session-radio.txt" 2>&1 || true
 grep -E "package=$PKG|state=PlaybackState" "$OUT/dumpsys-media-session-radio.txt" | head -6 | tee -a "$OUT/checks.txt"
 
-say "artist page: a song started there keeps that artist's station"
+say "artist page: the whole list plays in order, then loops"
 adb shell input keyevent 4
 sleep 2
 adb shell am force-stop "$PKG"
@@ -403,32 +403,50 @@ tap 13 58
 sleep 12
 shot 27-artist-page
 artist_tree=$(dump_tree)
-echo "artist page texts: $(echo "$artist_tree" | grep -o 'text="[^"]*"' | head -16 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
-echo "artist page descs: $(echo "$artist_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+echo "artist page texts: $(echo "$artist_tree" | grep -o 'text="[^"]*"' | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 # The hero photo fills the first screen; scroll so the popular list's rows are under the thumb.
 adb shell input swipe $((W * 50 / 100)) $((H * 75 / 100)) $((W * 50 / 100)) $((H * 30 / 100)) 400
 sleep 4
 shot 27b-artist-scrolled
 adb logcat -c 2>/dev/null || true
 tap 50 45
-sleep 16
+sleep 14
 shot 28-artist-play
-if ! adb logcat -d | grep -q "Artist radio seeded"; then
-  # One more row, lower on the list, before calling it a miss.
-  adb shell input keyevent 4
-  sleep 2
-  tap 50 60
-  sleep 16
-  shot 28b-artist-play-second
-fi
-echo "artist station lines:" | tee -a "$OUT/checks.txt"
-adb logcat -d -v time | grep -E "Artist radio seeded|Artist radio topped up|Artist radio loops|Radio seeded from" | tail -8 | tee -a "$OUT/checks.txt"
-if adb logcat -d | grep -q "Artist radio seeded"; then
-  echo "ok: playback from the artist page seeded that artist's station" | tee -a "$OUT/checks.txt"
+echo "artist queue lines:" | tee -a "$OUT/checks.txt"
+adb logcat -d -v time | grep -E "Artist queue for|Artist loop restarted|Radio seeded from" | tail -6 | tee -a "$OUT/checks.txt"
+LIST=$(adb logcat -d | grep -o 'Artist queue for [^:]*: [0-9]* tracks' | tail -1 | grep -o ': [0-9]* tracks' | tr -cd '0-9')
+echo "list size: ${LIST:-unknown}" | tee -a "$OUT/checks.txt"
+if [ -n "${LIST:-}" ]; then
+  echo "ok: the artist's list became the queue ($LIST tracks)" | tee -a "$OUT/checks.txt"
 else
-  echo "not seen: no artist station line (the artist page may not have started a song)" | tee -a "$OUT/checks.txt"
+  echo "not seen: no artist queue line (the artist page may not have started a song)" | tee -a "$OUT/checks.txt"
 fi
-logs artist-radio
+
+say "artist page: the queue holds that list, and it loops at the end"
+# Open the player and its queue to photograph what the queue holds.
+tap 50 87
+sleep 6
+shot 29-artist-player
+tap_any "قائمة إنتظار" || true
+sleep 4
+shot 30-artist-queue
+if [ -n "${LIST:-}" ]; then
+  # Walk to the end of the list: the loop must append the same list again.
+  for _ in $(seq 1 $((LIST + 2))); do
+    adb shell cmd media_session dispatch next >/dev/null 2>&1 || true
+    sleep 1
+  done
+  sleep 10
+  echo "loop lines:" | tee -a "$OUT/checks.txt"
+  adb logcat -d -v time | grep -E "Artist loop restarted" | tail -3 | tee -a "$OUT/checks.txt"
+  if adb logcat -d | grep -q "Artist loop restarted"; then
+    echo "ok: the artist's list looped from its first song instead of pulling in other songs" | tee -a "$OUT/checks.txt"
+  else
+    echo "not seen: no loop append (the list may still have had songs left)" | tee -a "$OUT/checks.txt"
+  fi
+fi
+shot 31-artist-after-loop
+logs artist-queue
 
 say "done"
 ls -la "$OUT" | tee -a "$OUT/checks.txt"

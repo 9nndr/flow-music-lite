@@ -8,6 +8,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -15,7 +16,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.data.contentfilter.aislist.AiVerdict
 import io.github.aedev.flow.data.music.model.MusicTrack
+import io.github.aedev.flow.player.ArtistQueueScope
+import io.github.aedev.flow.player.EnhancedMusicPlayerManager
 import io.github.aedev.flow.ui.components.shared.quickactions.sharedQuickActionsViewModel
+import kotlinx.coroutines.launch
 
 /** The artist page for [channelId] through its loading and error states, as every shell opens it. */
 @Composable
@@ -35,6 +39,7 @@ internal fun ArtistRoute(
     val downloadProgress by downloads.progress.collectAsStateWithLifecycle()
     val quickActions = sharedQuickActionsViewModel()
     val context = LocalContext.current
+    val playbackScope = rememberCoroutineScope()
     LaunchedEffect(downloads) {
         downloads.messages.collect { quickActions.announce(it.resolve(context), it.undo) }
     }
@@ -64,6 +69,16 @@ internal fun ArtistRoute(
                         else -> ArtistAiNotice.CHANNEL_WARN_LIST
                     }
                 }
+            // Anything started on this page plays the artist's own list, in the page's order, and
+            // loops that list; it never grows a radio of other artists.
+            val startArtistQueue: (MusicTrack, List<MusicTrack>) -> Unit = { track, fallback ->
+                playbackScope.launch {
+                    val full = musicViewModel.artistTrackList(details.topTracksBrowseId, details.topTracksParams)
+                    val list = full.ifEmpty { fallback }
+                    EnhancedMusicPlayerManager.pendingArtistQueue = ArtistQueueScope(details.name, list)
+                    onTrackClick(track, list)
+                }
+            }
             ArtistPage(
                 artistDetails = details,
                 aiNotice = aiNotice,
@@ -72,12 +87,19 @@ internal fun ArtistRoute(
                 insights = uiState.artistInsights,
                 knownRelatedArtistIds = uiState.knownRelatedArtistIds,
                 onBackClick = onBackClick,
-                onTrackClick = onTrackClick,
+                onTrackClick = startArtistQueue,
                 onAlbumClick = { album -> onAlbumClick(album.id) },
                 onArtistClick = onArtistClick,
                 onFollowClick = { musicViewModel.toggleFollowArtist(details) },
                 onSeeAllClick = onSeeAllClick,
-                onPlayWatchPlaylist = onPlayWatchPlaylist,
+                onPlayWatchPlaylist = { playlistId, params ->
+                    // The artist's shuffle keeps its own order, but the list it loops is still theirs.
+                    val full = musicViewModel.artistTrackList(details.topTracksBrowseId, details.topTracksParams)
+                    if (full.isNotEmpty()) {
+                        EnhancedMusicPlayerManager.pendingArtistQueue = ArtistQueueScope(details.name, full)
+                    }
+                    onPlayWatchPlaylist(playlistId, params)
+                },
                 topSongsProgress = downloadProgress[details.channelId],
                 onDownloadTopSongs = {
                     downloads.downloadTopSongs(details.channelId, details.topTracks, uiState.downloadedTrackIds)
