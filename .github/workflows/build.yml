@@ -21,16 +21,7 @@ jobs:
         run: SM=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager; yes | $SM --licenses >/dev/null || true; $SM "platforms;android-37.1" "build-tools;37.0.0"
       - uses: gradle/actions/setup-gradle@v4
       - name: Radio unit tests
-        run: |
-          set -uo pipefail
-          TASKS=$(./gradlew :app:tasks --all --console=plain 2>/dev/null | grep -oE 'test[A-Za-z]*UnitTest' | sort -u | tr '\n' ' ')
-          echo "unit test tasks: $TASKS"
-          TASK=$(echo "$TASKS" | tr ' ' '\n' | grep -m1 'DebugUnitTest' || true)
-          if [ -z "$TASK" ]; then
-            echo "no unit test task on this variant; the emulator checks still cover the behaviour"
-            exit 0
-          fi
-          ./gradlew ":app:$TASK" --tests 'io.github.aedev.flow.player.RadioArtistScopeTest' --no-daemon
+        run: ./gradlew :app:test --tests 'io.github.aedev.flow.player.RadioArtistScopeTest' --no-daemon
       - name: Build
         env:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
