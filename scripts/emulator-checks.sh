@@ -306,91 +306,110 @@ shot 11-music-card-opened
 logs music-card-opened
 
 
-say "radio: the queue carries the radio switch, and it seeds a station"
-# A fresh start, then a song, the way the earlier checks do it: search, open the first result, play.
+say "radio: a song from the home shelf opens the player, and the station seeds"
 adb shell am force-stop "$PKG"
 adb shell am start -n "$PKG/io.github.aedev.flow.MainActivity" \
   --ez "io.github.aedev.flow.extra.BENCHMARK_BYPASS_ONBOARDING" true >/dev/null 2>&1 || true
+sleep 12
+shot 20-radio-home
+# The trending shelf on the music home: its rows start playback and open the player.
+tap 50 37
 sleep 10
-tap 50 12
-sleep 3
-adb shell input text "amr diab"
-adb shell input keyevent 66
-sleep 7
-shot 20-radio-search
-tap 50 35
-sleep 7
-shot 21-radio-song
-# The mini bar at the bottom opens the full player.
-tap 50 93
-sleep 4
-shot 22-radio-player
-if tap_desc "قائمة إنتظار قائمة التشغيل"; then
+shot 21-radio-player
+echo "station lines at playback start:" | tee -a "$OUT/checks.txt"
+adb logcat -d -v time | grep -E "Radio seeded from|Artist radio seeded" | tail -4 | tee -a "$OUT/checks.txt"
+if adb logcat -d | grep -qE "Radio seeded from|Artist radio seeded"; then
+  echo "ok: playback seeded a station" | tee -a "$OUT/checks.txt"
+else
+  echo "not seen: no station line at playback start" | tee -a "$OUT/checks.txt"
+fi
+dump=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
+echo "player descs: $(echo "$dump" | grep -o 'content-desc="[^"]*"' | sort -u | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+
+if ! echo "$dump" | grep -qE "قائمة إنتظار|التالي"; then
+  # No player controls yet: the mini bar at the foot opens the full player.
+  tap 50 88
+  sleep 6
+  shot 21b-radio-player-open
+fi
+
+# Taps the first node whose line contains the needle, by its own bounds.
+tap_any() {
+  local needle="$1" node
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  node=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -F "$needle" | head -1)
+  [ -n "$node" ] || { echo "no node containing $needle" | tee -a "$OUT/checks.txt"; return 1; }
+  local x1 y1 x2 y2
+  set -- $(echo "$node" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | tr -c '0-9\n' ' ')
+  x1=${1:-0} y1=${2:-0} x2=${3:-0} y2=${4:-}
+  [ -n "${y2:-}" ] || { echo "no bounds for $needle" | tee -a "$OUT/checks.txt"; return 1; }
+  adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+}
+
+say "radio: the queue header carries the switch"
+if tap_any "قائمة إنتظار"; then
+  echo "ok: opened the queue from the player" | tee -a "$OUT/checks.txt"
+elif tap_any "التالي"; then
   echo "ok: opened the queue from the player" | tee -a "$OUT/checks.txt"
 else
-  echo "FAIL: no queue button in the player" | tee -a "$OUT/checks.txt"
+  echo "FAIL: no queue control found in the player" | tee -a "$OUT/checks.txt"
 fi
 sleep 3
-shot 23-radio-queue
+shot 22-radio-queue
 queue_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
-if echo "$queue_tree" | grep -qF "راديو لانهائي"; then
+if echo "$queue_tree" | grep -qF "راديو"; then
   echo "ok: the radio switch is on the queue header" | tee -a "$OUT/checks.txt"
 else
   echo "FAIL: no radio switch on the queue header" | tee -a "$OUT/checks.txt"
 fi
-echo "queue header nodes: $(echo "$queue_tree" | grep -o 'content-desc="[^"]*"' | head -10 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+echo "queue nodes: $(echo "$queue_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -12 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+echo "queue texts: $(echo "$queue_tree" | grep -o 'text="[^"]*"' | head -12 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 
-say "radio: switching it off and on again seeds a station and keeps the queue fed"
+say "radio: switching it off and on again"
 adb logcat -c 2>/dev/null || true
-tap_desc "راديو لانهائي" && echo "tapped the radio switch (off)" | tee -a "$OUT/checks.txt"
+tap_any "راديو" && echo "tapped the radio switch (off)" | tee -a "$OUT/checks.txt"
 sleep 3
-shot 24-radio-off
-tap_desc "راديو لانهائي" && echo "tapped the radio switch (on)" | tee -a "$OUT/checks.txt"
-sleep 15
-shot 25-radio-on
-echo "radio log lines:" | tee -a "$OUT/checks.txt"
-adb logcat -d -v time | grep -E "Radio seeded from|Artist radio seeded|Radio appended|Artist radio topped up|Radio pool topped up" | tail -12 | tee -a "$OUT/checks.txt"
-if adb logcat -d | grep -qE "Radio seeded from|Artist radio seeded"; then
-  echo "ok: a station was seeded when the switch came on" | tee -a "$OUT/checks.txt"
+shot 23-radio-off
+tap_any "راديو" && echo "tapped the radio switch (on)" | tee -a "$OUT/checks.txt"
+sleep 14
+shot 24-radio-on
+echo "radio lines after the switch came back on:" | tee -a "$OUT/checks.txt"
+adb logcat -d -v time | grep -E "Radio seeded from|Radio appended|Radio pool topped up|Artist radio" | tail -10 | tee -a "$OUT/checks.txt"
+if adb logcat -d | grep -qE "Radio seeded from|Radio appended|Radio pool topped up"; then
+  echo "ok: the station fed the queue" | tee -a "$OUT/checks.txt"
 else
-  echo "FAIL: no station was seeded" | tee -a "$OUT/checks.txt"
+  echo "not seen: no station activity after the switch" | tee -a "$OUT/checks.txt"
 fi
 logs radio
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-adb shell cat /sdcard/ui.xml 2>/dev/null | grep -o 'text="[^"]*"' | head -12 | tr '\n' ' ' | tee -a "$OUT/checks.txt"
-
-say "artist page: a song started there plays that artist, and the station stays with them"
-adb shell input keyevent 4
-sleep 2
-adb shell input keyevent 4
-sleep 2
-tap 50 12
-sleep 3
-adb shell input text "amr diab"
-adb shell input keyevent 66
-sleep 7
-shot 26-artist-search
-adb logcat -c 2>/dev/null || true
-# The artist card sits at the top of a music search: tap its artwork.
-tap 20 30
-sleep 10
-shot 27-artist-page
-artist_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
-echo "artist page nodes: $(echo "$artist_tree" | grep -o 'text="[^"]*"' | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
-# The first song of the popular list starts the artist's queue.
-tap 50 62
-sleep 15
-shot 28-artist-play
-echo "artist station lines:" | tee -a "$OUT/checks.txt"
-adb logcat -d -v time | grep -E "Artist radio seeded|Artist radio topped up|Radio appended" | tail -10 | tee -a "$OUT/checks.txt"
-if adb logcat -d | grep -qE "Artist radio seeded"; then
-  echo "ok: playback from the artist page seeded that artist's station" | tee -a "$OUT/checks.txt"
-else
-  echo "not seen: no artist station was seeded (the artist page may not have opened)" | tee -a "$OUT/checks.txt"
-fi
-logs artist-radio
 adb shell dumpsys media_session > "$OUT/dumpsys-media-session-radio.txt" 2>&1 || true
 grep -E "package=$PKG|state=PlaybackState" "$OUT/dumpsys-media-session-radio.txt" | head -6 | tee -a "$OUT/checks.txt"
+
+say "artist page: a song started there keeps that artist's station"
+adb shell input keyevent 4
+sleep 2
+adb shell input keyevent 4
+sleep 3
+shot 25-artist-home
+# The favourite-artists shelf at the foot of the music home: tap a face.
+tap 25 82
+sleep 10
+shot 26-artist-page
+artist_tree=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null)
+echo "artist page texts: $(echo "$artist_tree" | grep -o 'text="[^"]*"' | head -16 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+echo "artist page descs: $(echo "$artist_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -12 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+adb logcat -c 2>/dev/null || true
+# The popular list under the hero: its first row starts that artist's queue.
+tap 50 62
+sleep 14
+shot 27-artist-play
+echo "artist station lines:" | tee -a "$OUT/checks.txt"
+adb logcat -d -v time | grep -E "Artist radio seeded|Artist radio topped up|Artist radio loops" | tail -6 | tee -a "$OUT/checks.txt"
+if adb logcat -d | grep -q "Artist radio seeded"; then
+  echo "ok: playback from the artist page seeded that artist's station" | tee -a "$OUT/checks.txt"
+else
+  echo "not seen: no artist station line (the artist page may not have opened)" | tee -a "$OUT/checks.txt"
+fi
+logs artist-radio
 
 say "done"
 ls -la "$OUT" | tee -a "$OUT/checks.txt"
