@@ -55,8 +55,6 @@ import io.github.aedev.flow.ui.components.music.section.MusicShelf
 import io.github.aedev.flow.ui.components.music.sheet.LocalMusicMenus
 import io.github.aedev.flow.ui.components.music.sheet.toCollectionActionItem
 import io.github.aedev.flow.ui.components.shared.dpadDownTo
-import io.github.aedev.flow.player.EnhancedMusicPlayerManager
-import io.github.aedev.flow.player.RadioArtistScope
 import io.github.aedev.flow.ui.utils.reachUnderStatusBar
 import kotlinx.coroutines.launch
 
@@ -101,9 +99,6 @@ internal fun ArtistPage(
     ) {
         if (startingQueue != null) return
         if (playlistId == null) return fallback()
-        // The artist's own shuffle or mix is still this artist's queue.
-        EnhancedMusicPlayerManager.pendingRadioArtistScope =
-            RadioArtistScope(artistDetails.channelId, artistDetails.name)
         scope.launch {
             startingQueue = queue
             val played =
@@ -133,13 +128,6 @@ internal fun ArtistPage(
 
     var descriptionExpanded by remember { mutableStateOf(false) }
     val musicMenus = LocalMusicMenus.current
-
-    // Playback started here stays this artist's: the queue is their songs and the radio draws
-    // from the same catalogue instead of drifting into a mix of everyone.
-    fun playAsArtist(track: MusicTrack, queue: List<MusicTrack>) {
-        EnhancedMusicPlayerManager.pendingRadioArtistScope = RadioArtistScope(artistDetails.channelId, artistDetails.name)
-        onTrackClick(track, queue)
-    }
 
     val pageScheme = rememberMusicCollectionColorScheme(artistDetails.thumbnailUrl.ifEmpty { artistDetails.bannerUrl })
 
@@ -194,11 +182,11 @@ internal fun ArtistPage(
                         startingQueue = startingQueue,
                         onFollowClick = onFollowClick,
                         onPlayClick = {
-                            if (topTracks.isNotEmpty()) playAsArtist(topTracks.first(), topTracks)
+                            if (topTracks.isNotEmpty()) onTrackClick(topTracks.first(), topTracks)
                         },
                         onShuffleClick = {
                             playWatchPlaylist(ArtistQueue.SHUFFLE, artistDetails.shufflePlaylistId, artistDetails.shuffleParams) {
-                                if (topTracks.isNotEmpty()) playAsArtist(topTracks.random(), topTracks.shuffled())
+                                if (topTracks.isNotEmpty()) onTrackClick(topTracks.random(), topTracks.shuffled())
                             }
                         },
                     )
@@ -243,7 +231,7 @@ internal fun ArtistPage(
                         tracks = artistDetails.topTracks.take(TOP_TRACKS_SHOWN),
                         queue = artistDetails.topTracks,
                         downloadedTrackIds = downloadedTrackIds,
-                        onTrackClick = ::playAsArtist,
+                        onTrackClick = onTrackClick,
                         onTrackMenu = musicMenus::openSong,
                     )
                 }
