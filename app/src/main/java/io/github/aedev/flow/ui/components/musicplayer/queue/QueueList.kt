@@ -76,6 +76,7 @@ internal class QueueActions(
     val onRemoveFromQueue: (Int) -> Unit,
     val onShuffleQueue: () -> Unit,
     val onCycleRepeat: () -> Unit,
+    val onToggleRadio: () -> Unit,
     val onRemoveTracks: (List<Int>) -> Unit,
     val onDownloadTracks: (List<MusicTrack>) -> Unit,
     val onSaveTracks: (List<MusicTrack>) -> Unit,

@@ -183,6 +183,7 @@ internal fun NowPlayingQueueSheet(
             isPlaying = uiState.isPlaying,
             shuffleEnabled = uiState.shuffleEnabled,
             repeatMode = uiState.repeatMode,
+            radioEnabled = uiState.radioEnabled,
             downloadedTrackIds = uiState.downloadedTrackIds,
             swipes = queueSwipes,
             actions = queueActions,

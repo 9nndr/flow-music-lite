@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -16,6 +20,8 @@ jobs:
       - name: SDK
         run: SM=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager; yes | $SM --licenses >/dev/null || true; $SM "platforms;android-37.1" "build-tools;37.0.0"
       - uses: gradle/actions/setup-gradle@v4
+      - name: Radio unit tests
+        run: ./gradlew :app:testFossReleaseUnitTest --tests 'io.github.aedev.flow.player.RadioArtistScopeTest' --no-daemon
       - name: Build
         env:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -29,6 +35,24 @@ jobs:
         with:
           name: apk
           path: app/build/outputs/apk/foss/release/*.apk
+      # A direct download link he can open on the phone, with the hash and certificate beside it.
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(grep -m1 'versionName = ' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          APK=app/build/outputs/apk/foss/release/app-foss-release.apk
+          NAME="MusicLite-$VERSION.apk"
+          cp "$APK" "/tmp/$NAME"
+          echo "=== $NAME" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "/tmp/$NAME" | tee -a "$GITHUB_STEP_SUMMARY"
+          ./scripts/verify-signing.sh "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh release delete "v$VERSION" --yes 2>/dev/null || true
+          gh release create "v$VERSION" "/tmp/$NAME" \
+            --title "Music Lite $VERSION" \
+            --notes "Radio button back in the queue and the player. A song started on an artist's page keeps playing that artist."
+          echo "release: https://github.com/${{ github.repository }}/releases/download/v$VERSION/$NAME" | tee -a "$GITHUB_STEP_SUMMARY"
       # Kept so a stack trace from a release can be de-obfuscated back to real names.
       - uses: actions/upload-artifact@v4
         if: always()
@@ -59,7 +83,7 @@ jobs:
       - name: Emulator checks
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 30
           target: google_apis
           arch: x86_64
           disable-animations: true

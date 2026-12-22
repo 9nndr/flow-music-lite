@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.rounded.OfflinePin
+import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
@@ -58,9 +59,11 @@ fun PlayerSecondaryActions(
     lyricsActive: Boolean,
     shuffleEnabled: Boolean,
     repeatMode: RepeatMode,
+    radioEnabled: Boolean,
     onLyricsClick: () -> Unit,
     onShuffleClick: () -> Unit,
     onRepeatClick: () -> Unit,
+    onRadioClick: () -> Unit,
     onQueueClick: () -> Unit,
     modifier: Modifier = Modifier,
     queueActive: Boolean = false,
@@ -105,6 +108,15 @@ fun PlayerSecondaryActions(
             contentDescription = stringResource(R.string.repeat),
             uncheckedShape = PlayerSegmentInnerShape,
             onClick = onRepeatClick,
+        )
+        PlayerToggleButton(
+            checked = radioEnabled,
+            checkedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+            icon = Icons.Rounded.Radio,
+            contentDescription = stringResource(R.string.music_endless_radio_title),
+            uncheckedShape = PlayerSegmentInnerShape,
+            onClick = onRadioClick,
         )
         PlayerToggleButton(
             checked = queueActive,

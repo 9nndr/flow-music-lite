@@ -2,16 +2,23 @@ package io.github.aedev.flow.ui.components.musicplayer.queue
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,14 +38,16 @@ import androidx.compose.ui.unit.sp
 import io.github.aedev.flow.R
 import io.github.aedev.flow.player.RepeatMode
 
-/** Title, track count, Select, and the shuffle and repeat pair shared by the sheet and the side pane. */
+/** Title, track count, the radio switch, Select, and the shuffle and repeat pair shared by the sheet and the side pane. */
 @Composable
 internal fun QueueHeader(
     trackCount: Int,
     shuffleEnabled: Boolean,
     repeatMode: RepeatMode,
+    radioEnabled: Boolean,
     onShuffleQueue: () -> Unit,
     onCycleRepeat: () -> Unit,
+    onToggleRadio: () -> Unit,
     onSelect: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -62,6 +71,43 @@ internal fun QueueHeader(
                 text = pluralStringResource(R.plurals.queue_track_count, trackCount, trackCount),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        // The radio switch: on, the queue keeps fetching songs once it runs out.
+        FilledTonalButton(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                onToggleRadio()
+            },
+            modifier = Modifier.height(42.dp),
+            shape = RoundedCornerShape(21.dp),
+            contentPadding = PaddingValues(horizontal = 14.dp),
+            colors =
+                ButtonDefaults.filledTonalButtonColors(
+                    containerColor =
+                        if (radioEnabled) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        },
+                    contentColor =
+                        if (radioEnabled) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        },
+                ),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Radio,
+                contentDescription = stringResource(R.string.music_endless_radio_title),
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.radio_button_label),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
             )
         }
         IconButton(onClick = onSelect) {

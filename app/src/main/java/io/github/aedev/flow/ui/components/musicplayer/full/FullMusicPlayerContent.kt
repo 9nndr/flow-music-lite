@@ -297,6 +297,7 @@ internal fun FullMusicPlayerContent(
                             lyricsActive = if (isWide) sidePaneTab == PlayerSidePaneTab.LYRICS else showLyricsSheet || lyricsInPlaceShown,
                             shuffleEnabled = uiState.shuffleEnabled,
                             repeatMode = uiState.repeatMode,
+                            radioEnabled = uiState.radioEnabled,
                             onLyricsClick = {
                                 when {
                                     isWide -> selectSidePaneTab(PlayerSidePaneTab.LYRICS)
@@ -307,6 +308,7 @@ internal fun FullMusicPlayerContent(
                             },
                             onShuffleClick = { viewModel.toggleShuffle() },
                             onRepeatClick = { viewModel.toggleRepeat() },
+                            onRadioClick = { viewModel.toggleRadio() },
                             onQueueClick = { if (isWide) selectSidePaneTab(PlayerSidePaneTab.UP_NEXT) else queueState.open() },
                             onMoreClick = { sheets.moreOptions = true },
                             modifier = modifier,

@@ -1672,6 +1672,7 @@
     <string name="feedback_not_interested_applied">سترى محتوي أقل من %1$s</string>
     <string name="feedback_artist_blocked">لن يتم اقتراح محتوي %1$s بعد الآن</string>
     <string name="music_endless_radio_title">راديو لانهائي</string>
+    <string name="radio_button_label">راديو</string>
     <string name="export_music_brain_title">تصدير بيانات محرك الموسيقى</string>
     <string name="export_music_brain_desc">احفظ ملف تعريف ذوقك الموسيقي كملف JSON</string>
     <string name="import_music_brain_title">استيراد بيانات محرك الموسيقى</string>

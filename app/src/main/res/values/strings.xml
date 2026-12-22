@@ -1780,6 +1780,7 @@
     <string name="feedback_not_interested_applied">You\'ll see less of %1$s</string>
     <string name="feedback_artist_blocked">%1$s won\'t be recommended anymore</string>
     <string name="music_endless_radio_title">Endless radio</string>
+    <string name="radio_button_label">Radio</string>
     <string name="settings_music_video_switch_title">Switch between song and video</string>
     <string name="settings_music_video_switch_summary">Switch between the song and its music video</string>
     <string name="lock_screen_player_unlock">Swipe up to unlock</string>

@@ -232,6 +232,12 @@ class MusicPlayerViewModel
                 }
             }
 
+            viewModelScope.launch {
+                playerPreferences.musicEndlessRadioEnabled.collect { enabled ->
+                    _uiState.update { it.copy(radioEnabled = enabled) }
+                }
+            }
+
         }
 
         private var favoriteJob: Job? = null
@@ -518,6 +524,13 @@ class MusicPlayerViewModel
 
         fun toggleRepeat() {
             EnhancedMusicPlayerManager.toggleRepeat()
+        }
+
+        /** Turns the endless radio on or off; the service seeds a station as soon as it comes on. */
+        fun toggleRadio() {
+            val enabled = !_uiState.value.radioEnabled
+            _uiState.update { it.copy(radioEnabled = enabled) }
+            viewModelScope.launch { playerPreferences.setMusicEndlessRadioEnabled(enabled) }
         }
 
         fun toggleLike() = trackActions.toggleLike()

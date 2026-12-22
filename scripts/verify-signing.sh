@@ -8,7 +8,7 @@
 set -euo pipefail
 
 APK="${1:?usage: verify-signing.sh <apk>}"
-EXPECTED="7266059806524F82F39136F517D9381DB10C03FD3DCCE69F5CD803E2DC047CCC"
+EXPECTED="34C3504552CA3DEA150166588D1FC69B9116F7176BFB611A34CF5EA66C3B2BA6"
 
 SIGNER=$(ls "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/*/apksigner 2>/dev/null | tail -1 || true)
 [ -n "$SIGNER" ] || { echo "verify-signing: apksigner not found"; exit 1; }

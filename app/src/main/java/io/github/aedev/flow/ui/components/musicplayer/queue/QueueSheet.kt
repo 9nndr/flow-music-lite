@@ -33,6 +33,7 @@ internal fun QueueSheet(
     isPlaying: Boolean,
     shuffleEnabled: Boolean,
     repeatMode: RepeatMode,
+    radioEnabled: Boolean,
     downloadedTrackIds: Set<String>,
     swipes: QueueSwipes,
     actions: QueueActions,
@@ -74,8 +75,10 @@ internal fun QueueSheet(
                     trackCount = queue.size,
                     shuffleEnabled = shuffleEnabled,
                     repeatMode = repeatMode,
+                    radioEnabled = radioEnabled,
                     onShuffleQueue = actions.onShuffleQueue,
                     onCycleRepeat = actions.onCycleRepeat,
+                    onToggleRadio = actions.onToggleRadio,
                     onSelect = { selection.start() },
                 )
             }

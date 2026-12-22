@@ -20,6 +20,8 @@ data class MusicPlayerUiState(
     val currentQueueIndex: Int = 0,
     val shuffleEnabled: Boolean = false,
     val repeatMode: RepeatMode = RepeatMode.OFF,
+    /** Endless radio: keeps fetching songs when the queue runs out. Its button shows this. */
+    val radioEnabled: Boolean = true,
     val isLiked: Boolean = false,
     val isLoading: Boolean = false,
     val error: String? = null,

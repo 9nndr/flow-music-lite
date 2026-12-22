@@ -30,6 +30,7 @@ internal fun rememberPlayerQueueActions(
             },
             onShuffleQueue = { viewModel.toggleShuffle() },
             onCycleRepeat = { viewModel.toggleRepeat() },
+            onToggleRadio = { viewModel.toggleRadio() },
             onRemoveTracks = { indices ->
                 val removed = indices.count { viewModel.removeFromQueue(it) != null }
                 if (removed > 0) {
