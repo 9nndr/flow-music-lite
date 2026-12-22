@@ -57,7 +57,11 @@ jobs:
           echo "=== $NAME" >> "$GITHUB_STEP_SUMMARY"
           sha256sum "/tmp/$NAME" | tee -a "$GITHUB_STEP_SUMMARY"
           ./scripts/verify-signing.sh "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
-          gh release delete "v$VERSION" --yes 2>/dev/null || true
+          # A published version keeps its file: the link already handed out must not change under him.
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "release v$VERSION already exists; leaving it untouched" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           gh release create "v$VERSION" "/tmp/$NAME" \
             --title "Music Lite $VERSION" \
             --notes "Radio button back in the queue and the player. A song started on an artist's page keeps playing that artist."
