@@ -60,8 +60,8 @@ android {
         applicationId = "com.anir.flowmusic"
         minSdk = 26
         targetSdk = 36
-        versionCode = 42
-        versionName = "3.4.7"
+        versionCode = 43
+        versionName = "3.4.8"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")

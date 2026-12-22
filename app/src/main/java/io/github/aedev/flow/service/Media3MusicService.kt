@@ -244,8 +244,6 @@ class Media3MusicService : MediaLibraryService() {
     /** The artist's own list the running queue loops, or null for an ordinary queue. */
     private var artistQueue: ArtistQueueScope? = null
 
-    /** The repeat mode to put back when the artist's list stops playing, or null when it is ours. */
-    private var repeatBeforeArtistQueue: Int? = null
     private var radioTopUpJob: Job? = null
     private var radioAutoplayEnabled = true
     private var pauseWhenMuted = false
@@ -1863,17 +1861,7 @@ class Media3MusicService : MediaLibraryService() {
         val pendingArtistQueue = manager.consumePendingArtistQueue()
         artistQueue = pendingArtistQueue
         manager.artistQueue = pendingArtistQueue
-        // The artist's list loops through the player's repeat-all: the queue itself never grows and
-        // nothing else is fetched. Every other queue gets the repeat mode back.
-        if (pendingArtistQueue != null) {
-            if (repeatBeforeArtistQueue == null) repeatBeforeArtistQueue = player.repeatMode
-            player.repeatMode = Player.REPEAT_MODE_ALL
-        } else {
-            repeatBeforeArtistQueue?.let { previous ->
-                player.repeatMode = previous
-                repeatBeforeArtistQueue = null
-            }
-        }
+
         radioSeedId = currentId
         radioContinuation = null
         radioEndpoint = null
@@ -1974,14 +1962,21 @@ class Media3MusicService : MediaLibraryService() {
         val artistList = artistQueue
         if (artistList != null) {
             if (!::player.isInitialized) return
-            // Repeat already keeps a list going by itself.
-            if (player.repeatMode != Player.REPEAT_MODE_OFF) return
-            // The list runs to its last song and then starts again from its first: nothing is
-            // fetched, no other artist joins it, and the queue does not grow.
+            // The artist's own list has played out. From here the ordinary radio takes over, so
+            // the queue carries on with random songs instead of repeating the list.
             if (player.playbackState != Player.STATE_ENDED) return
-            player.seekToDefaultPosition(0)
-            player.play()
-            Log.i(TAG, "Artist loop restarted ${artistList.name}: ${artistList.tracks.size} tracks from the first")
+            artistQueue = null
+            manager.artistQueue = null
+            val lastId = player.currentMediaItem?.mediaId
+            Log.i(TAG, "Artist list finished for ${artistList.name}; radio takes over from $lastId")
+            if (lastId != null) {
+                radioSeedId = lastId
+                radioContinuation = null
+                radioEndpoint = null
+                radioAnchors = emptyList()
+                usedRadioAnchors = emptySet()
+                startRadio(lastId)
+            }
             return
         }
         if (!radioAutoplayEnabled && !manager.radioStationActive.value) return

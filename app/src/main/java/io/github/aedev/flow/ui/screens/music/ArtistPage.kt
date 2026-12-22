@@ -189,6 +189,10 @@ internal fun ArtistPage(
                                 if (topTracks.isNotEmpty()) onTrackClick(topTracks.random(), topTracks.shuffled())
                             }
                         },
+                        // Every song on this page, in the page's own order, and nothing else.
+                        onPlayAllClick = {
+                            if (topTracks.isNotEmpty()) onTrackClick(topTracks.first(), topTracks)
+                        },
                     )
                 }
 

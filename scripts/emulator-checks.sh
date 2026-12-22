@@ -390,7 +390,7 @@ logs radio
 adb shell dumpsys media_session > "$OUT/dumpsys-media-session-radio.txt" 2>&1 || true
 grep -E "package=$PKG|state=PlaybackState" "$OUT/dumpsys-media-session-radio.txt" | head -6 | tee -a "$OUT/checks.txt"
 
-say "artist page: the whole list plays in order, then loops"
+say "artist page: one button queues the page's whole list"
 adb shell input keyevent 4
 sleep 2
 adb shell am force-stop "$PKG"
@@ -403,54 +403,58 @@ tap 35 58
 sleep 12
 shot 27-artist-page
 artist_tree=$(dump_tree)
-echo "artist page texts: $(echo "$artist_tree" | grep -o 'text="[^"]*"' | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
-# The hero photo fills the first screen; scroll so the popular list's rows are under the thumb.
-adb shell input swipe $((W * 50 / 100)) $((H * 75 / 100)) $((W * 50 / 100)) $((H * 30 / 100)) 400
-sleep 4
-shot 27b-artist-scrolled
+echo "artist page descs: $(echo "$artist_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -12 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 adb logcat -c 2>/dev/null || true
-tap 50 45
-sleep 14
+if tap_any "تشغيل كل"; then
+  echo "ok: pressed the play-all-songs button" | tee -a "$OUT/checks.txt"
+else
+  echo "FAIL: no play-all button on the artist page" | tee -a "$OUT/checks.txt"
+fi
+sleep 15
 shot 28-artist-play
 echo "artist queue lines:" | tee -a "$OUT/checks.txt"
-adb logcat -d -v time | grep -E "Artist queue for|Artist loop restarted|Radio seeded from" | tail -6 | tee -a "$OUT/checks.txt"
+adb logcat -d -v time | grep -E "Artist queue for|Artist list finished|Radio seeded from" | tail -6 | tee -a "$OUT/checks.txt"
 LIST=$(adb logcat -d | grep -o 'Artist queue for [^:]*: [0-9]* tracks' | tail -1 | grep -o ': [0-9]* tracks' | tr -cd '0-9')
 echo "list size: ${LIST:-unknown}" | tee -a "$OUT/checks.txt"
 if [ -n "${LIST:-}" ]; then
-  echo "ok: the artist's list became the queue ($LIST tracks)" | tee -a "$OUT/checks.txt"
+  echo "ok: the page's list became the queue ($LIST tracks)" | tee -a "$OUT/checks.txt"
 else
-  echo "not seen: no artist queue line (the artist page may not have started a song)" | tee -a "$OUT/checks.txt"
+  echo "not seen: no artist queue line" | tee -a "$OUT/checks.txt"
+fi
+if adb logcat -d | grep -q "Radio seeded from"; then
+  echo "FAIL: a radio was seeded before the list played out" | tee -a "$OUT/checks.txt"
+else
+  echo "ok: no radio before the list plays out" | tee -a "$OUT/checks.txt"
 fi
 
-say "artist page: the queue holds that list, and it loops through the player"
-# The mini bar at the foot opens the player; the player is where the repeat control lives.
+say "artist page: the queue holds that list, then random songs take over"
 tap 50 87
 sleep 7
 shot 29-artist-player
-player_tree=$(dump_tree)
-if ! echo "$player_tree" | grep -qF "قائمة إنتظار"; then
-  echo "the player did not open on the first tap; trying the mini bar again" | tee -a "$OUT/checks.txt"
+if ! dump_tree | grep -qF "قائمة إنتظار"; then
   tap 50 90
   sleep 6
   shot 29b-artist-player
-  player_tree=$(dump_tree)
-fi
-echo "player descs: $(echo "$player_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
-if echo "$player_tree" | grep -q 'content-desc="تكرار"'; then
-  echo "ok: the repeat control is on the player while an artist list plays" | tee -a "$OUT/checks.txt"
-else
-  echo "not seen: no repeat control on the player" | tee -a "$OUT/checks.txt"
-fi
-if adb logcat -d | grep -q "Radio seeded from"; then
-  echo "FAIL: a radio was seeded on an artist queue" | tee -a "$OUT/checks.txt"
-else
-  echo "ok: no radio was seeded for the artist queue" | tee -a "$OUT/checks.txt"
 fi
 tap_any "قائمة إنتظار" || tap_any "التالي" || true
 sleep 4
 shot 30-artist-queue
-queue_tree=$(dump_tree)
-echo "queue descs: $(echo "$queue_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -12 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+if [ -n "${LIST:-}" ]; then
+  # Walk the list to its last song: from there the ordinary radio has to take over.
+  for _ in $(seq 1 $((LIST + 3))); do
+    adb shell cmd media_session dispatch next >/dev/null 2>&1 || true
+    sleep 1
+  done
+  sleep 15
+  shot 31-artist-after-end
+  echo "after the list:" | tee -a "$OUT/checks.txt"
+  adb logcat -d -v time | grep -E "Artist list finished|Radio seeded from|Radio appended" | tail -6 | tee -a "$OUT/checks.txt"
+  if adb logcat -d | grep -q "Artist list finished"; then
+    echo "ok: the artist's list finished and the radio took over" | tee -a "$OUT/checks.txt"
+  else
+    echo "not seen: the list did not reach its end on the emulator" | tee -a "$OUT/checks.txt"
+  fi
+fi
 logs artist-queue
 
 say "done"
