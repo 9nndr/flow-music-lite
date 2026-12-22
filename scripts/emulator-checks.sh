@@ -428,13 +428,19 @@ else
 fi
 
 say "artist page: the queue holds that list, then random songs take over"
-tap 50 87
+# The mini bar sits right above the system bar on this screen; its body opens the player.
+tap 50 95
 sleep 7
 shot 29-artist-player
 if ! dump_tree | grep -qF "قائمة إنتظار"; then
-  tap 50 90
+  tap 50 92
   sleep 6
   shot 29b-artist-player
+fi
+if ! dump_tree | grep -qF "قائمة إنتظار"; then
+  tap_any "التالي" || true
+  sleep 5
+  shot 29c-artist-player
 fi
 tap_any "قائمة إنتظار" || tap_any "التالي" || true
 sleep 4
