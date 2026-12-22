@@ -1923,7 +1923,7 @@ class Media3MusicService : MediaLibraryService() {
                             io.github.aedev.flow.player.EnhancedMusicPlayerManager.currentTrack.value,
                             MusicRadioPlanner.MAX_POOL_SIZE,
                         )
-                    Log.d(TAG, "Radio seeded from $seedId: ${ranked.size} tracks, continuation=${radioContinuation != null}")
+                    Log.i(TAG, "Radio seeded from $seedId: ${ranked.size} tracks, continuation=${radioContinuation != null}")
                     if (ranked.isNotEmpty()) {
                         io.github.aedev.flow.player.EnhancedMusicPlayerManager
                             .updateAutomixItems(ranked)
@@ -1985,7 +1985,7 @@ class Media3MusicService : MediaLibraryService() {
                             current?.videoId ?: seedId,
                             queueIds,
                         )
-                    Log.d(TAG, "Artist radio seeded for ${scope.name}: ${pool.size} of ${catalogue.size} tracks")
+                    Log.i(TAG, "Artist radio seeded for ${scope.name}: ${pool.size} of ${catalogue.size} tracks")
                     if (pool.isNotEmpty()) {
                         manager.updateAutomixItems(pool)
                         withContext(Dispatchers.Main) { maybeExtendRadio() }
@@ -2037,7 +2037,7 @@ class Media3MusicService : MediaLibraryService() {
         // what keeps the station endless on a small catalogue.
         val notQueued = artistCatalogue.filterNot { it.videoId in queueIds }
         val loop = notQueued.ifEmpty { artistCatalogue }
-        if (loop.isNotEmpty()) Log.d(TAG, "Artist radio loops ${scope.name}: ${loop.size} tracks")
+        if (loop.isNotEmpty()) Log.i(TAG, "Artist radio loops ${scope.name}: ${loop.size} tracks")
         return loop
     }
 
@@ -2080,7 +2080,7 @@ class Media3MusicService : MediaLibraryService() {
         if (batch.isNotEmpty()) {
             // Our own growth must not read as a new queue on the next skip.
             lastQueueIds = manager.queue.value.map { videoSwitch.listenId(it.videoId) }
-            Log.d(TAG, "Radio appended ${batch.size} tracks to the queue")
+            Log.i(TAG, "Radio appended ${batch.size} tracks to the queue")
         }
         // A dead-ended queue with nothing appendable needs a fetch regardless of
         // pool size — the pool may be all duplicates of what already played.
@@ -2108,7 +2108,7 @@ class Media3MusicService : MediaLibraryService() {
                                     MusicRadioPlanner.MAX_POOL_SIZE,
                                 )
                             manager.appendAutomixItems(ranked)
-                            Log.d(TAG, "Artist radio topped up for ${scope.name}: ${ranked.size} tracks")
+                            Log.i(TAG, "Artist radio topped up for ${scope.name}: ${ranked.size} tracks")
                             withContext(Dispatchers.Main) { maybeExtendRadio() }
                         }
                         return@launch
@@ -2144,7 +2144,7 @@ class Media3MusicService : MediaLibraryService() {
                             tail,
                             MusicRadioPlanner.MAX_POOL_SIZE,
                         )
-                    Log.d(TAG, "Radio pool topped up with ${ranked.size} tracks, continuation=${radioContinuation != null}")
+                    Log.i(TAG, "Radio pool topped up with ${ranked.size} tracks, continuation=${radioContinuation != null}")
                     if (ranked.isNotEmpty()) {
                         manager.appendAutomixItems(ranked)
                         // If the queue ended while this fetch was in flight, feed it
