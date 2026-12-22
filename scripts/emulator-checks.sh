@@ -399,7 +399,7 @@ adb shell am start -n "$PKG/io.github.aedev.flow.MainActivity" \
 sleep 12
 shot 26-artist-home
 # The suggested-artists row on the music home: a face opens that artist's page.
-tap 13 58
+tap 35 58
 sleep 12
 shot 27-artist-page
 artist_tree=$(dump_tree)
@@ -422,30 +422,35 @@ else
   echo "not seen: no artist queue line (the artist page may not have started a song)" | tee -a "$OUT/checks.txt"
 fi
 
-say "artist page: the queue holds that list, and it loops at the end"
-# Open the player and its queue to photograph what the queue holds.
+say "artist page: the queue holds that list, and it loops through the player"
+# The mini bar at the foot opens the player; the player is where the repeat control lives.
 tap 50 87
-sleep 6
+sleep 7
 shot 29-artist-player
-tap_any "قائمة إنتظار" || true
+player_tree=$(dump_tree)
+if ! echo "$player_tree" | grep -qF "قائمة إنتظار"; then
+  echo "the player did not open on the first tap; trying the mini bar again" | tee -a "$OUT/checks.txt"
+  tap 50 90
+  sleep 6
+  shot 29b-artist-player
+  player_tree=$(dump_tree)
+fi
+echo "player descs: $(echo "$player_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -14 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
+if echo "$player_tree" | grep -q 'content-desc="تكرار"'; then
+  echo "ok: the repeat control is on the player while an artist list plays" | tee -a "$OUT/checks.txt"
+else
+  echo "not seen: no repeat control on the player" | tee -a "$OUT/checks.txt"
+fi
+if adb logcat -d | grep -q "Radio seeded from"; then
+  echo "FAIL: a radio was seeded on an artist queue" | tee -a "$OUT/checks.txt"
+else
+  echo "ok: no radio was seeded for the artist queue" | tee -a "$OUT/checks.txt"
+fi
+tap_any "قائمة إنتظار" || tap_any "التالي" || true
 sleep 4
 shot 30-artist-queue
-if [ -n "${LIST:-}" ]; then
-  # Walk to the end of the list: the loop must append the same list again.
-  for _ in $(seq 1 $((LIST + 2))); do
-    adb shell cmd media_session dispatch next >/dev/null 2>&1 || true
-    sleep 1
-  done
-  sleep 10
-  echo "loop lines:" | tee -a "$OUT/checks.txt"
-  adb logcat -d -v time | grep -E "Artist loop restarted" | tail -3 | tee -a "$OUT/checks.txt"
-  if adb logcat -d | grep -q "Artist loop restarted"; then
-    echo "ok: the artist's list looped from its first song instead of pulling in other songs" | tee -a "$OUT/checks.txt"
-  else
-    echo "not seen: no loop append (the list may still have had songs left)" | tee -a "$OUT/checks.txt"
-  fi
-fi
-shot 31-artist-after-loop
+queue_tree=$(dump_tree)
+echo "queue descs: $(echo "$queue_tree" | grep -o 'content-desc="[^"]*"' | sort -u | head -12 | tr '\n' ' ')" | tee -a "$OUT/checks.txt"
 logs artist-queue
 
 say "done"

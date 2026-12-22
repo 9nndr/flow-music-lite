@@ -243,6 +243,9 @@ class Media3MusicService : MediaLibraryService() {
 
     /** The artist's own list the running queue loops, or null for an ordinary queue. */
     private var artistQueue: ArtistQueueScope? = null
+
+    /** The repeat mode to put back when the artist's list stops playing, or null when it is ours. */
+    private var repeatBeforeArtistQueue: Int? = null
     private var radioTopUpJob: Job? = null
     private var radioAutoplayEnabled = true
     private var pauseWhenMuted = false
@@ -1860,6 +1863,17 @@ class Media3MusicService : MediaLibraryService() {
         val pendingArtistQueue = manager.consumePendingArtistQueue()
         artistQueue = pendingArtistQueue
         manager.artistQueue = pendingArtistQueue
+        // The artist's list loops through the player's repeat-all: the queue itself never grows and
+        // nothing else is fetched. Every other queue gets the repeat mode back.
+        if (pendingArtistQueue != null) {
+            if (repeatBeforeArtistQueue == null) repeatBeforeArtistQueue = player.repeatMode
+            player.repeatMode = Player.REPEAT_MODE_ALL
+        } else {
+            repeatBeforeArtistQueue?.let { previous ->
+                player.repeatMode = previous
+                repeatBeforeArtistQueue = null
+            }
+        }
         radioSeedId = currentId
         radioContinuation = null
         radioEndpoint = null
