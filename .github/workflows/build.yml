@@ -80,10 +80,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: actions/download-artifact@v4
-        with:
-          name: apk
-          path: apk
+      - name: SDK
+        run: SM=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager; yes | $SM --licenses >/dev/null || true; $SM "platforms;android-37.1" "build-tools;37.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+      # The release APK is arm64-only for his phone; the emulator is x86_64, so it builds the same
+      # commit with the ABI it can run. Same code, same release variant, same signing key.
+      - name: Build an x86_64 APK for the emulator
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > release.keystore && ./gradlew :app:assembleFossRelease -Pflow.abi=x86_64 --no-daemon
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

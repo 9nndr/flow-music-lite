@@ -78,7 +78,10 @@ adb shell getprop ro.build.version.release | tee -a "$OUT/checks.txt"
 adb shell getprop ro.build.version.sdk | tee -a "$OUT/checks.txt"
 
 say "install"
-adb install -r apk/*.apk 2>&1 | tee -a "$OUT/checks.txt"
+APK_PATH=$(ls app/build/outputs/apk/foss/release/*.apk 2>/dev/null | head -1)
+[ -n "$APK_PATH" ] || APK_PATH=$(ls apk/*.apk 2>/dev/null | head -1)
+echo "apk: $APK_PATH" | tee -a "$OUT/checks.txt"
+adb install -r "$APK_PATH" 2>&1 | tee -a "$OUT/checks.txt"
 adb shell pm list packages | grep "$PKG" | tee -a "$OUT/checks.txt"
 
 say "grant notification permission so the media card can be read"

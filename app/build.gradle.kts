@@ -76,7 +76,8 @@ android {
 
         // Support all architectures for maximum device compatibility
         ndk {
-            abiFilters.addAll(listOf("arm64-v8a"))
+            // His phone is arm64; the emulator job passes -Pflow.abi=x86_64 so it can install the build.
+            abiFilters.addAll(listOf(providers.gradleProperty("flow.abi").getOrElse("arm64-v8a")))
         }
     }
 
